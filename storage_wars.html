@@ -1,0 +1,3054 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Охотники за складами — Гаражный Аукцион</title>
+    <!-- Telegram Mini App SDK (для запуска внутри Telegram-бота) -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter и JetBrains Mono для цифр -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0b0c0e',
+                        charcoal: '#121418',
+                        slatebox: '#191c22',
+                        steel: '#232730',
+                        amberaccent: '#f59e0b',
+                        emeraldaccent: '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0c0e;
+            color: #e5e7eb;
+            user-select: none;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* МЯГКАЯ СВЕТЛАЯ ТЕМА (не ослепляюще белая, тёплая серо-песочная палитра) */
+        body.theme-light {
+            background-color: #e4e7ec;
+            color: #1e293b;
+        }
+        body.theme-light .bg-obsidian {
+            background-color: #eef1f5 !important;
+        }
+        body.theme-light .bg-obsidian\/70,
+        body.theme-light .bg-obsidian\/60,
+        body.theme-light .bg-obsidian\/50 {
+            background-color: rgba(238, 241, 245, 0.75) !important;
+        }
+        body.theme-light .bg-charcoal {
+            background-color: #f6f8fa !important;
+        }
+        body.theme-light .bg-slatebox {
+            background-color: #e2e6ed !important;
+        }
+        body.theme-light .hover\:bg-steel:hover,
+        body.theme-light .hover\:bg-slatebox:hover {
+            background-color: #d5dce6 !important;
+        }
+        body.theme-light .border-white\/\[0\.08\],
+        body.theme-light .border-white\/\[0\.07\],
+        body.theme-light .border-white\/\[0\.06\],
+        body.theme-light .border-white\/\[0\.09\],
+        body.theme-light .border-white\/10,
+        body.theme-light .border-white\/15 {
+            border-color: rgba(15, 23, 42, 0.12) !important;
+        }
+        body.theme-light .text-gray-100,
+        body.theme-light .text-gray-200,
+        body.theme-light .text-white {
+            color: #0f172a !important;
+        }
+        body.theme-light .text-gray-300 {
+            color: #334155 !important;
+        }
+        body.theme-light .text-gray-400 {
+            color: #475569 !important;
+        }
+        body.theme-light .text-gray-500 {
+            color: #64748b !important;
+        }
+        body.theme-light .text-amber-300,
+        body.theme-light .text-amber-400 {
+            color: #b45309 !important;
+        }
+        body.theme-light .text-emerald-400 {
+            color: #047857 !important;
+        }
+        body.theme-light .text-sky-300 {
+            color: #0369a1 !important;
+        }
+        body.theme-light .text-purple-300 {
+            color: #6d28d9 !important;
+        }
+        body.theme-light #complex-viewport {
+            background-color: #cfd5df !important;
+        }
+        body.theme-light .garage-unit > div {
+            background-color: #e9edf3 !important;
+        }
+        body.theme-light ::-webkit-scrollbar-track {
+            background: #e4e7ec;
+        }
+        body.theme-light ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+        }
+
+        /* РЕЖИМ ЖИРНОГО ШРИФТА */
+        body.font-bold-mode {
+            font-weight: 600;
+        }
+        body.font-bold-mode p,
+        body.font-bold-mode span,
+        body.font-bold-mode button,
+        body.font-bold-mode div {
+            font-weight: 600;
+        }
+        body.font-bold-mode h1,
+        body.font-bold-mode h3,
+        body.font-bold-mode h4,
+        body.font-bold-mode .font-bold,
+        body.font-bold-mode .font-extrabold {
+            font-weight: 800 !important;
+        }
+
+        /* Кастомный ползунок громкости */
+        input[type="range"].volume-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: #232730;
+            outline: none;
+        }
+        body.theme-light input[type="range"].volume-slider {
+            background: #cbd5e1;
+        }
+        input[type="range"].volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #f59e0b;
+            cursor: pointer;
+            border: 2px solid #0b0c0e;
+        }
+
+        /* Плавный переезд камеры вдоль ряда гаражных боксов */
+        #garage-track {
+            display: flex;
+            align-items: stretch;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        /* Анимация поднятия роллетной двери гаража */
+        .shutter-door {
+            transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: top;
+        }
+        .shutter-open {
+            transform: scaleY(0.08);
+        }
+
+        /* Подсветка ручки ворот, когда лот выкуплен и ждёт клика по ручке */
+        @keyframes handlePulse {
+            0%, 100% {
+                stroke: #f59e0b;
+                filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.45));
+            }
+            50% {
+                stroke: #fde68a;
+                filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.95));
+            }
+        }
+        .shutter-ready {
+            cursor: pointer;
+        }
+        .shutter-ready .shutter-handle-frame {
+            animation: handlePulse 1.35s infinite ease-in-out;
+            stroke-width: 2.2;
+        }
+        .shutter-ready:hover .shutter-handle-frame {
+            fill: #1f242d;
+            stroke: #fef08a;
+        }
+
+        /* ПОЛНАЯ ФИКСАЦИЯ ПРЕДМЕТОВ: никакого изменения transform при наведении */
+        .loot-hotspot {
+            cursor: pointer;
+        }
+        .loot-hotspot .hover-ring {
+            opacity: 0;
+            transition: opacity 0.18s ease;
+        }
+        .loot-hotspot:hover .hover-ring {
+            opacity: 0.9;
+        }
+        .loot-hotspot .item-outline {
+            transition: stroke 0.18s ease, filter 0.18s ease;
+        }
+        .loot-hotspot:hover .item-outline {
+            stroke: #fbbf24;
+            filter: brightness(1.15);
+        }
+
+        /* Анимация удара молотка аукциониста */
+        @keyframes gavelStrike {
+            0% { transform: rotate(-28deg); }
+            45% { transform: rotate(12deg); }
+            75% { transform: rotate(-4deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .gavel-hit {
+            animation: gavelStrike 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Тонкий матовый скроллбар */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121418;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #282d37;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-amber-500/20 selection:text-amber-200">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ СТАТУСА (HUD) -->
+    <header class="w-full bg-charcoal border-b border-white/[0.08] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+        <!-- Логотип, текущий день и лига -->
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-slatebox border border-white/10 flex items-center justify-center text-amber-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v10h14V10M9 20v-6h6v6M3 10l9-6 9 6"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-sm sm:text-base font-bold tracking-tight text-gray-100 flex flex-wrap items-center gap-2">
+                    ОХОТНИКИ ЗА СКЛАДАМИ
+                    <span id="hud-day-badge" class="text-xs font-mono px-2 py-0.5 rounded-md bg-slatebox text-amber-300 border border-white/10">День 1 • Бокс 1/4</span>
+                    <span id="hud-league-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/25">Лига новичков</span>
+                    <span id="hud-vip-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/40">★ VIP АУКЦИОН</span>
+                </h1>
+                <p class="text-[11px] text-gray-500 hidden sm:block">Закрытые аукционы складских ячеек • Сектор B</p>
+            </div>
+        </div>
+
+        <!-- Показатели игрока: Баланс + Уровень + Витрина трофеев + Настройки -->
+        <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+            <!-- Баланс -->
+            <div class="bg-obsidian border border-emerald-500/25 rounded-xl px-3 py-1.5 flex items-center gap-2">
+                <span class="text-xs text-gray-400">Баланс:</span>
+                <span id="hud-balance" class="font-mono font-bold text-sm sm:text-base text-emerald-400">$2,500</span>
+            </div>
+
+            <!-- Уровень (LVL) и шкала опыта -->
+            <div class="bg-obsidian border border-white/[0.08] rounded-xl px-3 py-1.5 flex flex-col justify-center min-w-[135px] sm:min-w-[165px]">
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                    <span id="hud-level" class="font-mono font-bold text-amber-300">LVL 1 • Новичок</span>
+                    <span id="hud-xp-text" class="font-mono text-[10px] text-gray-400">0/100 XP</span>
+                </div>
+                <div class="w-full h-1.5 bg-slatebox rounded-full overflow-hidden mt-1">
+                    <div id="hud-xp-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Кнопка Витрины трофеев -->
+            <button id="btn-trophy-modal" title="Витрина редких трофеев" class="py-2 px-3 rounded-xl bg-slatebox hover:bg-steel border border-amber-500/25 text-gray-200 transition flex items-center gap-1.5 text-xs font-semibold">
+                <span>🏆</span>
+                <span class="hidden sm:inline">Трофеи</span>
+                <span id="hud-trophy-count" class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-obsidian text-amber-300 border border-white/10">0</span>
+            </button>
+
+            <!-- Единая кнопка Настроек -->
+            <button id="btn-settings-modal" title="Настройки игры" class="py-2 px-3 rounded-xl bg-slatebox hover:bg-steel border border-white/10 text-gray-200 transition flex items-center gap-1.5 text-xs font-semibold">
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>Настройки</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+        <!-- ЛЕВАЯ ЧАСТЬ: РЯД ГАРАЖНЫХ БОКСОВ И ОПИСАНИЕ АУКЦИОНИСТА (7 КОЛОНОК) -->
+        <section class="lg:col-span-7 bg-charcoal border border-white/[0.08] rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden">
+
+            <!-- Верхняя строка над сценой -->
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                    <span id="lot-number-badge" class="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slatebox border border-white/10 text-amber-300">БОКС #101</span>
+                    <span id="lot-debt-tag" class="text-xs text-gray-400">Неоплата аренды: 4 мес.</span>
+                </div>
+                <span id="phase-status-pill" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-obsidian border border-white/10 text-gray-300">
+                    Дверь опечатана • Закрытые торги
+                </span>
+            </div>
+
+            <!-- ОКНО КАМЕРЫ СКЛАДСКОГО КОМПЛЕКСА -->
+            <div id="complex-viewport" class="relative w-full h-[270px] sm:h-[300px] bg-[#090a0c] rounded-xl border border-white/[0.08] overflow-hidden">
+                <!-- Верхняя бетонная балка комплекса -->
+                <div class="absolute top-0 inset-x-0 h-5 bg-[#0e1014] border-b border-white/[0.06] z-10 flex items-center justify-between px-4 text-[10px] font-mono text-gray-600">
+                    <span id="sector-label">КОРПУС A • СТАРТОВЫЙ РЯД</span>
+                    <span>ВИДЕОНАБЛЮДЕНИЕ ВКЛ</span>
+                </div>
+
+                <!-- Горизонтальная лента гаражей (сдвигается при смене лота) -->
+                <div id="garage-track" class="h-full pt-5 pb-2">
+                    <!-- Карточки гаражей генерируются в JS -->
+                </div>
+
+                <!-- Бетонная площадка перед боксами -->
+                <div class="absolute bottom-0 inset-x-0 h-3 bg-[#14171d] border-t border-white/[0.06] pointer-events-none"></div>
+            </div>
+
+            <!-- КАРТОЧКА ОПИСАНИЯ АУКЦИОНИСТА -->
+            <div class="mt-3 bg-obsidian border border-white/[0.08] rounded-xl p-3">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Сводка аукциониста</span>
+                    </div>
+                    <span id="category-hint-tag" class="text-[11px] font-mono text-gray-400">Категория: Смешанный груз</span>
+                </div>
+
+                <p id="auctioneer-description" class="text-xs sm:text-[13px] text-gray-200 leading-relaxed">
+                    «Загружаем данные о лоте...»
+                </p>
+
+                <!-- Дополнительная наводка -->
+                <div id="insider-clue-box" class="mt-2 pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span id="auctioneer-detail" class="text-gray-400">🔍 Внешний осмотр: стандартная пломба на воротах.</span>
+                    <span id="market-trend-badge" class="hidden font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
+                        📈 Спрос дня: Кроссовки +15%
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПРАВАЯ ЧАСТЬ: ПАНЕЛЬ ТОРГОВ / ОТКРЫТИЯ ВОРОТ / РАЗБОРА НАХОДОК (5 КОЛОНОК) -->
+        <section class="lg:col-span-5 bg-charcoal border border-white/[0.08] rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-h-[430px]">
+
+            <!-- ================= ФАЗА 1: ЗАКРЫТЫЕ ТОРГИ (AUCTION) ================= -->
+            <div id="panel-auction" class="h-full flex flex-col justify-between">
+                <div>
+                    <!-- Карточки конкурентов -->
+                    <div class="grid grid-cols-3 gap-2 mb-3" id="rivals-container">
+                        <!-- Заполняется из JS -->
+                    </div>
+
+                    <!-- Текущая ставка и статус молотка -->
+                    <div class="bg-obsidian border border-white/10 rounded-xl p-3 mb-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-gray-500 block">Текущая ставка</span>
+                                <div class="flex items-baseline gap-2 mt-0.5">
+                                    <span id="current-bid" class="font-mono text-2xl sm:text-3xl font-extrabold text-emerald-400">$100</span>
+                                    <span id="highest-bidder" class="text-xs font-medium text-gray-400">Старт</span>
+                                </div>
+                            </div>
+                            <div class="text-right flex flex-col items-end">
+                                <div id="gavel-icon" class="w-8 h-8 rounded-lg bg-slatebox border border-white/10 flex items-center justify-center text-amber-400 mb-1 text-sm">
+                                    🔨
+                                </div>
+                                <span id="auction-call-status" class="text-xs font-bold text-amber-400">Идут торги...</span>
+                            </div>
+                        </div>
+                        <!-- Прогресс-бар до удара молотка -->
+                        <div class="w-full h-1 bg-slatebox rounded-full overflow-hidden mt-2.5">
+                            <div id="auction-progress" class="h-full bg-amber-500 transition-all duration-150" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Лента торгов -->
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Ход аукциона</span>
+                        <span class="text-[10px] text-gray-500">Дверь откроется после удара молотка</span>
+                    </div>
+                    <div id="auction-feed" class="bg-obsidian border border-white/[0.07] rounded-xl p-2.5 h-[145px] overflow-y-auto space-y-1.5 text-xs">
+                        <!-- Реплики участников -->
+                    </div>
+                </div>
+
+                <!-- Тёмные матовые кнопки управления ставками -->
+                <div class="pt-3 border-t border-white/[0.08] mt-3 space-y-2">
+                    <div class="grid grid-cols-4 gap-1.5" id="bid-buttons-grid">
+                        <button data-bid="25" class="bid-btn py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel border border-white/10 text-emerald-400 font-mono font-bold text-xs sm:text-sm transition">
+                            +$25
+                        </button>
+                        <button data-bid="50" class="bid-btn py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel border border-white/10 text-emerald-400 font-mono font-bold text-xs sm:text-sm transition">
+                            +$50
+                        </button>
+                        <button data-bid="150" class="bid-btn py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel border border-white/10 text-emerald-400 font-mono font-bold text-xs sm:text-sm transition">
+                            +$150
+                        </button>
+                        <button id="btn-all-in" class="py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel border border-amber-500/35 text-amber-300 font-bold text-xs transition">
+                            Ва-банк
+                        </button>
+                    </div>
+                    <button id="btn-pass" class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-slatebox border border-white/10 text-gray-400 hover:text-gray-200 font-semibold text-xs transition">
+                        Пас (выйти из торгов за этот бокс)
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= ФАЗА 2: ПОБЕДА -> КЛИК ПО РУЧКЕ ВОРОТ ================= -->
+            <div id="panel-breach" class="hidden h-full flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="bg-obsidian border border-emerald-500/30 rounded-xl p-4 text-center">
+                        <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Сделка закрыта</span>
+                        <h3 id="breach-lot-title" class="text-lg font-bold text-white mt-1">БОКС #101 теперь ваш!</h3>
+                        <p class="text-xs text-gray-400 mt-1">
+                            Вы выкупили ячейку за <span id="breach-paid-amount" class="font-mono font-bold text-emerald-400">$250</span>.
+                        </p>
+                    </div>
+
+                    <!-- Интерактивная подсказка нажать на ручку ворот -->
+                    <div class="bg-amber-500/10 border border-amber-500/35 rounded-xl p-3.5 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-obsidian border border-amber-500/40 flex items-center justify-center text-lg shrink-0">
+                            🔓
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-amber-300">Нажмите на ручку ворот гаража</div>
+                            <p class="text-[11px] text-gray-300 mt-0.5 leading-snug">
+                                Кликните по подсвеченной ручке внизу закрытой роллеты слева, чтобы срезать пломбу и поднять дверь.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-obsidian/70 border border-white/[0.07] rounded-xl p-3 text-xs text-gray-300 space-y-1.5">
+                        <div class="font-semibold text-gray-200">Памятка перекупщика:</div>
+                        <p class="text-gray-400 leading-relaxed">
+                            После открытия ворот кликайте по коробкам, мебели, технике и кейсам внутри бокса, чтобы распаковать их. Редкие находки можно отдать на экспертизу перед продажей.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-white/[0.08] text-center">
+                    <span class="text-[11px] font-mono text-amber-400/90">▲ Ожидается клик по ручке роллеты на сцене слева</span>
+                </div>
+            </div>
+
+            <!-- ================= ФАЗА 3: РАЗБОР И ОЦЕНКА НАХОДОК ================= -->
+            <div id="panel-reveal" class="hidden h-full flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between border-b border-white/[0.08] pb-2 mb-2.5">
+                        <div>
+                            <h3 class="font-bold text-sm text-gray-100">Содержимое бокса</h3>
+                            <p class="text-[11px] text-gray-400">Нажимайте на предметы внутри открытого гаража</p>
+                        </div>
+                        <span id="reveal-progress" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-obsidian border border-white/10 text-gray-200">0 / 4</span>
+                    </div>
+
+                    <!-- Список вскрытых предметов -->
+                    <div id="revealed-items-list" class="space-y-2 max-h-[250px] overflow-y-auto pr-1">
+                        <!-- Карточки предметов -->
+                    </div>
+                </div>
+
+                <!-- Сводка и кнопка продажи -->
+                <div class="pt-3 border-t border-white/[0.08] mt-2 space-y-2">
+                    <div class="bg-obsidian rounded-xl p-2.5 border border-white/[0.08] flex items-center justify-between text-xs">
+                        <div>
+                            <span class="text-gray-400 block">Куплено за: <b id="summary-cost" class="font-mono text-gray-200">$0</b></span>
+                            <span class="text-gray-400 block">Вывоз хлама: <b id="summary-fee" class="font-mono text-gray-400">$40</b></span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-gray-400 block">Оценка находок:</span>
+                            <span id="summary-value" class="font-mono text-base font-bold text-emerald-400">$0</span>
+                        </div>
+                    </div>
+
+                    <button id="btn-sell-all" disabled class="w-full py-2.5 px-4 rounded-xl bg-slatebox disabled:opacity-40 hover:bg-steel border border-emerald-500/40 text-emerald-400 font-bold text-sm transition">
+                        Сначала вскройте все предметы
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= ФАЗА 4: ИТОГИ БОКСА / МАГАЗИН МЕЖДУ ДНЯМИ ================= -->
+            <div id="panel-summary" class="hidden h-full flex flex-col justify-between">
+                <div id="summary-content" class="space-y-2.5 overflow-y-auto max-h-[340px] pr-1">
+                    <!-- Заполняется динамически -->
+                </div>
+
+                <div class="pt-3 border-t border-white/[0.08] mt-3 space-y-2">
+                    <button id="btn-peek-lost" class="hidden w-full py-2 px-4 rounded-xl bg-obsidian hover:bg-slatebox border border-white/10 text-gray-300 text-xs font-medium transition">
+                        👁️ Подсмотреть содержимое у соперника ($25)
+                    </button>
+                    <button id="btn-next-step" class="w-full py-3 px-4 rounded-xl bg-slatebox hover:bg-steel border border-amber-500/40 text-amber-300 font-bold text-sm transition">
+                        Переехать к следующему боксу →
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВИТРИНЫ ТРОФЕЕВ (КОЛЛЕКЦИИ) -->
+    <div id="trophy-overlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-charcoal border border-white/10 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <span>🏆 Витрина трофеев</span>
+                        <span id="trophy-bonus-pill" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">+0% XP</span>
+                    </h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Каждый уникальный экспонат на полке даёт +5% к получаемому опыту</p>
+                </div>
+                <button id="trophy-close" class="p-1.5 rounded-lg bg-obsidian hover:bg-slatebox border border-white/10 text-gray-400 hover:text-gray-200 text-xs transition">
+                    ✕
+                </button>
+            </div>
+
+            <div id="trophy-list-container" class="max-h-[340px] overflow-y-auto space-y-2 pr-1">
+                <!-- Список трофеев -->
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО НАСТРОЕК -->
+    <div id="settings-overlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-charcoal border border-white/10 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <span>⚙️ Настройки</span>
+                </h3>
+                <button id="settings-close" class="p-1.5 rounded-lg bg-obsidian hover:bg-slatebox border border-white/10 text-gray-400 hover:text-gray-200 text-xs transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- 1. Звук и горизонтальная шкала громкости -->
+            <div class="bg-obsidian border border-white/[0.08] rounded-xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-gray-200">Звуковые эффекты</span>
+                    <button id="btn-sound-toggle" class="px-3 py-1 rounded-lg bg-slatebox hover:bg-steel border border-white/10 text-xs font-semibold text-amber-300 transition flex items-center gap-1.5">
+                        <span id="sound-status-icon">🔊</span>
+                        <span id="sound-status-label">Вкл</span>
+                    </button>
+                </div>
+                <div id="volume-slider-row" class="flex items-center gap-3 pt-1">
+                    <span class="text-[11px] text-gray-400">Громкость:</span>
+                    <input id="volume-slider" type="range" min="0" max="100" value="80" class="volume-slider flex-1">
+                    <span id="volume-value-label" class="font-mono text-xs text-gray-200 w-9 text-right">80%</span>
+                </div>
+            </div>
+
+            <!-- 2. Выбор темы -->
+            <div class="bg-obsidian border border-white/[0.08] rounded-xl p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-gray-200">🎨 Темы оформления</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-0.5">
+                    <button id="btn-theme-dark" class="py-2 px-3 rounded-xl border text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                        <span>🌙 Тёмная</span>
+                    </button>
+                    <button id="btn-theme-light" class="py-2 px-3 rounded-xl border text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                        <span>☀️ Светлая</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. Выбор шрифта -->
+            <div class="bg-obsidian border border-white/[0.08] rounded-xl p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-gray-200">🔤 Шрифты</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-0.5">
+                    <button id="btn-font-normal" class="py-2 px-3 rounded-xl border text-xs font-medium transition">
+                        Стандартный
+                    </button>
+                    <button id="btn-font-bold" class="py-2 px-3 rounded-xl border text-xs font-extrabold transition">
+                        Жирный шрифт
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. Кнопка СБРОСИТЬ с красным шрифтом в самом низу -->
+            <div class="pt-2 border-t border-white/[0.08]">
+                <button id="btn-open-reset-confirm" class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-red-500/10 border border-red-500/30 text-red-500 font-bold text-xs tracking-wider uppercase transition">
+                    Сбросить прогресс
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ СБРОСА -->
+    <div id="modal-overlay" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-charcoal border border-white/10 rounded-2xl max-w-md w-full p-5">
+            <h3 class="text-base font-bold text-white mb-2">Точно сбросить весь прогресс?</h3>
+            <p class="text-xs text-gray-400 leading-relaxed mb-5">
+                Текущий капитал, уровень и все улучшения будут удалены. Вы начнёте заново с 1-го уровня и балансом $2,500.
+            </p>
+            <div class="flex items-center justify-end gap-2">
+                <button id="modal-cancel" class="px-4 py-2 rounded-xl bg-obsidian hover:bg-slatebox border border-white/10 text-xs font-medium text-gray-300 transition">
+                    Отмена
+                </button>
+                <button id="modal-confirm" class="px-4 py-2 rounded-xl bg-obsidian hover:bg-red-500/15 border border-red-500/40 text-xs font-bold text-red-500 transition">
+                    Сбросить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЯ (TOAST) -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        /**
+         * ============================================================================
+         * ЗВУКОВОЙ ДВИЖОК НА WEB AUDIO API (С РЕГУЛИРОВКОЙ ГРОМКОСТИ)
+         * ============================================================================
+         */
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+                this.volume = 0.8;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            toggle() {
+                this.enabled = !this.enabled;
+                return this.enabled;
+            }
+
+            setVolume(val) {
+                this.volume = Math.max(0, Math.min(1, val));
+                if (this.volume === 0) {
+                    this.enabled = false;
+                } else if (!this.enabled) {
+                    this.enabled = true;
+                }
+            }
+
+            gainVal(base) {
+                return base * this.volume;
+            }
+
+            playCameraSlide() {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(110, now);
+                osc.frequency.exponentialRampToValueAtTime(65, now + 0.45);
+
+                gain.gain.setValueAtTime(this.gainVal(0.06), now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            }
+
+            playShutterOpen() {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                for (let i = 0; i < 7; i++) {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(85 + i * 11, now + i * 0.11);
+                    osc.frequency.exponentialRampToValueAtTime(52, now + i * 0.11 + 0.09);
+
+                    gain.gain.setValueAtTime(this.gainVal(0.055), now + i * 0.11);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 0.09);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.11);
+                    osc.stop(now + i * 0.11 + 0.1);
+                }
+            }
+
+            playBid(isPlayer = true) {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(isPlayer ? 540 : 400, now);
+                osc.frequency.exponentialRampToValueAtTime(isPlayer ? 700 : 470, now + 0.08);
+
+                gain.gain.setValueAtTime(this.gainVal(0.11), now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.095);
+            }
+
+            playTick(urgent = false) {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(urgent ? 820 : 580, now);
+
+                gain.gain.setValueAtTime(this.gainVal(0.06), now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.06);
+            }
+
+            playGavel() {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(165, now);
+                osc.frequency.exponentialRampToValueAtTime(45, now + 0.18);
+
+                gain.gain.setValueAtTime(this.gainVal(0.32), now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.21);
+            }
+
+            playReveal(rarity) {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const notes = {
+                    trash: [210, 175],
+                    common: [340, 420],
+                    rare: [440, 554, 659],
+                    antique: [523, 659, 783, 1046],
+                    legendary: [523, 659, 783, 1046, 1318]
+                }[rarity] || [340, 420];
+
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = rarity === 'trash' ? 'sawtooth' : 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+                    gain.gain.setValueAtTime(this.gainVal(0.09), now + idx * 0.065);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.19);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.065);
+                    osc.stop(now + idx * 0.065 + 0.2);
+                });
+            }
+
+            playLevelUp() {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.09);
+                    gain.gain.setValueAtTime(this.gainVal(0.14), now + i * 0.09);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.28);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.09);
+                    osc.stop(now + i * 0.09 + 0.3);
+                });
+            }
+
+            playCash() {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                [987, 1318].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.075);
+                    gain.gain.setValueAtTime(this.gainVal(0.13), now + i * 0.075);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.075 + 0.22);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.075);
+                    osc.stop(now + i * 0.075 + 0.23);
+                });
+            }
+
+            playClick() {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(620, now);
+                osc.frequency.exponentialRampToValueAtTime(320, now + 0.035);
+                gain.gain.setValueAtTime(this.gainVal(0.05), now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.045);
+            }
+
+            playPass() {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(340, now);
+                osc.frequency.exponentialRampToValueAtTime(190, now + 0.16);
+                gain.gain.setValueAtTime(this.gainVal(0.08), now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.18);
+            }
+
+            playLockSnap() {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                [920, 1280].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.045);
+                    gain.gain.setValueAtTime(this.gainVal(0.06), now + i * 0.045);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.045 + 0.05);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.045);
+                    osc.stop(now + i * 0.045 + 0.055);
+                });
+            }
+
+            playRepair() {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                // Два металлических удара ключа и финальный аккорд запуска
+                [280, 340].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.11);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + i * 0.11 + 0.07);
+                    gain.gain.setValueAtTime(this.gainVal(0.09), now + i * 0.11);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 0.08);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.11);
+                    osc.stop(now + i * 0.11 + 0.09);
+                });
+                const chime = this.ctx.createOscillator();
+                const cGain = this.ctx.createGain();
+                chime.type = 'triangle';
+                chime.frequency.setValueAtTime(587.33, now + 0.25);
+                chime.frequency.exponentialRampToValueAtTime(880, now + 0.42);
+                cGain.gain.setValueAtTime(this.gainVal(0.11), now + 0.25);
+                cGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.44);
+                chime.connect(cGain);
+                cGain.connect(this.ctx.destination);
+                chime.start(now + 0.25);
+                chime.stop(now + 0.45);
+            }
+
+            playTrophyPlace() {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                [587.33, 880, 1174.66].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.07);
+                    gain.gain.setValueAtTime(this.gainVal(0.1), now + i * 0.07);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.07 + 0.26);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.07);
+                    osc.stop(now + i * 0.07 + 0.27);
+                });
+            }
+
+            playError() {
+                if (!this.enabled || this.volume <= 0) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                [220, 175].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.1);
+                    gain.gain.setValueAtTime(this.gainVal(0.08), now + i * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.1 + 0.14);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.1);
+                    osc.stop(now + i * 0.1 + 0.15);
+                });
+            }
+        }
+
+        const sound = new SoundEngine();
+
+        /**
+         * ============================================================================
+         * КАТАЛОГИ КАТЕГОРИЙ, РЕДКОСТИ, ПРЕДМЕТОВ, СЦЕНАРИЕВ И УЛУЧШЕНИЙ
+         * ============================================================================
+         */
+        const CATEGORIES = {
+            sneakers: { name: 'Кроссовки', icon: '👟' },
+            clothes: { name: 'Одежда и аксессуары', icon: '🧥' },
+            tech: { name: 'Техника и гаджеты', icon: '📷' },
+            furniture: { name: 'Мебель и интерьер', icon: '🛋️' },
+            auto_pc: { name: 'Авто, мото и ПК', icon: '🏍️' },
+            storage: { name: 'Тайники и антиквариат', icon: '🔐' }
+        };
+
+        const RARITY_META = {
+            trash: { label: 'Хлам', color: 'text-gray-400', bg: 'bg-obsidian', border: 'border-white/10', xp: 5 },
+            common: { label: 'Обычное', color: 'text-gray-200', bg: 'bg-obsidian', border: 'border-white/15', xp: 12 },
+            rare: { label: 'Редкое', color: 'text-purple-300', bg: 'bg-purple-500/10', border: 'border-purple-500/35', xp: 25 },
+            antique: { label: 'Коллекционное', color: 'text-amber-300', bg: 'bg-amber-500/10', border: 'border-amber-500/35', xp: 40 },
+            legendary: { label: 'Легендарное', color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/40', xp: 70 }
+        };
+
+        const ITEMS_CATALOG = [
+            // --- КРОССОВКИ ---
+            { id: 'snk_worn', tier: 'starter', category: 'sneakers', shape: 'shoebox', name: 'Поношенные беговые кроссовки', rarity: 'trash', baseValue: 25, appraisable: false },
+            { id: 'snk_nb550', tier: 'starter', category: 'sneakers', shape: 'shoebox', name: 'New Balance 550 White Green (в коробке)', rarity: 'common', baseValue: 145, appraisable: false },
+            { id: 'snk_dunk', tier: 'starter', category: 'sneakers', shape: 'shoebox', name: 'Nike SB Dunk Low Classic', rarity: 'rare', baseValue: 340, appraisable: true },
+            { id: 'snk_aj1', tier: 'pro', category: 'sneakers', shape: 'shoebox', name: 'Air Jordan 1 High Chicago Deadstock', rarity: 'legendary', baseValue: 1350, appraisable: true },
+            { id: 'snk_yeezy', tier: 'pro', category: 'sneakers', shape: 'shoebox', name: 'Adidas Yeezy Boost 350 Pirate Black', rarity: 'antique', baseValue: 680, appraisable: true },
+
+            // --- ОДЕЖДА И АКСЕССУАРЫ ---
+            { id: 'clt_rags', tier: 'starter', category: 'clothes', shape: 'garment_bag', name: 'Мешок старых офисных рубашек', rarity: 'trash', baseValue: 20, appraisable: false },
+            { id: 'clt_hoodie', tier: 'starter', category: 'clothes', shape: 'duffel_bag', name: 'Винтажный свитшот Champion 90-х', rarity: 'common', baseValue: 120, appraisable: false },
+            { id: 'clt_leather', tier: 'starter', category: 'clothes', shape: 'garment_bag', name: 'Кожаная косуха Schott NYC', rarity: 'rare', baseValue: 390, appraisable: true },
+            { id: 'clt_glasses', tier: 'pro', category: 'clothes', shape: 'small_case', name: 'Винтажные очки Cartier в футляре', rarity: 'antique', baseValue: 820, appraisable: true },
+            { id: 'clt_omega', tier: 'pro', category: 'clothes', shape: 'small_case', name: 'Механические часы Omega Seamaster', rarity: 'legendary', baseValue: 1650, appraisable: true },
+
+            // --- ТЕХНИКА И ГАДЖЕТЫ ---
+            { id: 'tch_cables', tier: 'starter', category: 'tech', shape: 'tech_crate', name: 'Коробка старых проводов и пультов', rarity: 'trash', baseValue: 15, appraisable: false },
+            { id: 'tch_snes', tier: 'starter', category: 'tech', shape: 'tech_crate', name: 'Приставка Super Nintendo + 4 картриджа', rarity: 'rare', baseValue: 290, appraisable: false },
+            { id: 'tch_senn', tier: 'starter', category: 'tech', shape: 'small_case', name: 'Студийные наушники Sennheiser HD 600', rarity: 'rare', baseValue: 260, appraisable: false },
+            { id: 'tch_wacom', tier: 'pro', category: 'tech', shape: 'tech_crate', name: 'Графический дисплей Wacom Cintiq', rarity: 'antique', baseValue: 640, appraisable: false },
+            { id: 'tch_leica', tier: 'pro', category: 'tech', shape: 'small_case', name: 'Дальномерная камера Leica M3 с объективом', rarity: 'legendary', baseValue: 1750, appraisable: true },
+
+            // --- МЕБЕЛЬ И ИНТЕРЬЕР ---
+            { id: 'frn_fridge_broken', tier: 'starter', category: 'furniture', shape: 'retro_fridge', name: 'Нерабочий ретро-холодильник 60-х', rarity: 'trash', baseValue: 60, appraisable: false, repairable: { cost: 110, newName: 'Отреставрированный холодильник Smeg Retro', newRarity: 'rare', newValue: 440 } },
+            { id: 'frn_mini_fridge', tier: 'starter', category: 'furniture', shape: 'mini_fridge', name: 'Мини-холодильник для напитков', rarity: 'common', baseValue: 130, appraisable: false },
+            { id: 'frn_lamp', tier: 'starter', category: 'furniture', shape: 'floor_lamp', name: 'Дизайнерский латунный торшер', rarity: 'rare', baseValue: 270, appraisable: false },
+            { id: 'frn_chair_torn', tier: 'starter', category: 'furniture', shape: 'armchair', name: 'Ободранное кожаное кресло', rarity: 'trash', baseValue: 55, appraisable: false, repairable: { cost: 95, newName: 'Винтажное кресло Eames после перетяжки', newRarity: 'rare', newValue: 390 } },
+            { id: 'frn_shelf', tier: 'starter', category: 'furniture', shape: 'bookshelf', name: 'Стеллаж с подборкой виниловых пластинок', rarity: 'rare', baseValue: 310, appraisable: true },
+            { id: 'frn_dresser', tier: 'pro', category: 'furniture', shape: 'dresser', name: 'Антикварный дубовый комод XIX века', rarity: 'antique', baseValue: 890, appraisable: true },
+
+            // --- АВТО, МОТО И ПК ---
+            { id: 'apc_tire_old', tier: 'starter', category: 'auto_pc', shape: 'car_wheel', name: 'Ржавый штампованный диск с лысой шиной', rarity: 'trash', baseValue: 35, appraisable: false, repairable: { cost: 85, newName: 'Отпескоструенный литой диск с новой резиной', newRarity: 'common', newValue: 260 } },
+            { id: 'apc_pc_old', tier: 'starter', category: 'auto_pc', shape: 'pc_tower', name: 'Пыльный системный блок 2008 года', rarity: 'trash', baseValue: 45, appraisable: false, repairable: { cost: 100, newName: 'Обслуженный игровой ПК в ретро-корпусе', newRarity: 'rare', newValue: 360 } },
+            { id: 'apc_helmet', tier: 'starter', category: 'auto_pc', shape: 'moto_helmet', name: 'Мотошлем Shoei с тонированным визором', rarity: 'rare', baseValue: 320, appraisable: false },
+            { id: 'apc_tools', tier: 'starter', category: 'auto_pc', shape: 'tool_chest', name: 'Инструментальный ящик Snap-on с ключами', rarity: 'rare', baseValue: 380, appraisable: false },
+            { id: 'apc_gpu_1080', tier: 'starter', category: 'auto_pc', shape: 'gpu_box', name: 'Видеокарта GTX 1080 Ti в антистатике', rarity: 'rare', baseValue: 295, appraisable: false },
+            { id: 'apc_bbs', tier: 'pro', category: 'auto_pc', shape: 'car_wheel', name: 'Кованый разборный диск BBS RS', rarity: 'antique', baseValue: 780, appraisable: true },
+            { id: 'apc_exhaust', tier: 'pro', category: 'auto_pc', shape: 'exhaust_pipe', name: 'Титановый выхлоп Akrapovic для спортбайка', rarity: 'antique', baseValue: 860, appraisable: false },
+            { id: 'apc_gpu_4090', tier: 'pro', category: 'auto_pc', shape: 'gpu_box', name: 'Запечатанная видеокарта RTX 4090 Founders', rarity: 'legendary', baseValue: 1680, appraisable: true },
+            { id: 'apc_v8', tier: 'pro', category: 'auto_pc', shape: 'engine_block', name: 'Контрактный блок двигателя V8 на поддоне', rarity: 'legendary', baseValue: 1920, appraisable: true },
+
+            // --- ТАЙНИКИ И АНТИКВАРИАТ ---
+            { id: 'str_junk', tier: 'starter', category: 'storage', shape: 'box', name: 'Макулатура и старые журналы', rarity: 'trash', baseValue: 10, appraisable: false },
+            { id: 'str_guitar', tier: 'starter', category: 'storage', shape: 'guitar_case', name: 'Электрогитара Fender Stratocaster в кофре', rarity: 'antique', baseValue: 490, appraisable: true },
+            { id: 'str_vase', tier: 'starter', category: 'storage', shape: 'fragile_box', name: 'Фарфоровый сервиз в коробке «Хрупкое»', rarity: 'rare', baseValue: 280, appraisable: true },
+            { id: 'str_safe_pro', tier: 'pro', category: 'storage', shape: 'safe_box', name: 'Тяжёлый оружейный сейф с коллекцией монет', rarity: 'legendary', baseValue: 1850, appraisable: true }
+        ];
+
+        const LOT_SCENARIOS = [
+            {
+                title: 'Забытая коллекция сникерхеда',
+                categoryKey: 'sneakers',
+                debtMonths: 3,
+                auctioneerQuote: '«Арендатор уехал в другой штат и оставил несколько аккуратных коробок из-под обуви и дорожную сумку на крючке.»',
+                detailNormal: '🔍 Внешний осмотр: на воротах свежая пломба, из-под двери не тянет сыростью.',
+                detailInsider: '🕵️ Инсайдер: грузчики видели фирменные коробки с галочкой и кофр с куртками.',
+                starterPool: ['snk_nb550', 'snk_dunk', 'clt_hoodie', 'snk_worn', 'frn_mini_fridge'],
+                proPool: ['snk_aj1', 'snk_yeezy', 'clt_glasses', 'snk_dunk', 'clt_leather']
+            },
+            {
+                title: 'Гараж автомеханика и байкера',
+                categoryKey: 'auto_pc',
+                debtMonths: 5,
+                auctioneerQuote: '«Внутри пахнет машинным маслом. Видны красные ящики с инструментом, покрышки и детали выхлопа.»',
+                detailNormal: '🔍 Внешний осмотр: у порога заметны следы от тяжёлых металлических ящиков.',
+                detailInsider: '🕵️ Инсайдер: среди запчастей есть фирменный мотошлем и дорогие кованые диски.',
+                starterPool: ['apc_tools', 'apc_helmet', 'apc_tire_old', 'frn_mini_fridge', 'str_junk'],
+                proPool: ['apc_v8', 'apc_bbs', 'apc_exhaust', 'apc_tools', 'apc_helmet']
+            },
+            {
+                title: 'Мастерская сборки игровых ПК',
+                categoryKey: 'auto_pc',
+                debtMonths: 2,
+                auctioneerQuote: '«Небольшой сухой бокс бывшего айтишника: системные блоки, коробки от комплектующих и пара консолей.»',
+                detailNormal: '🔍 Внешний осмотр: сухой бокс в центре ряда, замок без ржавчины.',
+                detailInsider: '🕵️ Инсайдер: на полке лежит запечатанная коробка с топовой видеокартой.',
+                starterPool: ['apc_gpu_1080', 'apc_pc_old', 'tch_snes', 'tch_senn', 'tch_cables'],
+                proPool: ['apc_gpu_4090', 'tch_wacom', 'apc_gpu_1080', 'tch_leica', 'apc_pc_old']
+            },
+            {
+                title: 'Наследство из старого особняка',
+                categoryKey: 'furniture',
+                debtMonths: 6,
+                auctioneerQuote: '«Сюда свезли обстановку при переезде: массивная мебель, коробки с пометкой "Хрупкое" и старинный кофр.»',
+                detailNormal: '🔍 Внешний осмотр: роллета закрыта плотно, сверху наклеена опись перевозчика.',
+                detailInsider: '🕵️ Инсайдер: внутри точно есть тяжёлый сейф или антикварный комод из массива.',
+                starterPool: ['frn_fridge_broken', 'frn_chair_torn', 'frn_lamp', 'frn_shelf', 'str_vase'],
+                proPool: ['str_safe_pro', 'frn_dresser', 'clt_omega', 'str_guitar', 'frn_lamp']
+            },
+            {
+                title: 'Склад ретро-студии и винила',
+                categoryKey: 'tech',
+                debtMonths: 4,
+                auctioneerQuote: '«Здесь хранилось оборудование фото- и аудиостудии: защитные кейсы, гитарный чехол и стеллаж с пластинками.»',
+                detailNormal: '🔍 Внешний осмотр: стандартная пломба на воротах, слышно как гудит вентиляция.',
+                detailInsider: '🕵️ Инсайдер: в маленьком кожаном футляре лежит редкая пленочная камера.',
+                starterPool: ['str_guitar', 'tch_senn', 'frn_shelf', 'clt_leather', 'str_junk'],
+                proPool: ['tch_leica', 'str_guitar', 'tch_wacom', 'clt_omega', 'frn_shelf']
+            }
+        ];
+
+        const RIVALS_BASE = [
+            {
+                id: 'sergey',
+                name: 'Сергей',
+                role: 'Осторожный ветеран',
+                avatar: '🤠',
+                aggressiveness: 0.45,
+                phrasesBid: ['Беру за эти деньги!', 'Добавлю немного.', 'Хороший бокс, поторгуемся.'],
+                phrasesPass: ['Слишком дорого для меня.', 'Пас, забирайте.', 'Не стоит оно столько.']
+            },
+            {
+                id: 'viktor',
+                name: 'Виктор',
+                role: 'Агрессивный перекуп',
+                avatar: '🕶️',
+                aggressiveness: 0.85,
+                phrasesBid: ['Перебиваю!', 'Этот лот мой!', 'Поднимаем ставки!'],
+                phrasesPass: ['Ладно, уступаю.', 'Бюджет на сегодня всё.', 'Пас, едем дальше.']
+            },
+            {
+                id: 'alina',
+                name: 'Алина',
+                role: 'Охотница за винтажем',
+                avatar: '🧢',
+                aggressiveness: 0.65,
+                phrasesBid: ['Чувствую там редкости!', 'Моя ставка выше.', 'Не отдам без боя!'],
+                phrasesPass: ['Выхожу из торгов.', 'Пусть вам повезёт.', 'Я пас.']
+            }
+        ];
+
+        const UPGRADES_CATALOG = [
+            {
+                id: 'insider',
+                icon: '🕵️',
+                name: 'Инсайдер на складе',
+                maxLevel: 2,
+                prices: [450, 1100],
+                desc: 'Ур. 1: грузчик шепнёт наводку о вещах внутри. Ур. 2: покажет примерную вилку стоимости бокса.'
+            },
+            {
+                id: 'guide',
+                icon: '📈',
+                name: 'Справочник реселлера',
+                maxLevel: 3,
+                prices: [400, 950, 1800],
+                desc: 'Показывает тренд спроса дня (+15% к цене категории) и повышает выручку от продажи на +10% за уровень.'
+            },
+            {
+                id: 'appraiser',
+                icon: '🔍',
+                name: 'Знакомый эксперт',
+                maxLevel: 2,
+                prices: [500, 1250],
+                desc: 'Ур. 1: скидка 50% на экспертизу и шанс 85%. Ур. 2: скидка 75% и шанс подтверждения 95%.'
+            },
+            {
+                id: 'van',
+                icon: '🚐',
+                name: 'Вместительный фургон',
+                maxLevel: 3,
+                prices: [400, 950, 1800],
+                desc: 'Позволяет участвовать в большем количестве лотов за день (до 5 боксов) и снижает плату за вывоз мусора.'
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * СОСТОЯНИЕ ИГРЫ И СОХРАНЕНИЕ В LOCALSTORAGE
+         * ============================================================================
+         */
+        const STORAGE_KEY = 'storage_wars_save_v3';
+
+        function defaultState() {
+            return {
+                balance: 2500,
+                day: 1,
+                lotIndex: 0,
+                level: 1,
+                xp: 0,
+                upgrades: {
+                    insider: 0,
+                    guide: 0,
+                    appraiser: 0,
+                    van: 1
+                },
+                trophies: [],
+                stats: {
+                    lotsWon: 0,
+                    totalProfit: 0
+                },
+                settings: {
+                    soundEnabled: true,
+                    volume: 80,
+                    theme: 'dark',
+                    fontWeight: 'normal'
+                }
+            };
+        }
+
+        function loadGame() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return defaultState();
+                const parsed = JSON.parse(raw);
+                const base = defaultState();
+                return {
+                    ...base,
+                    ...parsed,
+                    upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
+                    stats: { ...base.stats, ...(parsed.stats || {}) },
+                    settings: { ...base.settings, ...(parsed.settings || {}) },
+                    trophies: Array.isArray(parsed.trophies) ? parsed.trophies : []
+                };
+            } catch (e) {
+                return defaultState();
+            }
+        }
+
+        function saveGame() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+            } catch (e) {
+                // Игнорируем ограничения хранилища в песочнице
+            }
+        }
+
+        let gameState = loadGame();
+
+        function applyUserSettings() {
+            const s = gameState.settings;
+            sound.enabled = s.soundEnabled;
+            sound.volume = s.volume / 100;
+
+            document.body.classList.toggle('theme-light', s.theme === 'light');
+            document.body.classList.toggle('font-bold-mode', s.fontWeight === 'bold');
+
+            const soundBtnLabel = document.getElementById('sound-status-label');
+            const soundBtnIcon = document.getElementById('sound-status-icon');
+            const volSlider = document.getElementById('volume-slider');
+            const volLabel = document.getElementById('volume-value-label');
+
+            if (soundBtnLabel) soundBtnLabel.textContent = s.soundEnabled ? 'Вкл' : 'Выкл';
+            if (soundBtnIcon) soundBtnIcon.textContent = s.soundEnabled ? '🔊' : '🔇';
+            if (volSlider) volSlider.value = s.volume;
+            if (volLabel) volLabel.textContent = `${s.volume}%`;
+
+            const darkBtn = document.getElementById('btn-theme-dark');
+            const lightBtn = document.getElementById('btn-theme-light');
+            if (darkBtn && lightBtn) {
+                const isDark = s.theme === 'dark';
+                darkBtn.className = `py-2 px-3 rounded-xl border text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
+                    isDark ? 'bg-slatebox border-amber-500/50 text-amber-300' : 'bg-charcoal border-white/10 text-gray-400'
+                }`;
+                lightBtn.className = `py-2 px-3 rounded-xl border text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
+                    !isDark ? 'bg-slatebox border-amber-500/50 text-amber-300' : 'bg-charcoal border-white/10 text-gray-400'
+                }`;
+            }
+
+            const fontNormBtn = document.getElementById('btn-font-normal');
+            const fontBoldBtn = document.getElementById('btn-font-bold');
+            if (fontNormBtn && fontBoldBtn) {
+                const isBold = s.fontWeight === 'bold';
+                fontNormBtn.className = `py-2 px-3 rounded-xl border text-xs font-medium transition ${
+                    !isBold ? 'bg-slatebox border-amber-500/50 text-amber-300' : 'bg-charcoal border-white/10 text-gray-400'
+                }`;
+                fontBoldBtn.className = `py-2 px-3 rounded-xl border text-xs font-extrabold transition ${
+                    isBold ? 'bg-slatebox border-amber-500/50 text-amber-300' : 'bg-charcoal border-white/10 text-gray-400'
+                }`;
+            }
+        }
+
+        // Расчёт порога опыта для следующего уровня
+        function getXpForNextLevel(lvl) {
+            return lvl * 120;
+        }
+
+        function getTrophyXpMultiplier() {
+            return 1 + (gameState.trophies ? gameState.trophies.length * 0.05 : 0);
+        }
+
+        function isVipWeekendDay() {
+            return gameState.day % 5 === 0;
+        }
+
+        // Начисление XP с проверкой повышения уровня и бонусом от витрины трофеев
+        function addPlayerXP(amount) {
+            const wasProBefore = isProLeague();
+            const boosted = Math.round(amount * getTrophyXpMultiplier());
+            const effectiveXp = (gameState.level >= 5 && gameState.balance < 5000)
+                ? Math.max(1, Math.round(boosted * 0.35))
+                : boosted;
+
+            gameState.xp += effectiveXp;
+            let leveledUp = false;
+            while (gameState.xp >= getXpForNextLevel(gameState.level)) {
+                gameState.xp -= getXpForNextLevel(gameState.level);
+                gameState.level++;
+                leveledUp = true;
+            }
+            if (leveledUp) {
+                sound.playLevelUp();
+                if (!wasProBefore && isProLeague()) {
+                    showToast('🎉 Достигнут 5-й уровень и $5,000! Открыта Профи-лига!', 'success');
+                } else if (gameState.level === 5 && gameState.balance < 5000) {
+                    showToast('⬆️ Достигнут LVL 5! Накопите $5,000 для входа в Профи-лигу (до этого рост XP замедлен).', 'info');
+                } else {
+                    showToast(`⬆️ Новый уровень: LVL ${gameState.level}!`, 'success');
+                }
+            }
+            updateHUD();
+            saveGame();
+        }
+
+        // Проверка: вышел ли игрок из Лиги Новичков (нужны И 5+ уровень, И баланс >= $5,000)
+        function isProLeague() {
+            return gameState.level >= 5 && gameState.balance >= 5000;
+        }
+
+        function getLotsPerDay() {
+            return 3 + (gameState.upgrades.van - 1);
+        }
+
+        /**
+         * ============================================================================
+         * ПЕРЕМЕННЫЕ ДНЯ, РЯДА ГАРАЖЕЙ И ТЕКУЩЕГО АУКЦИОНА
+         * ============================================================================
+         */
+        let dayLots = [];
+        let hotCategoryKey = 'sneakers';
+        let currentPhase = 'auction';
+        let wonCost = 0;
+
+        let auctionState = {
+            currentBid: 100,
+            highestBidderId: null,
+            highestBidderName: 'Старт',
+            playerPassed: false,
+            rivals: [],
+            callStage: 0,
+            tickCounter: 0,
+            loopId: null
+        };
+
+        /**
+         * ============================================================================
+         * ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ UI
+         * ============================================================================
+         */
+        function formatMoney(val) {
+            const sign = val < 0 ? '-' : '';
+            return sign + '$' + Math.abs(Math.round(val)).toLocaleString('en-US');
+        }
+
+        function getLevelTitle(lvl) {
+            if (lvl < 3) return 'Новичок';
+            if (lvl < 5) return 'Перекупщик';
+            if (lvl < 8) return 'Охотник за дропами';
+            if (lvl < 12) return 'Акула аукционов';
+            return 'Легенда Складов';
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-charcoal border-white/15 text-gray-200',
+                success: 'bg-charcoal border-emerald-500/40 text-emerald-300',
+                error: 'bg-charcoal border-red-500/40 text-red-300'
+            }[type] || 'bg-charcoal border-white/15 text-gray-200';
+
+            toast.className = `px-4 py-2.5 rounded-xl border ${colors} text-xs font-medium shadow-xl transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2900);
+        }
+
+        function updateHUD() {
+            const totalToday = getLotsPerDay();
+            const currentNum = Math.min(gameState.lotIndex + 1, totalToday);
+            document.getElementById('hud-day-badge').textContent = `День ${gameState.day} • Бокс ${currentNum}/${totalToday}`;
+            document.getElementById('hud-balance').textContent = formatMoney(gameState.balance);
+
+            const trophyCount = gameState.trophies ? gameState.trophies.length : 0;
+            const trophyCountEl = document.getElementById('hud-trophy-count');
+            if (trophyCountEl) trophyCountEl.textContent = trophyCount;
+
+            const vipBadge = document.getElementById('hud-vip-badge');
+            if (vipBadge) vipBadge.classList.toggle('hidden', !isVipWeekendDay());
+
+            const pro = isProLeague();
+            const leagueBadge = document.getElementById('hud-league-badge');
+            if (pro) {
+                leagueBadge.textContent = 'Профи-лига';
+                leagueBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30';
+                document.getElementById('sector-label').textContent = isVipWeekendDay()
+                    ? 'VIP-СЕКТОР • АУКЦИОН ВЫХОДНОГО ДНЯ'
+                    : 'КОРПУС B • ЭЛИТНЫЙ РЯД';
+            } else if (gameState.level >= 5 && gameState.balance < 5000) {
+                leagueBadge.textContent = 'Лига новичков (нужно $5k • XP x0.35)';
+                leagueBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/25';
+                document.getElementById('sector-label').textContent = isVipWeekendDay()
+                    ? 'VIP-СЕКТОР • АУКЦИОН ВЫХОДНОГО ДНЯ'
+                    : 'КОРПУС A • СТАРТОВЫЙ РЯД';
+            } else {
+                leagueBadge.textContent = 'Лига новичков (до LVL 5 и $5k)';
+                leagueBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/25';
+                document.getElementById('sector-label').textContent = isVipWeekendDay()
+                    ? 'VIP-СЕКТОР • АУКЦИОН ВЫХОДНОГО ДНЯ'
+                    : 'КОРПУС A • СТАРТОВЫЙ РЯД';
+            }
+
+            // Обновляем уровень и прогресс-бар XP
+            const nextXp = getXpForNextLevel(gameState.level);
+            const pct = Math.min(100, Math.round((gameState.xp / nextXp) * 100));
+            document.getElementById('hud-level').textContent = `LVL ${gameState.level} • ${getLevelTitle(gameState.level)}`;
+            document.getElementById('hud-xp-text').textContent = `${gameState.xp}/${nextXp} XP`;
+            document.getElementById('hud-xp-bar').style.width = `${pct}%`;
+
+            // Адаптируем шаги кнопок ставок под текущую лигу
+            updateBidButtonSteps(pro);
+        }
+
+        function updateBidButtonSteps(pro) {
+            const steps = pro ? [50, 100, 250] : [25, 50, 150];
+            const btns = document.querySelectorAll('.bid-btn');
+            btns.forEach((btn, idx) => {
+                const val = steps[idx];
+                btn.dataset.bid = val;
+                btn.textContent = `+$${val}`;
+            });
+        }
+
+        function switchRightPanel(panelId) {
+            ['panel-auction', 'panel-breach', 'panel-reveal', 'panel-summary'].forEach(id => {
+                document.getElementById(id).classList.toggle('hidden', id !== panelId);
+            });
+        }
+
+        /**
+         * ============================================================================
+         * ГЕНЕРАЦИЯ РЯДА ГАРАЖЕЙ, ОРГАНИЧЕСКИХ ПЛАНИРОВОК И ПЛАВНЫЙ ПЕРЕЕЗД КАМЕРЫ
+         * ============================================================================
+         */
+        // Разнообразные шаблоны пространственной расстановки внутри бокса (пол: Y 148..204, настенные крючки: Y 78..96)
+        const GARAGE_LAYOUT_TEMPLATES = [
+            // 1. Крупный предмет у правой стены, стопка коробок слева у входа
+            [
+                { x: 192, y: 156, scale: 0.90 },
+                { x: 112, y: 152, scale: 0.78 },
+                { x: 64,  y: 184, scale: 0.88 },
+                { x: 146, y: 198, scale: 0.94 }
+            ],
+            // 2. Мебель в левом дальнем углу, вещи раскиданы веером впереди
+            [
+                { x: 68,  y: 154, scale: 0.88 },
+                { x: 162, y: 152, scale: 0.78 },
+                { x: 108, y: 196, scale: 0.92 },
+                { x: 196, y: 192, scale: 0.90 }
+            ],
+            // 3. Диагональная россыпь от дальнего левого угла к правому входу
+            [
+                { x: 62,  y: 150, scale: 0.76 },
+                { x: 124, y: 164, scale: 0.84 },
+                { x: 188, y: 174, scale: 0.88 },
+                { x: 92,  y: 202, scale: 0.95 }
+            ],
+            // 4. Центр занят крупным объектом, коробки по бокам у стен
+            [
+                { x: 130, y: 150, scale: 0.86 },
+                { x: 60,  y: 174, scale: 0.84 },
+                { x: 200, y: 176, scale: 0.84 },
+                { x: 134, y: 202, scale: 0.94 }
+            ],
+            // 5. Хаотичный склад (вещи сгруппированы ближе к правой половине и центру)
+            [
+                { x: 186, y: 150, scale: 0.82 },
+                { x: 136, y: 162, scale: 0.80 },
+                { x: 74,  y: 192, scale: 0.90 },
+                { x: 176, y: 198, scale: 0.94 }
+            ]
+        ];
+
+        const TALL_SHAPES = new Set(['retro_fridge', 'bookshelf', 'floor_lamp', 'guitar_case', 'pc_tower', 'engine_block']);
+        const WIDE_SHAPES = new Set(['dresser', 'armchair', 'safe_box', 'tool_chest', 'exhaust_pipe']);
+        // Сумки и кофры с одеждой вешаются на настенные крючки внутри гаража!
+        const WALL_HANGING_SHAPES = new Set(['duffel_bag', 'garment_bag']);
+
+        function generateDayLots() {
+            const count = getLotsPerDay();
+            const catKeys = Object.keys(CATEGORIES);
+            hotCategoryKey = catKeys[(gameState.day + Math.floor(Math.random() * catKeys.length)) % catKeys.length];
+
+            const pro = isProLeague();
+            const vipDay = isVipWeekendDay();
+            const scaleMult = (pro
+                ? (1.1 + Math.max(0, gameState.level - 5) * 0.12)
+                : (0.95 + (gameState.level - 1) * 0.06)) * (vipDay ? 1.2 : 1.0);
+
+            const lots = [];
+
+            for (let i = 0; i < count; i++) {
+                const scenario = LOT_SCENARIOS[Math.floor(Math.random() * LOT_SCENARIOS.length)];
+                const boxNum = 100 + gameState.day * 10 + i + 1;
+
+                // В VIP-день (каждый 5-й день) в пул добавляются более редкие находки
+                let sourcePoolIds = [...(pro ? scenario.proPool : scenario.starterPool)];
+                if (vipDay) {
+                    const bonusTier = pro ? 'pro' : 'starter';
+                    const highTierPool = ITEMS_CATALOG.filter(it => it.tier === bonusTier && (it.rarity === 'antique' || it.rarity === 'legendary'));
+                    if (highTierPool.length > 0) {
+                        const bonusItem = highTierPool[Math.floor(Math.random() * highTierPool.length)];
+                        sourcePoolIds[0] = bonusItem.id;
+                    }
+                }
+                const shuffledPool = sourcePoolIds.sort(() => Math.random() - 0.5).slice(0, 4);
+
+                // Выбираем случайную планировку и добавляем лёгкий органический разброс координат
+                const baseLayout = GARAGE_LAYOUT_TEMPLATES[Math.floor(Math.random() * GARAGE_LAYOUT_TEMPLATES.length)];
+                const jitteredSlots = baseLayout.map(s => ({
+                    x: Math.max(54, Math.min(206, s.x + Math.round((Math.random() - 0.5) * 14))),
+                    y: Math.max(148, Math.min(204, s.y + Math.round((Math.random() - 0.5) * 8))),
+                    scale: s.scale
+                }));
+
+                // Сортируем напольные слоты по Y (сначала дальние у задней стены, потом ближние у входа)
+                jitteredSlots.sort((a, b) => a.y - b.y);
+
+                const sortedTemplates = shuffledPool
+                    .map(id => ITEMS_CATALOG.find(it => it.id === id) || ITEMS_CATALOG[0])
+                    .sort((a, b) => {
+                        const weightA = TALL_SHAPES.has(a.shape) ? 2 : WIDE_SHAPES.has(a.shape) ? 1 : 0;
+                        const weightB = TALL_SHAPES.has(b.shape) ? 2 : WIDE_SHAPES.has(b.shape) ? 1 : 0;
+                        return weightB - weightA;
+                    });
+
+                let wallHookIdx = 0;
+                const wallHooks = [
+                    { x: 64, y: 86, scale: 0.86 },
+                    { x: 196, y: 86, scale: 0.86 }
+                ];
+
+                const items = sortedTemplates.map((tpl, idx) => {
+                    const trendMult = (tpl.category === hotCategoryKey && gameState.upgrades.guide > 0) ? 1.15 : 1.0;
+                    const finalVal = Math.round((tpl.baseValue * scaleMult * trendMult) / 5) * 5;
+
+                    let assignedSlot = jitteredSlots[idx];
+                    let isWallMounted = false;
+                    if (WALL_HANGING_SHAPES.has(tpl.shape) && wallHookIdx < wallHooks.length) {
+                        assignedSlot = wallHooks[wallHookIdx++];
+                        isWallMounted = true;
+                    }
+
+                    return {
+                        uid: `lot_${i}_item_${idx}`,
+                        catalogId: tpl.id,
+                        slot: assignedSlot,
+                        isWallMounted,
+                        shape: tpl.shape,
+                        category: tpl.category,
+                        name: tpl.name,
+                        rarity: tpl.rarity,
+                        value: finalVal,
+                        appraisable: tpl.appraisable && finalVal >= 220,
+                        appraised: false,
+                        appraiseSuccess: false,
+                        repairable: tpl.repairable ? {
+                            cost: tpl.repairable.cost,
+                            newName: tpl.repairable.newName,
+                            newRarity: tpl.repairable.newRarity,
+                            newValue: Math.round((tpl.repairable.newValue * scaleMult) / 5) * 5
+                        } : null,
+                        repaired: false,
+                        keptAsTrophy: false,
+                        revealed: false
+                    };
+                });
+
+                // Сортируем итоговый массив для рендера: сначала настенные, затем от дальнего пола к переднему
+                items.sort((a, b) => (a.isWallMounted === b.isWallMounted ? a.slot.y - b.slot.y : a.isWallMounted ? -1 : 1));
+
+                const startBid = pro
+                    ? (150 + Math.floor(Math.random() * 3) * 50)
+                    : (50 + Math.floor(Math.random() * 4) * 25);
+
+                lots.push({
+                    index: i,
+                    boxNumber: `БОКС #${boxNum}`,
+                    shortNum: `#${boxNum}`,
+                    scenario,
+                    startBid,
+                    doorOpen: false,
+                    status: 'pending',
+                    items
+                });
+            }
+
+            return lots;
+        }
+
+        function renderGarageComplex() {
+            const track = document.getElementById('garage-track');
+            track.innerHTML = '';
+
+            const allCards = [
+                { isDeco: true, shortNum: `#${99 + gameState.day * 10}` },
+                ...dayLots,
+                { isDeco: true, shortNum: `#${101 + gameState.day * 10 + dayLots.length}` }
+            ];
+
+            allCards.forEach((entry) => {
+                const unit = document.createElement('div');
+                unit.className = 'garage-unit shrink-0 w-[62%] sm:w-[46%] px-1.5 flex flex-col justify-between transition-opacity duration-500';
+
+                if (entry.isDeco) {
+                    unit.classList.add('opacity-35');
+                    unit.innerHTML = buildGarageUnitHTML(entry.shortNum, 'СДАН', null, true);
+                } else {
+                    unit.dataset.lotIndex = entry.index;
+                    unit.innerHTML = buildGarageUnitHTML(entry.shortNum, 'ЛОТ', entry, false);
+                }
+
+                track.appendChild(unit);
+            });
+
+            bindGarageInteractions();
+            updateCameraPosition(false);
+        }
+
+        function buildGarageUnitHTML(shortNum, tagText, lot, isDeco) {
+            const isOpen = lot && lot.doorOpen;
+            const itemsSVG = lot ? lot.items.map(item => `
+                <g class="loot-hotspot" data-lot-idx="${lot.index}" data-item-uid="${item.uid}" transform="translate(${item.slot.x}, ${item.slot.y}) scale(${item.slot.scale})">
+                    <circle class="hover-ring" cx="0" cy="0" r="32" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    ${getCompactShapeSVG(item.shape, item.revealed, item.rarity, item.isWallMounted)}
+                </g>
+            `).join('') : '';
+
+            const statusBadgeColor = !lot
+                ? 'text-gray-500 border-white/10'
+                : lot.status === 'won'
+                    ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10'
+                    : lot.status === 'lost'
+                        ? 'text-gray-400 border-white/10 bg-white/5'
+                        : 'text-amber-300 border-amber-500/30 bg-amber-500/10';
+
+            return `
+                <div class="h-full bg-[#101216] border border-white/[0.09] rounded-xl p-2 flex flex-col justify-between relative">
+                    <div class="flex items-center justify-between px-1.5 py-1 bg-obsidian rounded-lg border border-white/[0.07] mb-1.5">
+                        <span class="font-mono text-xs font-bold text-gray-200">БОКС ${shortNum}</span>
+                        <span id="${lot ? `unit-badge-${lot.index}` : ''}" class="font-mono text-[10px] px-1.5 py-0.5 rounded border ${statusBadgeColor}">
+                            ${isDeco ? 'ЗАНЯТ' : (lot.status === 'won' ? 'ВЫКУПЛЕН' : lot.status === 'lost' ? 'ПРОДАН' : 'ЗАКРЫТ')}
+                        </span>
+                    </div>
+
+                    <div class="relative flex-1 w-full bg-[#090a0c] rounded-lg border border-white/[0.08] overflow-hidden">
+                        <svg viewBox="0 0 260 240" class="w-full h-full preserve-3d">
+                            <!-- Задняя гофрированная стена, боковые стены и пол -->
+                            <rect x="26" y="18" width="208" height="155" fill="#14171c" stroke="#222630" stroke-width="1.5"/>
+                            <g stroke="#1a1e26" stroke-width="1">
+                                <line x1="56" y1="18" x2="56" y2="173"/>
+                                <line x1="92" y1="18" x2="92" y2="173"/>
+                                <line x1="130" y1="18" x2="130" y2="173"/>
+                                <line x1="168" y1="18" x2="168" y2="173"/>
+                                <line x1="204" y1="18" x2="204" y2="173"/>
+                            </g>
+                            <polygon points="8,8 26,18 26,173 8,225" fill="#101216" stroke="#1e222b" stroke-width="1.5"/>
+                            <polygon points="252,8 234,18 234,173 252,225" fill="#101216" stroke="#1e222b" stroke-width="1.5"/>
+                            <polygon points="26,173 234,173 252,225 8,225" fill="#181b22" stroke="#232833" stroke-width="1.5"/>
+
+                            <!-- Потолочный светильник и настенные крючки для сумок/чехлов -->
+                            <rect x="112" y="12" width="36" height="4" rx="2" fill="#fde68a" opacity="0.6"/>
+                            <circle cx="64" cy="54" r="2.5" fill="#6b7280"/>
+                            <path d="M64,54 L64,61 Q64,64 61,64" fill="none" stroke="#9ca3af" stroke-width="1.6"/>
+                            <circle cx="196" cy="54" r="2.5" fill="#6b7280"/>
+                            <path d="M196,54 L196,61 Q196,64 199,64" fill="none" stroke="#9ca3af" stroke-width="1.6"/>
+
+                            <g id="${lot ? `unit-items-${lot.index}` : ''}">
+                                ${itemsSVG}
+                            </g>
+
+                            <!-- Роллетная дверь с интерактивной ручкой снизу -->
+                            <g id="${lot ? `unit-shutter-${lot.index}` : ''}" data-lot-idx="${lot ? lot.index : ''}" class="shutter-door ${isOpen ? 'shutter-open' : ''}">
+                                <rect x="8" y="8" width="244" height="218" fill="#1d2129" stroke="#2f3542" stroke-width="2"/>
+                                <g stroke="#12151a" stroke-width="2">
+                                    <line x1="10" y1="32" x2="250" y2="32"/>
+                                    <line x1="10" y1="56" x2="250" y2="56"/>
+                                    <line x1="10" y1="80" x2="250" y2="80"/>
+                                    <line x1="10" y1="104" x2="250" y2="104"/>
+                                    <line x1="10" y1="128" x2="250" y2="128"/>
+                                    <line x1="10" y1="152" x2="250" y2="152"/>
+                                    <line x1="10" y1="176" x2="250" y2="176"/>
+                                    <line x1="10" y1="200" x2="250" y2="200"/>
+                                </g>
+                                <!-- Подсказка при готовности к открытию -->
+                                <g id="${lot ? `unit-shutter-hint-${lot.index}` : ''}" class="hidden pointer-events-none">
+                                    <rect x="66" y="154" width="128" height="20" rx="6" fill="#0b0c0e" fill-opacity="0.92" stroke="#f59e0b" stroke-width="1"/>
+                                    <text x="130" y="167" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="Inter, sans-serif">Кликни по ручке ворот</text>
+                                </g>
+                                <!-- Ручка замка ворот (прямоугольник с оранжевой точкой) -->
+                                <g class="shutter-handle">
+                                    <rect class="shutter-handle-frame" x="108" y="182" width="44" height="16" rx="4" fill="#111318" stroke="#4b5563" stroke-width="1.5"/>
+                                    <circle cx="130" cy="190" r="3" fill="#f59e0b"/>
+                                </g>
+                            </g>
+
+                            <path d="M 0,0 L 260,0 L 260,240 L 0,240 Z M 8,8 L 8,225 L 252,225 L 252,8 Z" fill="#0d0f13" fill-rule="evenodd"/>
+                            <rect x="8" y="8" width="244" height="217" fill="none" stroke="#2a2f3b" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ДЕТАЛИЗИРОВАННЫЕ SVG-МОДЕЛИ ПРЕДМЕТОВ ВНУТРИ ГАРАЖА
+        function getCompactShapeSVG(shape, revealed, rarity, isWallMounted = false) {
+            const strokeColor = revealed
+                ? (rarity === 'legendary' ? '#10b981' : rarity === 'antique' ? '#f59e0b' : rarity === 'rare' ? '#a855f7' : '#6b7280')
+                : '#525b6b';
+
+            const checkMark = revealed
+                ? `<circle cx="0" cy="-30" r="7" fill="#10b981" stroke="#0b0c0e" stroke-width="1.2"/><text x="0" y="-27" text-anchor="middle" fill="#0b0c0e" font-size="9" font-weight="bold">✓</text>`
+                : '';
+
+            switch (shape) {
+                case 'retro_fridge':
+                    return `
+                        <ellipse cx="0" cy="24" rx="23" ry="5" fill="rgba(0,0,0,0.55)"/>
+                        <rect class="item-outline" x="-18" y="-35" width="36" height="57" rx="8" fill="#2d3748" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <rect x="-15" y="-32" width="30" height="51" rx="6" fill="none" stroke="#4a5568" stroke-width="0.8"/>
+                        <line x1="-18" y1="-12" x2="18" y2="-12" stroke="#111827" stroke-width="1.8"/>
+                        <rect x="-13" y="-25" width="3" height="9" rx="1.5" fill="#cbd5e1"/>
+                        <rect x="-13" y="-6" width="3" height="14" rx="1.5" fill="#cbd5e1"/>
+                        <rect x="-5" y="-28" width="10" height="3" rx="1" fill="#94a3b8"/>
+                        <rect x="-14" y="22" width="5" height="2" rx="1" fill="#1f2937"/>
+                        <rect x="9" y="22" width="5" height="2" rx="1" fill="#1f2937"/>
+                        ${checkMark}
+                    `;
+                case 'mini_fridge':
+                    return `
+                        <ellipse cx="0" cy="20" rx="20" ry="5" fill="rgba(0,0,0,0.48)"/>
+                        <rect class="item-outline" x="-16" y="-17" width="32" height="35" rx="4" fill="#28303d" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <rect x="-13" y="-14" width="26" height="29" rx="2" fill="none" stroke="#475569" stroke-width="0.8"/>
+                        <rect x="-11" y="-10" width="2.5" height="11" rx="1" fill="#cbd5e1"/>
+                        <circle cx="9" cy="-11" r="1.5" fill="#10b981"/>
+                        ${checkMark}
+                    `;
+                case 'armchair':
+                    return `
+                        <ellipse cx="0" cy="22" rx="27" ry="6" fill="rgba(0,0,0,0.52)"/>
+                        <rect x="-16" y="17" width="3" height="5" fill="#1f2937"/>
+                        <rect x="13" y="17" width="3" height="5" fill="#1f2937"/>
+                        <rect class="item-outline" x="-19" y="-20" width="38" height="26" rx="7" fill="#422c22" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <circle cx="-8" cy="-10" r="1.3" fill="#261812"/>
+                        <circle cx="8" cy="-10" r="1.3" fill="#261812"/>
+                        <circle cx="-8" cy="-2" r="1.3" fill="#261812"/>
+                        <circle cx="8" cy="-2" r="1.3" fill="#261812"/>
+                        <rect class="item-outline" x="-24" y="-5" width="8" height="22" rx="3.5" fill="#332119" stroke="${strokeColor}" stroke-width="1.5"/>
+                        <rect class="item-outline" x="16" y="-5" width="8" height="22" rx="3.5" fill="#332119" stroke="${strokeColor}" stroke-width="1.5"/>
+                        <rect class="item-outline" x="-16" y="3" width="32" height="14" rx="4" fill="#52372b" stroke="${strokeColor}" stroke-width="1.5"/>
+                        ${checkMark}
+                    `;
+                case 'dresser':
+                    return `
+                        <ellipse cx="0" cy="22" rx="29" ry="6" fill="rgba(0,0,0,0.5)"/>
+                        <rect x="-22" y="17" width="4" height="5" fill="#291d13"/>
+                        <rect x="18" y="17" width="4" height="5" fill="#291d13"/>
+                        <rect class="item-outline" x="-25" y="-17" width="50" height="34" rx="3" fill="#4c3523" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <rect x="-27" y="-19" width="54" height="3.5" rx="1.5" fill="#5c402b"/>
+                        <rect x="-21" y="-13" width="42" height="8" rx="1" fill="#3f2b1c" stroke="#291d13" stroke-width="1"/>
+                        <rect x="-21" y="-2" width="42" height="8" rx="1" fill="#3f2b1c" stroke="#291d13" stroke-width="1"/>
+                        <rect x="-21" y="9" width="42" height="7" rx="1" fill="#3f2b1c" stroke="#291d13" stroke-width="1"/>
+                        <circle cx="-7" cy="-9" r="1.6" fill="#f59e0b"/>
+                        <circle cx="7" cy="-9" r="1.6" fill="#f59e0b"/>
+                        <circle cx="-7" cy="2" r="1.6" fill="#f59e0b"/>
+                        <circle cx="7" cy="2" r="1.6" fill="#f59e0b"/>
+                        <circle cx="-7" cy="12.5" r="1.6" fill="#f59e0b"/>
+                        <circle cx="7" cy="12.5" r="1.6" fill="#f59e0b"/>
+                        ${checkMark}
+                    `;
+                case 'floor_lamp':
+                    return `
+                        <ellipse cx="0" cy="24" rx="14" ry="4" fill="rgba(0,0,0,0.48)"/>
+                        <ellipse cx="0" cy="23" rx="9" ry="2.5" fill="#475569"/>
+                        <line x1="0" y1="-15" x2="0" y2="23" stroke="#cbd5e1" stroke-width="2.6"/>
+                        <line x1="4" y1="-14" x2="4" y2="-7" stroke="#f59e0b" stroke-width="1.2"/>
+                        <polygon class="item-outline" points="-13,-14 13,-14 9,-33 -9,-33" fill="#574836" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <ellipse cx="0" cy="-14" rx="11" ry="2" fill="#fde68a" opacity="0.35"/>
+                        ${checkMark}
+                    `;
+                case 'bookshelf':
+                    return `
+                        <ellipse cx="0" cy="24" rx="22" ry="5" fill="rgba(0,0,0,0.5)"/>
+                        <rect class="item-outline" x="-19" y="-33" width="38" height="55" rx="2.5" fill="#2e231c" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <line x1="-19" y1="-15" x2="19" y2="-15" stroke="#4a392d" stroke-width="1.8"/>
+                        <line x1="-19" y1="3" x2="19" y2="3" stroke="#4a392d" stroke-width="1.8"/>
+                        <rect x="-15" y="-27" width="4" height="11" fill="#3b82f6"/>
+                        <rect x="-10" y="-26" width="3.5" height="10" fill="#ef4444"/>
+                        <rect x="-5" y="-28" width="4" height="12" fill="#f59e0b"/>
+                        <rect x="3" y="-25" width="4" height="9" fill="#10b981"/>
+                        <rect x="-14" y="-9" width="4" height="11" fill="#8b5cf6"/>
+                        <rect x="-9" y="-8" width="4" height="10" fill="#64748b"/>
+                        <circle cx="8" cy="-4" r="5" fill="#111827" stroke="#9ca3af" stroke-width="1"/>
+                        <circle cx="8" cy="-4" r="1.5" fill="#f59e0b"/>
+                        ${checkMark}
+                    `;
+                case 'shoebox':
+                    return `
+                        <ellipse cx="0" cy="18" rx="26" ry="6" fill="rgba(0,0,0,0.48)"/>
+                        <rect class="item-outline" x="-22" y="-10" width="44" height="26" rx="2.5" fill="#334155" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <rect class="item-outline" x="-24" y="-15" width="48" height="7" rx="2" fill="#475569" stroke="${strokeColor}" stroke-width="1.5"/>
+                        <rect x="-17" y="-3" width="11" height="7" rx="1" fill="#f8fafc" opacity="0.85"/>
+                        <line x1="-15" y1="-1" x2="-8" y2="-1" stroke="#0f172a" stroke-width="1.2"/>
+                        <line x1="-15" y1="2" x2="-10" y2="2" stroke="#0f172a" stroke-width="1"/>
+                        <path d="M2,5 Q9,8 16,0 Q10,4 2,5 Z" fill="#f59e0b"/>
+                        ${checkMark}
+                    `;
+                case 'garment_bag':
+                    return `
+                        ${isWallMounted
+                            ? `<path d="M-3,-25 Q0,-31 3,-25" fill="none" stroke="#cbd5e1" stroke-width="2"/>`
+                            : `<ellipse cx="0" cy="23" rx="22" ry="5" fill="rgba(0,0,0,0.45)"/>`
+                        }
+                        <path class="item-outline" d="M-12,-21 L12,-21 L17,-13 L17,21 L-17,21 L-17,-13 Z" fill="#262c36" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <line x1="0" y1="-21" x2="0" y2="21" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+                        <rect x="-2" y="-14" width="4" height="4" rx="1" fill="#cbd5e1"/>
+                        <rect x="6" y="-8" width="6" height="4" rx="0.8" fill="#f8fafc" opacity="0.8"/>
+                        ${checkMark}
+                    `;
+                case 'small_case':
+                    return `
+                        <ellipse cx="0" cy="16" rx="21" ry="5" fill="rgba(0,0,0,0.48)"/>
+                        <path d="M-6,-9 L-6,-13 L6,-13 L6,-9" fill="none" stroke="#9ca3af" stroke-width="1.8"/>
+                        <rect class="item-outline" x="-17" y="-9" width="34" height="23" rx="4" fill="#2d231c" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <line x1="-17" y1="2" x2="17" y2="2" stroke="#f59e0b" stroke-width="1.4"/>
+                        <rect x="-11" y="-1" width="4" height="6" rx="1" fill="#fbbf24"/>
+                        <rect x="7" y="-1" width="4" height="6" rx="1" fill="#fbbf24"/>
+                        ${checkMark}
+                    `;
+                case 'duffel_bag':
+                    return `
+                        ${isWallMounted
+                            ? `<path d="M-12,-11 Q0,-29 12,-11" fill="none" stroke="#9ca3af" stroke-width="2.2"/>`
+                            : `<ellipse cx="0" cy="18" rx="28" ry="6" fill="rgba(0,0,0,0.48)"/>
+                               <path d="M-11,-11 Q0,-21 11,-11" fill="none" stroke="#9ca3af" stroke-width="2"/>`
+                        }
+                        <rect class="item-outline" x="-23" y="-11" width="46" height="26" rx="11" fill="#23303d" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <rect x="-14" y="-6" width="28" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.2"/>
+                        <line x1="-21" y1="-2" x2="21" y2="-2" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="2.5 1.5"/>
+                        <rect x="-13" y="-11" width="4" height="26" fill="#111827"/>
+                        <rect x="9" y="-11" width="4" height="26" fill="#111827"/>
+                        <rect x="-4" y="2" width="8" height="5" rx="1" fill="#f59e0b" opacity="0.85"/>
+                        ${checkMark}
+                    `;
+                case 'tech_crate':
+                    return `
+                        <ellipse cx="0" cy="19" rx="26" ry="6" fill="rgba(0,0,0,0.48)"/>
+                        <rect class="item-outline" x="-23" y="-14" width="46" height="31" rx="3.5" fill="#1e293b" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <line x1="-23" y1="-4" x2="23" y2="-4" stroke="#475569" stroke-width="1.8"/>
+                        <line x1="-14" y1="-14" x2="-14" y2="17" stroke="#334155" stroke-width="2"/>
+                        <line x1="14" y1="-14" x2="14" y2="17" stroke="#334155" stroke-width="2"/>
+                        <rect x="-16" y="-7" width="4" height="6" rx="1" fill="#f59e0b"/>
+                        <rect x="12" y="-7" width="4" height="6" rx="1" fill="#f59e0b"/>
+                        <rect x="-6" y="3" width="12" height="5" rx="1" fill="#38bdf8" opacity="0.6"/>
+                        ${checkMark}
+                    `;
+                case 'pc_tower':
+                    return `
+                        <ellipse cx="0" cy="22" rx="18" ry="5" fill="rgba(0,0,0,0.48)"/>
+                        <rect class="item-outline" x="-14" y="-23" width="28" height="43" rx="3" fill="#191d26" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <rect x="-10" y="-19" width="20" height="5" rx="1" fill="#2d3342"/>
+                        <rect x="-10" y="-12" width="20" height="5" rx="1" fill="#2d3342"/>
+                        <circle cx="0" cy="-1" r="3" fill="#374151" stroke="#60a5fa" stroke-width="1"/>
+                        <g stroke="#374151" stroke-width="1.2">
+                            <line x1="-9" y1="7" x2="9" y2="7"/>
+                            <line x1="-9" y1="11" x2="9" y2="11"/>
+                            <line x1="-9" y1="15" x2="9" y2="15"/>
+                        </g>
+                        ${checkMark}
+                    `;
+                case 'guitar_case':
+                    return `
+                        <ellipse cx="0" cy="23" rx="20" ry="5" fill="rgba(0,0,0,0.48)"/>
+                        <path class="item-outline" d="M-7,-25 L7,-25 L9,-7 L14,4 L12,21 L-12,21 L-14,4 L-9,-7 Z" fill="#31241e" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <rect x="-11" y="-2" width="3" height="4" rx="0.8" fill="#fbbf24"/>
+                        <rect x="8" y="-2" width="3" height="4" rx="0.8" fill="#fbbf24"/>
+                        <rect x="-10" y="10" width="3" height="4" rx="0.8" fill="#fbbf24"/>
+                        <rect x="7" y="10" width="3" height="4" rx="0.8" fill="#fbbf24"/>
+                        <rect x="11" y="2" width="3" height="8" rx="1" fill="#1f1713"/>
+                        ${checkMark}
+                    `;
+                case 'safe_box':
+                    return `
+                        <ellipse cx="0" cy="21" rx="25" ry="6" fill="rgba(0,0,0,0.52)"/>
+                        <rect class="item-outline" x="-21" y="-19" width="42" height="38" rx="4" fill="#232933" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <rect x="-17" y="-15" width="34" height="30" rx="2" fill="none" stroke="#475569" stroke-width="1.2"/>
+                        <rect x="-19" y="-10" width="3" height="6" rx="1" fill="#64748b"/>
+                        <rect x="-19" y="5" width="3" height="6" rx="1" fill="#64748b"/>
+                        <circle cx="5" cy="0" r="6.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.6"/>
+                        <circle cx="5" cy="0" r="2" fill="#f59e0b"/>
+                        <line x1="-7" y1="-4" x2="-7" y2="6" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>
+                        ${checkMark}
+                    `;
+                case 'fragile_box':
+                    return `
+                        <ellipse cx="0" cy="19" rx="26" ry="6" fill="rgba(0,0,0,0.48)"/>
+                        <rect class="item-outline" x="-22" y="-14" width="44" height="31" rx="3" fill="#543e29" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <line x1="-22" y1="-3" x2="22" y2="-3" stroke="#3b2b1c" stroke-width="1.5"/>
+                        <rect x="-14" y="-10" width="28" height="9" rx="1.5" fill="#dc2626"/>
+                        <text x="0" y="-3.5" text-anchor="middle" fill="#ffffff" font-size="5.5" font-weight="bold" font-family="Inter, sans-serif">FRAGILE</text>
+                        <path d="M-12,5 L-12,11 M-14,11 L-10,11" stroke="#fde68a" stroke-width="1.2"/>
+                        ${checkMark}
+                    `;
+                case 'car_wheel':
+                    return `
+                        <ellipse cx="0" cy="21" rx="20" ry="5" fill="rgba(0,0,0,0.52)"/>
+                        <circle class="item-outline" cx="0" cy="-2" r="21" fill="#181b20" stroke="${strokeColor}" stroke-width="2"/>
+                        <circle cx="0" cy="-2" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.4"/>
+                        <circle cx="0" cy="-2" r="4.5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+                        <g stroke="#cbd5e1" stroke-width="1.6">
+                            <line x1="0" y1="-15" x2="0" y2="11"/>
+                            <line x1="-13" y1="-2" x2="13" y2="-2"/>
+                            <line x1="-9" y1="-11" x2="9" y2="7"/>
+                            <line x1="9" y1="-11" x2="-9" y2="7"/>
+                        </g>
+                        ${checkMark}
+                    `;
+                case 'moto_helmet':
+                    return `
+                        <ellipse cx="0" cy="18" rx="20" ry="5" fill="rgba(0,0,0,0.48)"/>
+                        <path class="item-outline" d="M-16,6 C-18,-12 -6,-21 6,-19 C16,-17 20,-7 18,7 L12,14 L-12,14 Z" fill="#1e293b" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <path d="M2,-10 L17,-7 L16,3 L2,1 Z" fill="#38bdf8" opacity="0.75" stroke="#0f172a" stroke-width="1"/>
+                        <path d="M-13,-3 L-2,-5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                        ${checkMark}
+                    `;
+                case 'tool_chest':
+                    return `
+                        <ellipse cx="0" cy="20" rx="27" ry="5.5" fill="rgba(0,0,0,0.5)"/>
+                        <path d="M-8,-15 L-8,-19 L8,-19 L8,-15" fill="none" stroke="#9ca3af" stroke-width="2"/>
+                        <rect class="item-outline" x="-24" y="-15" width="48" height="32" rx="3" fill="#991b1b" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <line x1="-24" y1="-4" x2="24" y2="-4" stroke="#450a0a" stroke-width="1.6"/>
+                        <line x1="-24" y1="6" x2="24" y2="6" stroke="#450a0a" stroke-width="1.6"/>
+                        <rect x="-12" y="-10" width="24" height="2.5" rx="1" fill="#e2e8f0"/>
+                        <rect x="-12" y="0" width="24" height="2.5" rx="1" fill="#e2e8f0"/>
+                        <rect x="-12" y="10" width="24" height="2.5" rx="1" fill="#e2e8f0"/>
+                        ${checkMark}
+                    `;
+                case 'exhaust_pipe':
+                    return `
+                        <ellipse cx="0" cy="18" rx="28" ry="5" fill="rgba(0,0,0,0.48)"/>
+                        <path class="item-outline" d="M-24,8 L-8,8 L4,-4 L20,-4 L22,4 L6,4 L-6,14 L-24,14 Z" fill="#475569" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <rect x="6" y="-6" width="16" height="12" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.3"/>
+                        <ellipse cx="22" cy="0" rx="2" ry="4.5" fill="#0f172a"/>
+                        <line x1="10" y1="-6" x2="10" y2="6" stroke="#f59e0b" stroke-width="1.4"/>
+                        ${checkMark}
+                    `;
+                case 'engine_block':
+                    return `
+                        <ellipse cx="0" cy="23" rx="26" ry="6" fill="rgba(0,0,0,0.55)"/>
+                        <rect x="-24" y="16" width="48" height="5" rx="1" fill="#5c402b"/>
+                        <rect class="item-outline" x="-18" y="-16" width="36" height="32" rx="4" fill="#374151" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <polygon points="-20,-16 -8,-24 8,-24 20,-16" fill="#4b5563" stroke="#9ca3af" stroke-width="1.2"/>
+                        <circle cx="-8" cy="-4" r="4.5" fill="#1f2937" stroke="#cbd5e1" stroke-width="1.2"/>
+                        <circle cx="8" cy="-4" r="4.5" fill="#1f2937" stroke="#cbd5e1" stroke-width="1.2"/>
+                        <rect x="-11" y="6" width="22" height="5" rx="1" fill="#dc2626"/>
+                        ${checkMark}
+                    `;
+                case 'gpu_box':
+                    return `
+                        <ellipse cx="0" cy="18" rx="26" ry="5.5" fill="rgba(0,0,0,0.48)"/>
+                        <rect class="item-outline" x="-23" y="-12" width="46" height="28" rx="3" fill="#111827" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <rect x="-23" y="-12" width="12" height="28" rx="2" fill="#10b981" opacity="0.85"/>
+                        <circle cx="6" cy="2" r="7" fill="#1f2937" stroke="#10b981" stroke-width="1.4"/>
+                        <circle cx="6" cy="2" r="2.5" fill="#10b981"/>
+                        <rect x="-8" y="-8" width="26" height="3" rx="1" fill="#e5e7eb" opacity="0.8"/>
+                        ${checkMark}
+                    `;
+                default:
+                    return `
+                        <ellipse cx="0" cy="19" rx="26" ry="6" fill="rgba(0,0,0,0.48)"/>
+                        <rect class="item-outline" x="-22" y="-12" width="44" height="29" rx="3" fill="#59432d" stroke="${strokeColor}" stroke-width="1.8"/>
+                        <rect x="-22" y="-3" width="44" height="3" fill="#d97706" opacity="0.55"/>
+                        <line x1="0" y1="-12" x2="0" y2="17" stroke="#3b2b1c" stroke-width="1.4"/>
+                        <rect x="6" y="4" width="11" height="7" rx="1" fill="#f8fafc" opacity="0.75"/>
+                        ${checkMark}
+                    `;
+            }
+        }
+
+        function bindGarageInteractions() {
+            // Клик по предметам внутри открытого гаража
+            document.querySelectorAll('.loot-hotspot').forEach(el => {
+                el.addEventListener('click', () => {
+                    const lotIdx = Number(el.dataset.lotIdx);
+                    const itemUid = el.dataset.itemUid;
+                    if (currentPhase !== 'reveal' || lotIdx !== gameState.lotIndex) return;
+
+                    const lot = dayLots[lotIdx];
+                    const item = lot.items.find(i => i.uid === itemUid);
+                    if (item) revealItem(item);
+                });
+            });
+
+            // Клик по закрытым воротам / ручке ворот, когда бокс выкуплен
+            document.querySelectorAll('.shutter-door').forEach(shutterEl => {
+                shutterEl.addEventListener('click', () => {
+                    const lotIdx = Number(shutterEl.dataset.lotIdx);
+                    if (currentPhase === 'breach' && lotIdx === gameState.lotIndex) {
+                        openCurrentGarageShutter();
+                    }
+                });
+            });
+        }
+
+        function updateCameraPosition(animate = true) {
+            const viewport = document.getElementById('complex-viewport');
+            const track = document.getElementById('garage-track');
+            const units = track.querySelectorAll('.garage-unit');
+            const targetDomIndex = gameState.lotIndex + 1;
+            const targetUnit = units[targetDomIndex];
+            if (!targetUnit) return;
+
+            if (!animate) {
+                track.style.transition = 'none';
+            } else {
+                track.style.transition = 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
+                sound.playCameraSlide();
+            }
+
+            const viewportCenter = viewport.offsetWidth / 2;
+            const unitCenter = targetUnit.offsetLeft + targetUnit.offsetWidth / 2;
+            const offset = viewportCenter - unitCenter;
+
+            track.style.transform = `translateX(${offset}px)`;
+
+            units.forEach((u, idx) => {
+                if (idx === targetDomIndex) {
+                    u.classList.remove('opacity-45');
+                    u.classList.add('opacity-100');
+                } else {
+                    u.classList.remove('opacity-100');
+                    u.classList.add('opacity-45');
+                }
+            });
+
+            if (!animate) {
+                void track.offsetWidth;
+                track.style.transition = 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
+            }
+        }
+
+        /**
+         * ============================================================================
+         * ФАЗА 1: ЛОГИКА ЗАКРЫТОГО АУКЦИОНА И ТОРГОВ С AI
+         * ============================================================================
+         */
+        function startLotAuction() {
+            clearInterval(auctionState.loopId);
+            currentPhase = 'auction';
+
+            const lot = dayLots[gameState.lotIndex];
+            const cat = CATEGORIES[lot.scenario.categoryKey];
+            const pro = isProLeague();
+
+            updateHUD();
+            updateCameraPosition(gameState.lotIndex > 0);
+            switchRightPanel('panel-auction');
+
+            // Обновляем описание лота и сводку аукциониста
+            document.getElementById('lot-number-badge').textContent = lot.boxNumber;
+            document.getElementById('lot-debt-tag').textContent = `Неоплата аренды: ${lot.scenario.debtMonths} мес.`;
+            document.getElementById('phase-status-pill').textContent = 'Дверь опечатана • Закрытые торги';
+            document.getElementById('category-hint-tag').textContent = `${cat.icon} ${cat.name}`;
+            document.getElementById('auctioneer-description').textContent = lot.scenario.auctioneerQuote;
+
+            const insiderLvl = gameState.upgrades.insider;
+            const trueBoxValue = lot.items.reduce((sum, i) => sum + i.value, 0);
+            if (insiderLvl >= 2) {
+                const minEst = Math.round((trueBoxValue * 0.85) / 25) * 25;
+                const maxEst = Math.round((trueBoxValue * 1.15) / 25) * 25;
+                document.getElementById('auctioneer-detail').textContent = `${lot.scenario.detailInsider} Оценка грузчика: ~${formatMoney(minEst)}–${formatMoney(maxEst)}.`;
+            } else if (insiderLvl === 1) {
+                document.getElementById('auctioneer-detail').textContent = lot.scenario.detailInsider;
+            } else {
+                document.getElementById('auctioneer-detail').textContent = lot.scenario.detailNormal;
+            }
+
+            const trendBadge = document.getElementById('market-trend-badge');
+            if (gameState.upgrades.guide > 0) {
+                trendBadge.classList.remove('hidden');
+                trendBadge.textContent = `📈 Спрос дня: ${CATEGORIES[hotCategoryKey].name} +15%`;
+            } else {
+                trendBadge.classList.add('hidden');
+            }
+
+            // Рассчитываем бюджеты AI-соперников с учётом лиги (в Лиге новичков потолок строго до ~$1,900)
+            const vipDay = isVipWeekendDay();
+            const rivals = RIVALS_BASE.map(r => {
+                const noise = (vipDay ? 0.88 : 0.78) + Math.random() * 0.48;
+                let maxWilling = Math.round((trueBoxValue * noise * (0.75 + r.aggressiveness * 0.35)) / 25) * 25;
+
+                if (!pro) {
+                    const baseCap = vipDay ? 1350 : 1150;
+                    const rookieCap = Math.round((baseCap + r.aggressiveness * 650 + Math.random() * 150) / 25) * 25;
+                    maxWilling = Math.min(maxWilling, rookieCap);
+                }
+
+                maxWilling = Math.max(lot.startBid + 75, maxWilling);
+
+                return {
+                    ...r,
+                    maxWilling,
+                    passed: false
+                };
+            });
+
+            auctionState = {
+                currentBid: lot.startBid,
+                highestBidderId: null,
+                highestBidderName: 'Стартовая цена',
+                playerPassed: false,
+                rivals,
+                callStage: 0,
+                tickCounter: 0,
+                loopId: null
+            };
+
+            const feed = document.getElementById('auction-feed');
+            feed.innerHTML = '';
+            const vipIntro = vipDay ? ' ★ VIP-аукцион выходного дня: повышенный шанс редких вещей!' : '';
+            appendFeedMessage('Аукционист', `Открываем торги за ${lot.boxNumber} (${lot.scenario.title}). Начинаем с ${formatMoney(lot.startBid)}!${vipIntro}`, 'system');
+
+            renderRivals();
+            updateAuctionUI();
+
+            auctionState.loopId = setInterval(runAuctionTick, 450);
+        }
+
+        function appendFeedMessage(author, text, type = 'normal') {
+            const feed = document.getElementById('auction-feed');
+            const row = document.createElement('div');
+
+            const styles = {
+                system: 'text-amber-300/90',
+                player: 'text-emerald-400 font-semibold',
+                rival: 'text-gray-200',
+                pass: 'text-gray-500 italic'
+            }[type] || 'text-gray-300';
+
+            row.className = `leading-snug ${styles}`;
+            row.innerHTML = `<span class="font-bold">${author}:</span> ${text}`;
+            feed.appendChild(row);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function renderRivals() {
+            const container = document.getElementById('rivals-container');
+            container.innerHTML = '';
+
+            auctionState.rivals.forEach(r => {
+                const isLeader = auctionState.highestBidderId === r.id;
+                const card = document.createElement('div');
+                card.className = `rounded-xl p-2 border transition ${
+                    r.passed
+                        ? 'bg-obsidian/50 border-white/[0.04] opacity-45'
+                        : isLeader
+                            ? 'bg-slatebox border-amber-500/45'
+                            : 'bg-obsidian border-white/[0.08]'
+                }`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-sm">${r.avatar}</span>
+                        <span class="text-[10px] font-mono px-1.5 py-0.2 rounded ${
+                            r.passed ? 'text-gray-500' : isLeader ? 'bg-amber-500/20 text-amber-300' : 'text-gray-400'
+                        }">
+                            ${r.passed ? 'ПАС' : isLeader ? 'ЛИДЕР' : 'В ТОРГАХ'}
+                        </span>
+                    </div>
+                    <div class="text-xs font-bold text-gray-200 truncate mt-1">${r.name}</div>
+                    <div class="text-[10px] text-gray-500 truncate">${r.role}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function updateAuctionUI() {
+            document.getElementById('current-bid').textContent = formatMoney(auctionState.currentBid);
+            document.getElementById('highest-bidder').textContent =
+                auctionState.highestBidderId === 'player'
+                    ? 'Ваша ставка'
+                    : auctionState.highestBidderName;
+
+            const statusLabels = [
+                'Идут активные торги...',
+                'Кто больше? Раз...',
+                'Не упустите лот! Два...',
+                'Последний шанс! Три...'
+            ];
+            document.getElementById('auction-call-status').textContent = statusLabels[auctionState.callStage] || 'Идут торги...';
+
+            const progressPct = Math.max(0, 100 - auctionState.callStage * 33);
+            document.getElementById('auction-progress').style.width = `${progressPct}%`;
+
+            // Блокируем кнопки ставок, если игрок уже лидирует, спасовал или не хватает денег
+            const isPlayerLeading = auctionState.highestBidderId === 'player';
+            const disabledAll = auctionState.playerPassed || isPlayerLeading;
+
+            document.querySelectorAll('.bid-btn').forEach(btn => {
+                const step = Number(btn.dataset.bid);
+                const nextTotal = auctionState.currentBid + step;
+                btn.disabled = disabledAll || gameState.balance < nextTotal;
+                btn.classList.toggle('opacity-40', btn.disabled);
+                btn.classList.toggle('cursor-not-allowed', btn.disabled);
+            });
+
+            const allInBtn = document.getElementById('btn-all-in');
+            const minNext = auctionState.currentBid + (isProLeague() ? 50 : 25);
+            allInBtn.disabled = disabledAll || gameState.balance < minNext;
+            allInBtn.classList.toggle('opacity-40', allInBtn.disabled);
+            allInBtn.classList.toggle('cursor-not-allowed', allInBtn.disabled);
+
+            const passBtn = document.getElementById('btn-pass');
+            passBtn.disabled = auctionState.playerPassed;
+            passBtn.classList.toggle('opacity-40', passBtn.disabled);
+        }
+
+        function placePlayerBid(step, isAllIn = false) {
+            if (currentPhase !== 'auction' || auctionState.playerPassed) return;
+            if (auctionState.highestBidderId === 'player') return;
+
+            let newBid = isAllIn ? gameState.balance : auctionState.currentBid + step;
+            if (newBid <= auctionState.currentBid || newBid > gameState.balance) return;
+
+            auctionState.currentBid = newBid;
+            auctionState.highestBidderId = 'player';
+            auctionState.highestBidderName = 'Вы';
+            auctionState.callStage = 0;
+            auctionState.tickCounter = 0;
+
+            sound.playBid(true);
+            appendFeedMessage('Вы', isAllIn ? `Ва-банк! Ставлю ${formatMoney(newBid)}!` : `Поднимаю до ${formatMoney(newBid)}!`, 'player');
+
+            renderRivals();
+            updateAuctionUI();
+        }
+
+        function playerPass() {
+            if (currentPhase !== 'auction' || auctionState.playerPassed) return;
+            auctionState.playerPassed = true;
+            sound.playPass();
+            appendFeedMessage('Вы', 'Я пас, пропускаю этот бокс.', 'pass');
+            updateAuctionUI();
+        }
+
+        function runAuctionTick() {
+            if (currentPhase !== 'auction') {
+                clearInterval(auctionState.loopId);
+                return;
+            }
+
+            auctionState.tickCounter++;
+
+            // Ход AI-конкурентов
+            const activeRivals = auctionState.rivals.filter(r => !r.passed && r.id !== auctionState.highestBidderId);
+            const pro = isProLeague();
+            const stepOptions = pro ? [50, 100, 150] : [25, 50, 75];
+
+            if (activeRivals.length > 0 && Math.random() < 0.58) {
+                const candidate = activeRivals[Math.floor(Math.random() * activeRivals.length)];
+                const step = stepOptions[Math.floor(Math.random() * stepOptions.length)];
+                const proposedBid = auctionState.currentBid + step;
+
+                if (proposedBid <= candidate.maxWilling) {
+                    auctionState.currentBid = proposedBid;
+                    auctionState.highestBidderId = candidate.id;
+                    auctionState.highestBidderName = candidate.name;
+                    auctionState.callStage = 0;
+                    auctionState.tickCounter = 0;
+
+                    sound.playBid(false);
+                    const phrase = candidate.phrasesBid[Math.floor(Math.random() * candidate.phrasesBid.length)];
+                    appendFeedMessage(candidate.name, `${formatMoney(proposedBid)}! ${phrase}`, 'rival');
+
+                    renderRivals();
+                    updateAuctionUI();
+                    return;
+                } else {
+                    candidate.passed = true;
+                    sound.playPass();
+                    const passPhrase = candidate.phrasesPass[Math.floor(Math.random() * candidate.phrasesPass.length)];
+                    appendFeedMessage(candidate.name, passPhrase, 'pass');
+                    renderRivals();
+                }
+            }
+
+            // Если игрок спасовал, ускоряем отсчёт молотка
+            const ticksPerStage = auctionState.playerPassed ? 2 : 3;
+            if (auctionState.tickCounter >= ticksPerStage) {
+                auctionState.tickCounter = 0;
+                auctionState.callStage++;
+
+                if (auctionState.callStage === 1) {
+                    sound.playTick(false);
+                    appendFeedMessage('Аукционист', `${formatMoney(auctionState.currentBid)} — раз!`, 'system');
+                } else if (auctionState.callStage === 2) {
+                    sound.playTick(true);
+                    appendFeedMessage('Аукционист', `${formatMoney(auctionState.currentBid)} — два!`, 'system');
+                } else if (auctionState.callStage >= 3) {
+                    finishAuction();
+                    return;
+                }
+                updateAuctionUI();
+            }
+        }
+
+        function finishAuction() {
+            clearInterval(auctionState.loopId);
+            sound.playGavel();
+
+            const gavel = document.getElementById('gavel-icon');
+            gavel.classList.remove('gavel-hit');
+            void gavel.offsetWidth;
+            gavel.classList.add('gavel-hit');
+
+            const lot = dayLots[gameState.lotIndex];
+            const badge = document.getElementById(`unit-badge-${lot.index}`);
+
+            if (auctionState.highestBidderId === 'player') {
+                wonCost = auctionState.currentBid;
+                gameState.balance -= wonCost;
+                gameState.stats.lotsWon++;
+                lot.status = 'won';
+
+                if (badge) {
+                    badge.textContent = 'ВЫКУПЛЕН';
+                    badge.className = 'font-mono text-[10px] px-1.5 py-0.5 rounded border text-emerald-400 border-emerald-500/30 bg-emerald-500/10';
+                }
+
+                appendFeedMessage('Аукционист', `ПРОДАНО игроку за ${formatMoney(wonCost)}!`, 'player');
+                addPlayerXP(20);
+                updateHUD();
+                saveGame();
+
+                setTimeout(() => startBreachPhase(lot, wonCost), 450);
+            } else {
+                const winnerName = auctionState.highestBidderId ? auctionState.highestBidderName : 'Сергей';
+                const finalBid = auctionState.currentBid;
+                lot.status = 'lost';
+
+                if (badge) {
+                    badge.textContent = 'ПРОДАН';
+                    badge.className = 'font-mono text-[10px] px-1.5 py-0.5 rounded border text-gray-400 border-white/10 bg-white/5';
+                }
+
+                appendFeedMessage('Аукционист', `ПРОДАНО! Лот забирает ${winnerName} за ${formatMoney(finalBid)}.`, 'system');
+                addPlayerXP(5);
+                saveGame();
+
+                setTimeout(() => showLostLotSummary(lot, winnerName, finalBid), 450);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * ФАЗА 2: ОЖИДАНИЕ КЛИКА ПО РУЧКЕ ВОРОТ И ПОДНЯТИЕ РОЛЛЕТЫ
+         * ============================================================================
+         */
+        function startBreachPhase(lot, cost) {
+            currentPhase = 'breach';
+            document.getElementById('phase-status-pill').textContent = 'Кликните по ручке ворот слева';
+            switchRightPanel('panel-breach');
+
+            document.getElementById('breach-lot-title').textContent = `${lot.boxNumber} теперь ваш!`;
+            document.getElementById('breach-paid-amount').textContent = formatMoney(cost);
+
+            // Подсвечиваем ручку ворот и показываем подсказку прямо на двери бокса
+            const shutter = document.getElementById(`unit-shutter-${lot.index}`);
+            const hint = document.getElementById(`unit-shutter-hint-${lot.index}`);
+            if (shutter) shutter.classList.add('shutter-ready');
+            if (hint) hint.classList.remove('hidden');
+        }
+
+        function openCurrentGarageShutter() {
+            const lot = dayLots[gameState.lotIndex];
+            if (lot.doorOpen) return;
+            lot.doorOpen = true;
+
+            const shutter = document.getElementById(`unit-shutter-${lot.index}`);
+            const hint = document.getElementById(`unit-shutter-hint-${lot.index}`);
+            if (shutter) {
+                shutter.classList.remove('shutter-ready');
+                shutter.classList.add('shutter-open');
+            }
+            if (hint) {
+                hint.classList.add('hidden');
+            }
+
+            sound.playLockSnap();
+            setTimeout(() => sound.playShutterOpen(), 90);
+            startRevealPhase();
+        }
+
+        /**
+         * ============================================================================
+         * ФАЗА 3: РАСПАКОВКА И ОЦЕНКА НАХОДОК
+         * ============================================================================
+         */
+        function getDisposalFee() {
+            return Math.max(10, 45 - (gameState.upgrades.van - 1) * 15);
+        }
+
+        function getSaleBonusMultiplier() {
+            return 1 + gameState.upgrades.guide * 0.10;
+        }
+
+        function startRevealPhase() {
+            currentPhase = 'reveal';
+            const lot = dayLots[gameState.lotIndex];
+
+            document.getElementById('phase-status-pill').textContent = 'Ворота открыты • Разбор вещей';
+            switchRightPanel('panel-reveal');
+
+            document.getElementById('summary-cost').textContent = formatMoney(wonCost);
+            document.getElementById('summary-fee').textContent = formatMoney(getDisposalFee());
+            document.getElementById('summary-value').textContent = '$0';
+            document.getElementById('reveal-progress').textContent = `0 / ${lot.items.length}`;
+
+            document.getElementById('revealed-items-list').innerHTML = `
+                <div class="text-center py-8 text-xs text-gray-500 border border-dashed border-white/[0.08] rounded-xl">
+                    Нажимайте на коробки, чехлы и предметы внутри открытого бокса...
+                </div>
+            `;
+
+            const sellBtn = document.getElementById('btn-sell-all');
+            sellBtn.disabled = true;
+            sellBtn.textContent = 'Сначала вскройте все предметы';
+        }
+
+        function revealItem(item) {
+            if (item.revealed) return;
+            item.revealed = true;
+
+            sound.playReveal(item.rarity);
+            addPlayerXP(RARITY_META[item.rarity].xp);
+
+            const lot = dayLots[gameState.lotIndex];
+            const itemsGroup = document.getElementById(`unit-items-${lot.index}`);
+            if (itemsGroup) {
+                itemsGroup.innerHTML = lot.items.map(it => `
+                    <g class="loot-hotspot" data-lot-idx="${lot.index}" data-item-uid="${it.uid}" transform="translate(${it.slot.x}, ${it.slot.y}) scale(${it.slot.scale})">
+                        <circle class="hover-ring" cx="0" cy="0" r="30" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>
+                        ${getCompactShapeSVG(it.shape, it.revealed, it.rarity)}
+                    </g>
+                `).join('');
+                bindGarageInteractions();
+            }
+
+            renderRevealedList();
+        }
+
+        function renderRevealedList() {
+            const lot = dayLots[gameState.lotIndex];
+            const list = document.getElementById('revealed-items-list');
+            const revealedItems = lot.items.filter(i => i.revealed);
+            document.getElementById('reveal-progress').textContent = `${revealedItems.length} / ${lot.items.length}`;
+
+            const appraiserLvl = gameState.upgrades.appraiser;
+            const appraiseDiscount = appraiserLvl >= 2 ? 0.25 : appraiserLvl === 1 ? 0.5 : 1.0;
+
+            list.innerHTML = '';
+            revealedItems.forEach(item => {
+                const meta = RARITY_META[item.rarity];
+                const cat = CATEGORIES[item.category];
+                const appraiseCost = Math.max(20, Math.round(item.value * 0.15 * appraiseDiscount));
+                const canBeTrophy = ['rare', 'antique', 'legendary'].includes(item.rarity) && !item.keptAsTrophy;
+                const alreadyInCollection = gameState.trophies.some(t => t.name === item.name);
+
+                const card = document.createElement('div');
+                card.className = `rounded-xl p-2.5 border ${meta.bg} ${meta.border}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[10px] font-bold uppercase tracking-wider ${meta.color}">${meta.label}</span>
+                                <span class="text-[10px] text-gray-500">• ${cat.icon} ${cat.name}</span>
+                                ${item.repaired ? `<span class="text-[10px] font-semibold text-sky-300">• 🔧 Восстановлено</span>` : ''}
+                            </div>
+                            <h4 class="text-xs font-bold text-gray-100 leading-snug mt-0.5">${item.name}</h4>
+                        </div>
+                        <span class="font-mono font-bold text-sm ${item.keptAsTrophy ? 'text-amber-300' : 'text-emerald-400'} shrink-0">
+                            ${item.keptAsTrophy ? '🏆 В витрине' : formatMoney(item.value)}
+                        </span>
+                    </div>
+                    ${item.repairable && !item.repaired ? `
+                        <div class="mt-2 pt-2 border-t border-white/[0.08] flex items-center justify-between gap-2">
+                            <span class="text-[10px] text-gray-400">🔧 Реставрация (до ~${formatMoney(item.repairable.newValue)})</span>
+                            <button data-repair-uid="${item.uid}" class="repair-btn px-2.5 py-1 rounded-lg bg-obsidian hover:bg-slatebox border border-sky-500/40 text-sky-300 font-semibold text-[11px] transition shrink-0">
+                                Починить (${formatMoney(item.repairable.cost)})
+                            </button>
+                        </div>
+                    ` : ''}
+                    ${item.appraisable && !item.appraised && !item.keptAsTrophy ? `
+                        <div class="mt-2 pt-2 border-t border-white/[0.08] flex items-center justify-between gap-2">
+                            <span class="text-[10px] text-gray-400">Экспертиза подлинности</span>
+                            <button data-appraise-uid="${item.uid}" class="appraise-btn px-2.5 py-1 rounded-lg bg-obsidian hover:bg-slatebox border border-amber-500/35 text-amber-300 font-semibold text-[11px] transition shrink-0">
+                                Проверить (${formatMoney(appraiseCost)})
+                            </button>
+                        </div>
+                    ` : ''}
+                    ${item.appraised ? `
+                        <div class="mt-1.5 text-[10px] font-semibold ${item.appraiseSuccess ? 'text-emerald-400' : 'text-red-400'}">
+                            ${item.appraiseSuccess ? '✓ Оригинал подтверждён! Рыночная цена выросла.' : '✕ Обнаружены следы реставрации/реплики.'}
+                        </div>
+                    ` : ''}
+                    ${canBeTrophy ? `
+                        <div class="mt-2 pt-2 border-t border-white/[0.08] flex items-center justify-between gap-2">
+                            <span class="text-[10px] text-gray-400">${alreadyInCollection ? 'Уже есть на витрине' : 'Оставить в коллекцию (+5% XP)'}</span>
+                            <button data-trophy-uid="${item.uid}" class="trophy-keep-btn px-2.5 py-1 rounded-lg bg-obsidian hover:bg-slatebox border border-amber-500/35 text-amber-300 font-semibold text-[11px] transition shrink-0">
+                                🏆 На витрину
+                            </button>
+                        </div>
+                    ` : ''}
+                `;
+                list.appendChild(card);
+            });
+
+            document.querySelectorAll('.repair-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const uid = btn.dataset.repairUid;
+                    const target = lot.items.find(i => i.uid === uid);
+                    if (target) repairItem(target);
+                });
+            });
+
+            document.querySelectorAll('.appraise-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const uid = btn.dataset.appraiseUid;
+                    const target = lot.items.find(i => i.uid === uid);
+                    if (target) appraiseItem(target);
+                });
+            });
+
+            document.querySelectorAll('.trophy-keep-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const uid = btn.dataset.trophyUid;
+                    const target = lot.items.find(i => i.uid === uid);
+                    if (target) keepItemAsTrophy(target);
+                });
+            });
+
+            const sellableItems = revealedItems.filter(i => !i.keptAsTrophy);
+            const totalLootVal = Math.round(
+                sellableItems.reduce((sum, i) => sum + i.value, 0) * getSaleBonusMultiplier()
+            );
+            document.getElementById('summary-value').textContent = formatMoney(totalLootVal);
+
+            const sellBtn = document.getElementById('btn-sell-all');
+            if (revealedItems.length === lot.items.length) {
+                sellBtn.disabled = false;
+                sellBtn.textContent = sellableItems.length > 0
+                    ? `Продать находки за ${formatMoney(totalLootVal)}`
+                    : 'Завершить разбор бокса';
+            }
+        }
+
+        function repairItem(item) {
+            if (!item.repairable || item.repaired) return;
+            const cost = item.repairable.cost;
+            if (gameState.balance < cost) {
+                sound.playError();
+                showToast('Недостаточно средств на ремонт в мастерской', 'error');
+                return;
+            }
+
+            gameState.balance -= cost;
+            item.repaired = true;
+            item.name = item.repairable.newName;
+            item.rarity = item.repairable.newRarity;
+            item.value = item.repairable.newValue;
+
+            sound.playRepair();
+            addPlayerXP(30);
+            updateHUD();
+            saveGame();
+            showToast('🔧 Вещь отреставрирована и готова к продаже!', 'success');
+
+            const lot = dayLots[gameState.lotIndex];
+            const itemsGroup = document.getElementById(`unit-items-${lot.index}`);
+            if (itemsGroup) {
+                itemsGroup.innerHTML = lot.items.map(it => `
+                    <g class="loot-hotspot" data-lot-idx="${lot.index}" data-item-uid="${it.uid}" transform="translate(${it.slot.x}, ${it.slot.y}) scale(${it.slot.scale})">
+                        <circle class="hover-ring" cx="0" cy="0" r="30" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>
+                        ${getCompactShapeSVG(it.shape, it.revealed, it.rarity, it.isWallMounted)}
+                    </g>
+                `).join('');
+                bindGarageInteractions();
+            }
+
+            renderRevealedList();
+        }
+
+        function keepItemAsTrophy(item) {
+            if (item.keptAsTrophy) return;
+            item.keptAsTrophy = true;
+
+            const exists = gameState.trophies.some(t => t.name === item.name);
+            if (!exists) {
+                gameState.trophies.push({
+                    name: item.name,
+                    rarity: item.rarity,
+                    category: item.category,
+                    value: item.value,
+                    dayFound: gameState.day
+                });
+                sound.playTrophyPlace();
+                showToast(`🏆 «${item.name}» добавлен на витрину (+5% к опыту)!`, 'success');
+            } else {
+                sound.playClick();
+                showToast('🏆 Экспонат отправлен на полку коллекции!', 'info');
+            }
+
+            updateHUD();
+            saveGame();
+            renderRevealedList();
+        }
+
+        function renderTrophyModal() {
+            const listEl = document.getElementById('trophy-list-container');
+            const bonusPct = gameState.trophies.length * 5;
+            document.getElementById('trophy-bonus-pill').textContent = `+${bonusPct}% XP`;
+
+            if (gameState.trophies.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-obsidian border border-dashed border-white/10 rounded-xl p-6 text-center text-xs text-gray-400">
+                        Витрина пока пуста. При распаковке редких, коллекционных и легендарных вещей нажимайте <b class="text-amber-300">«🏆 На витрину»</b>, чтобы собирать коллекцию и получать бонус к опыту.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = gameState.trophies.map(t => {
+                const meta = RARITY_META[t.rarity] || RARITY_META.rare;
+                const cat = CATEGORIES[t.category] || CATEGORIES.storage;
+                return `
+                    <div class="bg-obsidian border ${meta.border} rounded-xl p-3 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-bold uppercase ${meta.color}">${meta.label}</span>
+                                <span class="text-[10px] text-gray-500">• ${cat.icon} День ${t.dayFound}</span>
+                            </div>
+                            <div class="text-xs font-bold text-gray-100 mt-0.5">${t.name}</div>
+                        </div>
+                        <span class="font-mono text-xs font-bold text-amber-300 shrink-0">${formatMoney(t.value)}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function appraiseItem(item) {
+            if (item.appraised) return;
+            const appraiserLvl = gameState.upgrades.appraiser;
+            const appraiseDiscount = appraiserLvl >= 2 ? 0.25 : appraiserLvl === 1 ? 0.5 : 1.0;
+            const cost = Math.max(15, Math.round(item.value * 0.15 * appraiseDiscount));
+
+            if (gameState.balance < cost) {
+                sound.playError();
+                showToast('Недостаточно средств для оплаты эксперта', 'error');
+                return;
+            }
+
+            gameState.balance -= cost;
+            item.appraised = true;
+
+            const successChance = appraiserLvl >= 2 ? 0.95 : appraiserLvl === 1 ? 0.85 : 0.68;
+            if (Math.random() < successChance) {
+                item.appraiseSuccess = true;
+                const mult = 1.65 + Math.random() * 0.35;
+                item.value = Math.round((item.value * mult) / 10) * 10;
+                sound.playReveal('legendary');
+                addPlayerXP(25);
+                showToast('Подлинник подтверждён! Цена выросла.', 'success');
+            } else {
+                item.appraiseSuccess = false;
+                item.value = Math.round((item.value * 0.55) / 10) * 10;
+                sound.playReveal('trash');
+                showToast('Эксперт выявил дефект — цена снизилась.', 'error');
+            }
+
+            updateHUD();
+            renderRevealedList();
+        }
+
+        function sellAllLoot() {
+            const lot = dayLots[gameState.lotIndex];
+            const sellableItems = lot.items.filter(i => !i.keptAsTrophy);
+            const rawLoot = sellableItems.reduce((sum, i) => sum + i.value, 0);
+            const grossRevenue = Math.round(rawLoot * getSaleBonusMultiplier());
+            const fee = getDisposalFee();
+            const netCashReceived = Math.max(0, grossRevenue - fee);
+            const netProfit = netCashReceived - wonCost;
+
+            const wasProBefore = isProLeague();
+            gameState.balance += netCashReceived;
+            gameState.stats.totalProfit += netProfit;
+
+            // Бонус XP за выход в плюс по итогам сделки
+            if (netProfit > 0) {
+                addPlayerXP(Math.min(120, Math.max(25, Math.round(netProfit / 12))));
+            } else {
+                saveGame();
+                updateHUD();
+            }
+
+            if (!wasProBefore && isProLeague()) {
+                showToast('🏆 Условия выполнены (LVL 5+ и $5,000)! Со следующего дня откроется Профи-лига!', 'success');
+            }
+
+            sound.playCash();
+            showWonLotSummary(wonCost, grossRevenue, fee, netProfit);
+        }
+
+        /**
+         * ============================================================================
+         * ФАЗА 4: ИТОГИ ЛОТА И МАГАЗИН УЛУЧШЕНИЙ МЕЖДУ ДНЯМИ
+         * ============================================================================
+         */
+        function showLostLotSummary(lot, winnerName, finalBid) {
+            currentPhase = 'summary';
+            document.getElementById('phase-status-pill').textContent = 'Лот ушёл конкуренту';
+            switchRightPanel('panel-summary');
+
+            const container = document.getElementById('summary-content');
+            container.innerHTML = `
+                <div class="bg-obsidian border border-white/10 rounded-xl p-4 text-center">
+                    <span class="text-[11px] uppercase tracking-wider text-gray-500">Аукцион завершён</span>
+                    <h3 class="text-base font-bold text-gray-100 mt-1">${lot.boxNumber} забрал <span class="text-amber-400">${winnerName}</span></h3>
+                    <p class="text-xs text-gray-400 mt-1">Финальная ставка: <b class="font-mono text-gray-200">${formatMoney(finalBid)}</b></p>
+                </div>
+
+                <div id="lost-peek-result" class="bg-obsidian/60 border border-dashed border-white/10 rounded-xl p-3 text-xs text-gray-400 text-center">
+                    Дверь осталась закрытой для вас. Можно поехать к следующему боксу или подсмотреть содержимое за $25.
+                </div>
+            `;
+
+            const peekBtn = document.getElementById('btn-peek-lost');
+            peekBtn.classList.remove('hidden');
+            peekBtn.disabled = gameState.balance < 25;
+            peekBtn.onclick = () => {
+                if (gameState.balance < 25) return;
+                gameState.balance -= 25;
+                saveGame();
+                updateHUD();
+                peekBtn.classList.add('hidden');
+
+                lot.doorOpen = true;
+                const shutter = document.getElementById(`unit-shutter-${lot.index}`);
+                if (shutter) shutter.classList.add('shutter-open');
+                sound.playShutterOpen();
+
+                const trueValue = lot.items.reduce((sum, i) => sum + i.value, 0);
+                const diff = trueValue - finalBid;
+                const resBox = document.getElementById('lost-peek-result');
+                resBox.className = 'bg-obsidian border border-white/10 rounded-xl p-3 text-xs space-y-2 text-left';
+                resBox.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-white/[0.08] pb-1.5">
+                        <span class="text-gray-400">Внутри бокса было на:</span>
+                        <span class="font-mono font-bold ${diff >= 0 ? 'text-emerald-400' : 'text-red-400'}">
+                            ${formatMoney(trueValue)} (${diff >= 0 ? `+${formatMoney(diff)}` : formatMoney(diff)})
+                        </span>
+                    </div>
+                    <ul class="space-y-1 text-[11px] text-gray-300">
+                        ${lot.items.map(it => `<li class="flex justify-between gap-2"><span>• ${it.name}</span><span class="font-mono text-gray-400 shrink-0">${formatMoney(it.value)}</span></li>`).join('')}
+                    </ul>
+                `;
+            };
+
+            configureNextStepButton();
+        }
+
+        function showWonLotSummary(cost, grossRevenue, fee, netProfit) {
+            currentPhase = 'summary';
+            document.getElementById('phase-status-pill').textContent = 'Сделка завершена';
+            document.getElementById('btn-peek-lost').classList.add('hidden');
+            switchRightPanel('panel-summary');
+
+            const isProfit = netProfit >= 0;
+            const container = document.getElementById('summary-content');
+            container.innerHTML = `
+                <div class="bg-obsidian border ${isProfit ? 'border-emerald-500/30' : 'border-red-500/30'} rounded-xl p-3.5 text-center">
+                    <span class="text-[11px] uppercase tracking-wider text-gray-500">Чистый результат по боксу</span>
+                    <div class="font-mono text-2xl sm:text-3xl font-extrabold mt-1 ${isProfit ? 'text-emerald-400' : 'text-red-400'}">
+                        ${isProfit ? '+' : ''}${formatMoney(netProfit)}
+                    </div>
+                    <p class="text-[11px] text-gray-400 mt-1">
+                        ${isProfit ? 'Удачный выкуп! Опыт и капитал растут.' : 'В этот раз описание оказалось обманчивым.'}
+                    </p>
+                </div>
+
+                <div class="bg-obsidian border border-white/[0.08] rounded-xl p-3 text-xs space-y-2">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Выкуп лота:</span>
+                        <span class="font-mono text-gray-300">-${formatMoney(cost)}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Продажа находок:</span>
+                        <span class="font-mono text-emerald-400">+${formatMoney(grossRevenue)}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Вывоз мусора:</span>
+                        <span class="font-mono text-gray-400">-${formatMoney(fee)}</span>
+                    </div>
+                </div>
+            `;
+
+            if (gameState.balance < 50) {
+                container.innerHTML += `
+                    <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-xs text-red-300">
+                        ⚠️ Капитал ниже минимальной ставки ($50). Начните новую игру.
+                    </div>
+                `;
+            }
+
+            configureNextStepButton();
+        }
+
+        function configureNextStepButton() {
+            const btn = document.getElementById('btn-next-step');
+            const totalToday = getLotsPerDay();
+
+            if (gameState.balance < 50) {
+                btn.textContent = 'Начать новую игру ($2,500)';
+                btn.onclick = () => resetGameConfirmed();
+                return;
+            }
+
+            if (gameState.lotIndex + 1 < totalToday) {
+                btn.textContent = `Переехать к следующему боксу (${gameState.lotIndex + 2}/${totalToday}) →`;
+                btn.onclick = () => {
+                    document.getElementById('btn-peek-lost').classList.add('hidden');
+                    gameState.lotIndex++;
+                    saveGame();
+                    startLotAuction();
+                };
+            } else {
+                btn.textContent = `Завершить День ${gameState.day} • База и улучшения →`;
+                btn.onclick = () => {
+                    document.getElementById('btn-peek-lost').classList.add('hidden');
+                    openUpgradeShop();
+                };
+            }
+        }
+
+        function openUpgradeShop() {
+            document.getElementById('phase-status-pill').textContent = `Итоги Дня ${gameState.day}`;
+            const container = document.getElementById('summary-content');
+
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Улучшения и связи</span>
+                    <span class="text-[11px] text-gray-500">Перед Днём ${gameState.day + 1}</span>
+                </div>
+            `;
+
+            UPGRADES_CATALOG.forEach(upg => {
+                const curLvl = gameState.upgrades[upg.id];
+                const isMax = curLvl >= upg.maxLevel;
+                const priceIdx = upg.id === 'van' ? curLvl - 1 : curLvl;
+                const price = isMax ? 0 : upg.prices[priceIdx];
+
+                const card = document.createElement('div');
+                card.className = 'bg-obsidian border border-white/[0.08] rounded-xl p-2.5 flex items-center justify-between gap-3';
+                card.innerHTML = `
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-lg mt-0.5">${upg.icon}</span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold text-gray-100">${upg.name}</span>
+                                <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-slatebox text-amber-300 border border-white/10">
+                                    Ур. ${curLvl}/${upg.maxLevel}
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">${upg.desc}</p>
+                        </div>
+                    </div>
+                    <button
+                        data-upg-id="${upg.id}"
+                        data-upg-price="${price}"
+                        ${isMax || gameState.balance < price ? 'disabled' : ''}
+                        class="buy-upg-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold font-mono border transition ${
+                            isMax
+                                ? 'bg-obsidian text-emerald-400 border-emerald-500/30'
+                                : gameState.balance >= price
+                                    ? 'bg-slatebox hover:bg-steel text-amber-300 border-amber-500/40'
+                                    : 'bg-obsidian text-gray-600 border-white/5 cursor-not-allowed'
+                        }"
+                    >
+                        ${isMax ? 'МАКС' : formatMoney(price)}
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+
+            document.querySelectorAll('.buy-upg-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.upgId;
+                    const price = Number(btn.dataset.upgPrice);
+                    if (gameState.balance >= price) {
+                        gameState.balance -= price;
+                        gameState.upgrades[id]++;
+                        saveGame();
+                        updateHUD();
+                        sound.playCash();
+                        showToast('Улучшение активировано!', 'success');
+                        openUpgradeShop();
+                    }
+                });
+            });
+
+            const nextBtn = document.getElementById('btn-next-step');
+            nextBtn.textContent = `Начать День ${gameState.day + 1} →`;
+            nextBtn.onclick = () => {
+                gameState.day++;
+                gameState.lotIndex = 0;
+                saveGame();
+                startNewDay();
+            };
+        }
+
+        function startNewDay() {
+            dayLots = generateDayLots();
+            renderGarageComplex();
+            startLotAuction();
+        }
+
+        function resetGameConfirmed() {
+            gameState = defaultState();
+            saveGame();
+            document.getElementById('modal-overlay').classList.add('hidden');
+            showToast('Новая игра начата!', 'info');
+            startNewDay();
+        }
+
+        /**
+         * ============================================================================
+         * ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+         * ============================================================================
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            // Инициализация Telegram Mini App, если игра открыта через бота
+            if (window.Telegram && window.Telegram.WebApp) {
+                const tg = window.Telegram.WebApp;
+                tg.ready();
+                tg.expand();
+                if (tg.setHeaderColor) tg.setHeaderColor('#121418');
+                if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0c0e');
+            }
+
+            window.addEventListener('resize', () => updateCameraPosition(false));
+
+            document.querySelectorAll('.bid-btn').forEach(btn => {
+                btn.addEventListener('click', () => placePlayerBid(Number(btn.dataset.bid), false));
+            });
+
+            document.getElementById('btn-all-in').addEventListener('click', () => placePlayerBid(0, true));
+            document.getElementById('btn-pass').addEventListener('click', () => playerPass());
+            document.getElementById('btn-sell-all').addEventListener('click', () => sellAllLoot());
+
+            // Витрина трофеев: открытие / закрытие модального окна
+            document.getElementById('btn-trophy-modal').addEventListener('click', () => {
+                sound.playClick();
+                renderTrophyModal();
+                document.getElementById('trophy-overlay').classList.remove('hidden');
+            });
+            document.getElementById('trophy-close').addEventListener('click', () => {
+                sound.playClick();
+                document.getElementById('trophy-overlay').classList.add('hidden');
+            });
+
+            // Настройки: открытие / закрытие модального окна
+            document.getElementById('btn-settings-modal').addEventListener('click', () => {
+                sound.playClick();
+                applyUserSettings();
+                document.getElementById('settings-overlay').classList.remove('hidden');
+            });
+            document.getElementById('settings-close').addEventListener('click', () => {
+                sound.playClick();
+                document.getElementById('settings-overlay').classList.add('hidden');
+            });
+
+            // Звук и горизонтальная шкала громкости
+            document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+                gameState.settings.soundEnabled = !gameState.settings.soundEnabled;
+                if (gameState.settings.soundEnabled && gameState.settings.volume === 0) {
+                    gameState.settings.volume = 60;
+                }
+                applyUserSettings();
+                saveGame();
+                if (gameState.settings.soundEnabled) sound.playBid(true);
+            });
+
+            document.getElementById('volume-slider').addEventListener('input', (e) => {
+                const val = Number(e.target.value);
+                gameState.settings.volume = val;
+                gameState.settings.soundEnabled = val > 0;
+                applyUserSettings();
+                saveGame();
+            });
+
+            // Выбор темы
+            document.getElementById('btn-theme-dark').addEventListener('click', () => {
+                gameState.settings.theme = 'dark';
+                sound.playClick();
+                applyUserSettings();
+                saveGame();
+            });
+            document.getElementById('btn-theme-light').addEventListener('click', () => {
+                gameState.settings.theme = 'light';
+                sound.playClick();
+                applyUserSettings();
+                saveGame();
+            });
+
+            // Выбор шрифта
+            document.getElementById('btn-font-normal').addEventListener('click', () => {
+                gameState.settings.fontWeight = 'normal';
+                sound.playClick();
+                applyUserSettings();
+                saveGame();
+            });
+            document.getElementById('btn-font-bold').addEventListener('click', () => {
+                gameState.settings.fontWeight = 'bold';
+                sound.playClick();
+                applyUserSettings();
+                saveGame();
+            });
+            document.getElementById('btn-theme-light').addEventListener('click', () => {
+                gameState.settings.theme = 'light';
+                applyUserSettings();
+                saveGame();
+            });
+
+            // Выбор шрифта
+            document.getElementById('btn-font-normal').addEventListener('click', () => {
+                gameState.settings.fontWeight = 'normal';
+                applyUserSettings();
+                saveGame();
+            });
+            document.getElementById('btn-font-bold').addEventListener('click', () => {
+                gameState.settings.fontWeight = 'bold';
+                applyUserSettings();
+                saveGame();
+            });
+
+            // Кнопка сброса внизу настроек
+            document.getElementById('btn-open-reset-confirm').addEventListener('click', () => {
+                document.getElementById('settings-overlay').classList.add('hidden');
+                document.getElementById('modal-overlay').classList.remove('hidden');
+            });
+            document.getElementById('modal-cancel').addEventListener('click', () => {
+                document.getElementById('modal-overlay').classList.add('hidden');
+            });
+            document.getElementById('modal-confirm').addEventListener('click', () => {
+                resetGameConfirmed();
+            });
+
+            applyUserSettings();
+
+            if (gameState.lotIndex >= getLotsPerDay()) {
+                gameState.lotIndex = 0;
+            }
+            startNewDay();
+        });
+    </script>
+</body>
+</html>
