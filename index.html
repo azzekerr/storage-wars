@@ -42,6 +42,21 @@
             padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
         }
 
+        /* ГЛУБОКИЙ ЧЁРНЫЙ ГЛЯНЕЦ ДЛЯ ОСНОВНОЙ ТЁМНОЙ ТЕМЫ */
+        body.theme-dark {
+            background-color: #050507;
+            color: #e5e7eb;
+        }
+        body.theme-dark .bg-obsidian {
+            background-color: #090a0e !important;
+        }
+        body.theme-dark .bg-charcoal {
+            background-color: #0e1016 !important;
+        }
+        body.theme-dark .bg-slatebox {
+            background-color: #151822 !important;
+        }
+
         /* ЖИРНЫЙ ШРИФТ В НАСТРОЙКАХ */
         body.font-bold-mode {
             font-weight: 700 !important;
@@ -53,76 +68,76 @@
             font-weight: 700;
         }
 
-        /* МЯГКАЯ ПРИГЛУШЁННАЯ СВЕТЛАЯ ТЕМА (тёплая серо-графитовая палитра, не режет глаза) */
-        body.theme-light {
-            background-color: #cbd2dc;
-            color: #1e293b;
+        /* ФИОЛЕТОВАЯ ТЕМА В СТИЛЕ GTA 6 (глубокий чёрный фон + неоновое фиолетовое свечение) */
+        body.theme-gta6 {
+            background-color: #050309;
+            background-image: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.22), transparent 55%),
+                              radial-gradient(circle at 85% 25%, rgba(217, 70, 239, 0.12), transparent 45%);
+            color: #f3e8ff;
         }
-        body.theme-light .bg-obsidian {
-            background-color: #d6dde6 !important;
+        body.theme-gta6 .bg-obsidian {
+            background-color: rgba(11, 7, 19, 0.92) !important;
         }
-        body.theme-light .bg-obsidian\/90,
-        body.theme-light .bg-obsidian\/70,
-        body.theme-light .bg-obsidian\/60,
-        body.theme-light .bg-obsidian\/50 {
-            background-color: rgba(214, 221, 230, 0.88) !important;
+        body.theme-gta6 .bg-obsidian\/90,
+        body.theme-gta6 .bg-obsidian\/70,
+        body.theme-gta6 .bg-obsidian\/60,
+        body.theme-gta6 .bg-obsidian\/50 {
+            background-color: rgba(14, 8, 25, 0.9) !important;
         }
-        body.theme-light .bg-charcoal {
-            background-color: #dfe5ed !important;
+        body.theme-gta6 .bg-charcoal {
+            background-color: rgba(18, 10, 32, 0.94) !important;
+            box-shadow: 0 10px 30px -12px rgba(168, 85, 247, 0.25);
         }
-        body.theme-light .bg-slatebox {
-            background-color: #c5cedb !important;
+        body.theme-gta6 .bg-slatebox {
+            background-color: #23133d !important;
         }
-        body.theme-light .hover\:bg-steel:hover,
-        body.theme-light .hover\:bg-slatebox:hover {
-            background-color: #b7c2d1 !important;
+        body.theme-gta6 .hover\:bg-steel:hover,
+        body.theme-gta6 .hover\:bg-slatebox:hover {
+            background-color: #321b57 !important;
         }
-        body.theme-light .border-white\/\[0\.08\],
-        body.theme-light .border-white\/\[0\.07\],
-        body.theme-light .border-white\/\[0\.06\],
-        body.theme-light .border-white\/\[0\.09\],
-        body.theme-light .border-white\/10,
-        body.theme-light .border-white\/15 {
-            border-color: rgba(15, 23, 42, 0.14) !important;
+        body.theme-gta6 .border-white\/\[0\.08\],
+        body.theme-gta6 .border-white\/\[0\.07\],
+        body.theme-gta6 .border-white\/\[0\.06\],
+        body.theme-gta6 .border-white\/\[0\.09\],
+        body.theme-gta6 .border-white\/10,
+        body.theme-gta6 .border-white\/15 {
+            border-color: rgba(192, 132, 252, 0.22) !important;
         }
-        body.theme-light .text-gray-100,
-        body.theme-light .text-gray-200,
-        body.theme-light .text-white {
-            color: #0f172a !important;
+        body.theme-gta6 .text-gray-100,
+        body.theme-gta6 .text-gray-200,
+        body.theme-gta6 .text-white {
+            color: #faf5ff !important;
         }
-        body.theme-light .text-gray-300 {
-            color: #1e293b !important;
+        body.theme-gta6 .text-gray-300 {
+            color: #e9d5ff !important;
         }
-        body.theme-light .text-gray-400 {
-            color: #334155 !important;
+        body.theme-gta6 .text-gray-400 {
+            color: #c4b5fd !important;
         }
-        body.theme-light .text-gray-500 {
-            color: #475569 !important;
+        body.theme-gta6 .text-gray-500 {
+            color: #a78bfa !important;
         }
-        body.theme-light .text-amber-300,
-        body.theme-light .text-amber-400 {
-            color: #b45309 !important;
+        body.theme-gta6 .text-amber-300,
+        body.theme-gta6 .text-amber-400 {
+            color: #f0abfc !important;
         }
-        body.theme-light .text-emerald-400 {
-            color: #047857 !important;
+        body.theme-gta6 #complex-viewport {
+            background-color: #080410 !important;
+            box-shadow: inset 0 0 28px rgba(168, 85, 247, 0.24);
         }
-        body.theme-light .text-sky-300 {
-            color: #0369a1 !important;
+        body.theme-gta6 .garage-unit > div {
+            background-color: #120921 !important;
         }
-        body.theme-light .text-purple-300 {
-            color: #6d28d9 !important;
+        body.theme-gta6 .bottom-dock {
+            background: rgba(15, 8, 28, 0.94);
+            border-color: rgba(192, 132, 252, 0.32) !important;
+            box-shadow: 0 8px 32px rgba(147, 51, 234, 0.35);
         }
-        body.theme-light #complex-viewport {
-            background-color: #b6bfcc !important;
+        body.theme-gta6 ::-webkit-scrollbar-track {
+            background: #080510;
         }
-        body.theme-light .garage-unit > div {
-            background-color: #d2d9e3 !important;
-        }
-        body.theme-light ::-webkit-scrollbar-track {
-            background: #cbd2dc;
-        }
-        body.theme-light ::-webkit-scrollbar-thumb {
-            background: #aeb8c7;
+        body.theme-gta6 ::-webkit-scrollbar-thumb {
+            background: #4c1d95;
         }
 
         /* Кастомный скроллбар */
@@ -247,18 +262,14 @@
             </button>
         </div>
 
-        <!-- Центр: логотип гаража LOT $$$ (чуть ниже самого верха) -->
+        <!-- Центр: логотип гаража LOT $$$ -->
         <div class="flex flex-col items-center text-center -mt-4">
             <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-[36px] bg-gradient-to-b from-[#f8fafc] via-[#e2e8f0] to-[#cbd5e1] p-2 shadow-[0_0_60px_rgba(147,51,234,0.55)] border-2 border-white/80">
                 <div class="w-full h-full rounded-[28px] border-[4px] border-[#14111c] bg-gradient-to-b from-[#f1f5f9] to-[#e2e8f0] flex flex-col items-center justify-between p-3 relative overflow-hidden">
-                    <!-- Векторный гараж с вопросительным знаком -->
                     <svg viewBox="0 0 180 120" class="w-full h-[108px]">
-                        <!-- Треугольная крыша -->
                         <path d="M18 30 L90 8 L162 30" fill="none" stroke="#14111c" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M26 30 L90 12 L154 30 Z" fill="#cbd5e1"/>
-                        <!-- Внешний контур проёма -->
                         <rect x="24" y="30" width="132" height="84" rx="5" fill="#14111c"/>
-                        <!-- Фиолетовый проём под приоткрытой роллетой -->
                         <defs>
                             <radialGradient id="purpleDoorGlow" cx="50%" cy="55%" r="60%">
                                 <stop offset="0%" stop-color="#6b21a8"/>
@@ -266,16 +277,13 @@
                             </radialGradient>
                         </defs>
                         <rect x="30" y="62" width="120" height="46" rx="2" fill="url(#purpleDoorGlow)"/>
-                        <!-- Секции приоткрытой роллеты сверху -->
                         <rect x="30" y="35" width="120" height="5" rx="1" fill="#e2e8f0"/>
                         <rect x="30" y="42" width="120" height="5" rx="1" fill="#cbd5e1"/>
                         <rect x="30" y="49" width="120" height="5" rx="1" fill="#e2e8f0"/>
                         <rect x="30" y="56" width="120" height="5" rx="1" fill="#94a3b8"/>
-                        <!-- Знак вопроса внутри тёмно-фиолетового гаража -->
                         <text x="90" y="96" text-anchor="middle" fill="#e9d5ff" font-family="Inter, sans-serif" font-weight="800" font-size="33" style="filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65));">?</text>
                     </svg>
 
-                    <!-- Нижняя плашка LOT $$$ -->
                     <div class="w-full flex items-center justify-center gap-2.5 pb-0.5">
                         <span class="text-[#14111c] font-black text-2xl sm:text-[28px] tracking-tight leading-none">LOT</span>
                         <span class="px-2.5 py-1 rounded-lg bg-[#14111c] border-2 border-[#14111c] text-[#d8b4fe] font-mono font-extrabold text-sm sm:text-base tracking-wider leading-none shadow-inner">
@@ -286,7 +294,6 @@
             </div>
         </div>
 
-        <!-- Низ: название игры и полоса загрузки -->
         <div class="w-full max-w-xs flex flex-col items-center text-center space-y-3">
             <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(168,85,247,0.5)]">
                 Гаражный Аукцион
@@ -328,13 +335,19 @@
                 </span>
             </div>
 
-            <!-- Вторая строка: Капитал и Уровень (XP) -->
+            <!-- Вторая строка: Кликабельный Баланс (открывает БАНК) и Уровень (XP) -->
             <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
-                <!-- Капитал -->
-                <div class="bg-obsidian border border-white/[0.08] rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
-                    <span class="text-[10px] uppercase tracking-wider text-gray-500 font-semibold">Баланс</span>
-                    <span id="hud-balance" class="font-mono text-xs sm:text-sm font-bold text-emerald-400">$2,500</span>
-                </div>
+                <!-- Капитал + кнопка открытия БАНКА -->
+                <button id="btn-open-bank" title="Открыть БАНК (вклад и кредит)" class="bg-obsidian hover:bg-slatebox active:scale-[0.98] border border-emerald-500/30 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 transition text-left">
+                    <div class="flex items-center gap-1">
+                        <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">Баланс</span>
+                        <span id="hud-bank-dot" class="hidden w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span id="hud-balance" class="font-mono text-xs sm:text-sm font-bold text-emerald-400">$2,500</span>
+                        <span class="text-[10px] px-1 rounded bg-emerald-500/15 text-emerald-300 font-bold">🏦</span>
+                    </div>
+                </button>
 
                 <!-- Уровень и прогресс опыта -->
                 <div class="bg-obsidian border border-white/[0.08] rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
@@ -356,7 +369,6 @@
         <!-- ЛЕВАЯ КОЛОНКА: РЯД ГАРАЖЕЙ И СЦЕНА -->
         <section class="lg:col-span-7 flex flex-col gap-2.5 sm:gap-4">
             <div class="bg-charcoal border border-white/[0.08] rounded-2xl p-2.5 sm:p-4 shadow-xl flex flex-col">
-                <!-- Заголовок лота -->
                 <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
                     <div class="flex items-center gap-2">
                         <span id="lot-number-badge" class="font-mono text-xs sm:text-sm font-bold text-white tracking-wide">БОКС #112</span>
@@ -367,33 +379,29 @@
                     </span>
                 </div>
 
-                <!-- Окно просмотра ряда гаражей (оптимизировано под мобильный экран) -->
+                <!-- Окно просмотра ряда гаражей -->
                 <div id="complex-viewport" class="relative w-full h-[215px] sm:h-[340px] rounded-xl overflow-hidden border border-white/[0.09] bg-[#0b0d11] flex items-center">
                     <div class="absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-black/60 to-transparent z-10 pointer-events-none"></div>
                     <div class="absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-[#090a0d] to-transparent z-10 pointer-events-none"></div>
 
-                    <!-- Трек гаражных боксов -->
-                    <div id="garage-track" class="w-full h-full py-2.5 sm:py-4">
-                        <!-- Генерируется через JS -->
-                    </div>
+                    <div id="garage-track" class="w-full h-full py-2.5 sm:py-4"></div>
                 </div>
 
-                <!-- Нижняя строка подсказки под гаражом -->
                 <div class="mt-2 flex items-center justify-between text-[11px] text-gray-400 px-0.5 gap-2">
                     <span id="scene-hint-text" class="truncate">Ворота закрыты. Оцените лот по описанию аукциониста.</span>
                     <span class="font-mono text-[10px] text-gray-500 shrink-0">Секция B</span>
                 </div>
             </div>
 
-            <!-- СВОДКА АУКЦИОНИСТА И КАТЕГОРИЯ БОКСА -->
+            <!-- СВОДКА АУКЦИОНИСТА И СРОЧНЫЙ КОНТРАКТ ДНЯ -->
             <div class="bg-charcoal border border-white/[0.08] rounded-2xl p-3 sm:p-4">
-                <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                     <div class="flex items-center gap-1.5">
                         <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Сводка аукциониста</span>
                         <span id="category-hint-tag" class="text-[10px] px-2 py-0.5 rounded-md bg-slatebox text-gray-300 border border-white/[0.08]">Категория</span>
                     </div>
-                    <span id="market-trend-badge" class="hidden text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 font-medium">
-                        Спрос дня: +15%
+                    <span id="market-trend-badge" class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 font-medium">
+                        📋 Заказ дня: +35%
                     </span>
                 </div>
                 <p id="auctioneer-description" class="text-xs sm:text-sm text-gray-200 leading-relaxed">
@@ -411,7 +419,6 @@
             <!-- ПАНЕЛЬ 1: ЗАКРЫТЫЙ АУКЦИОН -->
             <div id="panel-auction" class="bg-charcoal border border-white/[0.08] rounded-2xl p-3 sm:p-5 flex flex-col justify-between shadow-xl">
                 <div>
-                    <!-- Текущая ставка и таймер молотка -->
                     <div id="bid-display-card" class="bg-obsidian border border-white/[0.08] rounded-xl p-2.5 sm:p-3.5 mb-2.5 transition-colors">
                         <div class="flex items-center justify-between text-[11px] text-gray-400 mb-0.5">
                             <span>Текущая ставка</span>
@@ -423,21 +430,14 @@
                         </div>
                     </div>
 
-                    <!-- Конкуренты (3 колонки в 1 ряд даже на телефоне) -->
-                    <div id="rivals-container" class="grid grid-cols-3 gap-1.5 sm:gap-2 mb-2.5">
-                        <!-- Карточки конкурентов -->
-                    </div>
+                    <div id="rivals-container" class="grid grid-cols-3 gap-1.5 sm:gap-2 mb-2.5"></div>
 
-                    <!-- Лента торгов -->
                     <div class="flex items-center justify-between mb-1">
                         <span class="text-[10px] sm:text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Ход аукциона</span>
                         <span class="text-[10px] text-gray-500">Дверь откроется после торгов</span>
                     </div>
                     <div class="relative">
-                        <div id="auction-feed" class="bg-obsidian border border-white/[0.07] rounded-xl p-2 sm:p-2.5 h-[105px] sm:h-[145px] overflow-y-auto space-y-1 text-[11px] sm:text-xs">
-                            <!-- Реплики участников -->
-                        </div>
-                        <!-- Кнопка «Вступить в торги» при самом первом заходе в игру -->
+                        <div id="auction-feed" class="bg-obsidian border border-white/[0.07] rounded-xl p-2 sm:p-2.5 h-[105px] sm:h-[145px] overflow-y-auto space-y-1 text-[11px] sm:text-xs"></div>
                         <div id="join-auction-overlay" class="hidden absolute inset-0 bg-obsidian/90 backdrop-blur-[2px] border border-amber-500/35 rounded-xl flex flex-col items-center justify-center p-3 text-center z-10">
                             <p class="text-[11px] text-gray-300 mb-2">Аукционист готов открыть первый бокс</p>
                             <button id="btn-join-auction" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-[#0b0c0e] font-extrabold text-xs uppercase tracking-wider shadow-lg transition">
@@ -447,7 +447,6 @@
                     </div>
                 </div>
 
-                <!-- Кнопки управления ставками (крупные для пальцев) -->
                 <div class="mt-2.5 pt-2.5 border-t border-white/[0.08]">
                     <div class="grid grid-cols-3 gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
                         <button data-inc="25" class="bid-btn py-2.5 sm:py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel active:scale-95 border border-white/10 font-mono text-xs sm:text-sm font-bold text-white transition">
@@ -479,7 +478,6 @@
                         <span id="unpack-paid-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-obsidian border border-white/10 text-gray-300">Ставка: $300</span>
                     </div>
 
-                    <!-- Приглашение нажать на ручку ворот -->
                     <div id="seal-gate-box" class="bg-obsidian border border-amber-500/35 rounded-xl p-3.5 mb-3 text-center">
                         <div class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto mb-1.5 text-amber-300 text-base">
                             🔒
@@ -488,13 +486,9 @@
                         <p class="text-[11px] text-amber-300/90">Нажмите на светящуюся ручку внизу ворот слева, чтобы открыть гараж.</p>
                     </div>
 
-                    <!-- Список найденных предметов -->
-                    <div id="revealed-items-list" class="space-y-2 max-h-[290px] sm:max-h-[340px] overflow-y-auto pr-1">
-                        <!-- Карточки предметов -->
-                    </div>
+                    <div id="revealed-items-list" class="space-y-2 max-h-[290px] sm:max-h-[340px] overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- Итоговая сводка и кнопка продажи -->
                 <div class="mt-3 pt-3 border-t border-white/[0.08] space-y-2.5">
                     <div class="bg-obsidian rounded-xl p-2.5 border border-white/[0.07] flex items-center justify-between">
                         <div>
@@ -557,9 +551,7 @@
                         </div>
                     </div>
 
-                    <div id="upgrades-list" class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
-                        <!-- Карточки улучшений -->
-                    </div>
+                    <div id="upgrades-list" class="space-y-2 max-h-[300px] overflow-y-auto pr-1"></div>
                 </div>
 
                 <div class="mt-4 pt-3 border-t border-white/[0.08]">
@@ -572,17 +564,17 @@
         </section>
     </main>
 
-    <!-- НИЖНЯЯ ПЛАВАЮЩАЯ ПАНЕЛЬ НАВИГАЦИИ С ИКОНКАМИ (В СТИЛЕ КАПСУЛЫ) -->
+    <!-- НИЖНЯЯ ПЛАВАЮЩАЯ ПАНЕЛЬ НАВИГАЦИИ С ИКОНКАМИ -->
     <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
         <div class="bottom-dock border border-white/10 rounded-full px-2.5 py-1.5 shadow-2xl flex items-center justify-between gap-1">
-            <!-- 1. Вкладка Аукцион -->
+            <!-- 1. Аукцион -->
             <button id="nav-btn-auction" title="Аукцион" class="nav-dock-btn active flex-1 h-11 rounded-full bg-white/[0.09] text-amber-400 flex items-center justify-center transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 4l13 8-13 8V4z"/>
                 </svg>
             </button>
 
-            <!-- 2. Вкладка Мои Вещи (с иконкой коробки и бейджем количества) -->
+            <!-- 2. Мои Вещи -->
             <button id="nav-btn-items" title="Мои Вещи" class="nav-dock-btn relative flex-1 h-11 rounded-full hover:bg-white/[0.06] text-gray-300 flex items-center justify-center transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16V8z"/>
@@ -591,7 +583,7 @@
                 <span id="hud-trophy-count" class="absolute top-1.5 right-3.5 min-w-[16px] h-4 px-1 rounded-full bg-amber-500 text-[#0b0c0e] font-mono text-[10px] font-extrabold flex items-center justify-center">0</span>
             </button>
 
-            <!-- 3. Колесо фортуны (пока заблокировано до следующего обновления) -->
+            <!-- 3. Колесо фортуны (заблокировано) -->
             <button id="nav-btn-soon-1" title="Колесо фортуны (Скоро)" class="nav-dock-btn relative flex-1 h-11 rounded-full opacity-55 text-gray-400 flex items-center justify-center transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="9"/>
@@ -606,7 +598,7 @@
                 <span class="absolute top-1.5 right-3.5 text-[10px]">🔒</span>
             </button>
 
-            <!-- 4. Зарезервированный слот 2 -->
+            <!-- 4. Зарезервированный слот -->
             <button id="nav-btn-soon-2" title="Скоро" class="nav-dock-btn flex-1 h-11 rounded-full hover:bg-white/[0.04] text-gray-500 flex items-center justify-center transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
@@ -615,7 +607,7 @@
                 </svg>
             </button>
 
-            <!-- 5. Вкладка Настройки (иконка трёх точек / настроек) -->
+            <!-- 5. Настройки -->
             <button id="nav-btn-settings" title="Настройки" class="nav-dock-btn flex-1 h-11 rounded-full hover:bg-white/[0.06] text-gray-300 flex items-center justify-center transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <circle cx="6" cy="12" r="1.5" fill="currentColor"/>
@@ -626,7 +618,77 @@
         </div>
     </nav>
 
-    <!-- МОДАЛЬНОЕ ОКНО «МОИ ВЕЩИ» (КОЛЛЕКЦИЯ С УЛУЧШЕНИЕМ И ПРОДАЖЕЙ) -->
+    <!-- МОДАЛЬНОЕ ОКНО «БАНК» (ВКЛАД ПОД ПРОЦЕНТ И КРЕДИТ) -->
+    <div id="bank-overlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-charcoal border border-white/10 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <span>🏦 Складской Банк</span>
+                    </h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Наличный баланс: <span id="bank-cash-val" class="font-mono font-bold text-emerald-400">$2,500</span></p>
+                </div>
+                <button id="bank-close" class="p-1.5 rounded-lg bg-obsidian hover:bg-slatebox border border-white/10 text-gray-400 hover:text-gray-200 text-xs transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Секция 1: Накопительный вклад (+1.5% в день) -->
+            <div class="bg-obsidian border border-emerald-500/25 rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-400">📈 Накопительный вклад</span>
+                        <p class="text-[11px] text-gray-400">Начисляет <b class="text-emerald-300">+1.5%</b> в конце каждого дня</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[10px] text-gray-500">На вкладе</div>
+                        <div id="bank-deposit-val" class="font-mono text-sm font-bold text-white">$0</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                    <button id="btn-deposit-250" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-bold transition">
+                        +$250
+                    </button>
+                    <button id="btn-deposit-1000" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-bold transition">
+                        +$1,000
+                    </button>
+                    <button id="btn-withdraw-all" class="py-2 px-2 rounded-lg bg-charcoal hover:bg-slatebox border border-white/10 text-gray-200 text-[11px] font-semibold transition">
+                        Снять всё
+                    </button>
+                </div>
+            </div>
+
+            <!-- Секция 2: Экспресс-кредит -->
+            <div class="bg-obsidian border border-amber-500/25 rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-amber-400">💳 Экспресс-кредит</span>
+                        <p class="text-[11px] text-gray-400">Лимит: <b class="text-gray-200">$1,500</b> • Комиссия 12%</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[10px] text-gray-500">Текущий долг</div>
+                        <div id="bank-debt-val" class="font-mono text-sm font-bold text-red-400">$0</div>
+                    </div>
+                </div>
+                <p class="text-[10px] text-gray-500 leading-snug">
+                    В конце дня автоматически удерживается 25% от долга (или можно погасить досрочно в любой момент).
+                </p>
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                    <button id="btn-loan-500" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-amber-500/35 text-amber-300 font-mono text-[11px] font-bold transition">
+                        Взять $500
+                    </button>
+                    <button id="btn-loan-1000" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-amber-500/35 text-amber-300 font-mono text-[11px] font-bold transition">
+                        Взять $1,000
+                    </button>
+                    <button id="btn-repay-debt" class="py-2 px-2 rounded-lg bg-charcoal hover:bg-slatebox border border-white/10 text-gray-200 text-[11px] font-semibold transition">
+                        Погасить
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО «МОИ ВЕЩИ» -->
     <div id="trophy-overlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-charcoal border border-white/10 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
@@ -642,9 +704,7 @@
                 </button>
             </div>
 
-            <div id="trophy-list-container" class="max-h-[360px] overflow-y-auto space-y-2 pr-1">
-                <!-- Список вещей -->
-            </div>
+            <div id="trophy-list-container" class="max-h-[360px] overflow-y-auto space-y-2 pr-1"></div>
         </div>
     </div>
 
@@ -658,7 +718,6 @@
                 </button>
             </div>
 
-            <!-- Звук и горизонтальная шкала громкости -->
             <div class="bg-obsidian border border-white/[0.07] rounded-xl p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold text-gray-200">Звуковые эффекты</span>
@@ -673,20 +732,18 @@
                 </div>
             </div>
 
-            <!-- Темы -->
             <div class="bg-obsidian border border-white/[0.07] rounded-xl p-3.5 space-y-2">
                 <span class="text-xs font-semibold text-gray-200 block">Темы оформления</span>
                 <div class="grid grid-cols-2 gap-2">
                     <button id="theme-dark-btn" class="py-2 px-3 rounded-lg border text-xs font-semibold transition">
-                        Тёмная
+                        Чёрный глянец
                     </button>
-                    <button id="theme-light-btn" class="py-2 px-3 rounded-lg border text-xs font-semibold transition">
-                        Светлая (мягкая)
+                    <button id="theme-gta6-btn" class="py-2 px-3 rounded-lg border text-xs font-semibold transition">
+                        GTA 6 Neon
                     </button>
                 </div>
             </div>
 
-            <!-- Шрифты -->
             <div class="bg-obsidian border border-white/[0.07] rounded-xl p-3.5 space-y-2">
                 <span class="text-xs font-semibold text-gray-200 block">Шрифты</span>
                 <div class="grid grid-cols-2 gap-2">
@@ -699,7 +756,6 @@
                 </div>
             </div>
 
-            <!-- Кнопка сброса в самом низу красным шрифтом -->
             <div class="pt-2 border-t border-white/[0.08]">
                 <button id="settings-reset-btn" class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-red-950/30 border border-red-500/30 text-red-500 font-bold text-xs uppercase tracking-wider transition">
                     СБРОСИТЬ ПРОГРЕСС
@@ -713,7 +769,7 @@
         <div class="bg-charcoal border border-white/10 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
             <h3 class="text-base font-bold text-white">Сбросить прогресс?</h3>
             <p class="text-xs text-gray-400 leading-relaxed">
-                Весь ваш капитал, уровень, вещи и улучшения будут сброшены к начальным значениям.
+                Весь ваш капитал, вклад, уровень, вещи и улучшения будут сброшены к начальным значениям.
             </p>
             <div class="grid grid-cols-2 gap-2 pt-1">
                 <button id="confirm-cancel" class="py-2 px-3 rounded-xl bg-slatebox hover:bg-steel text-gray-200 text-xs font-semibold transition">
@@ -730,7 +786,6 @@
     <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
-        // Инициализация Telegram Mini App (если открыто внутри Telegram)
         if (window.Telegram && window.Telegram.WebApp) {
             const tg = window.Telegram.WebApp;
             tg.ready();
@@ -849,61 +904,61 @@
         };
 
         const RARITY_META = {
-            trash: { label: 'Хлам', color: 'text-gray-400', border: 'border-white/10', xp: 10 },
-            common: { label: 'Обычное', color: 'text-sky-400', border: 'border-sky-500/30', xp: 20 },
-            rare: { label: 'Редкое', color: 'text-purple-400', border: 'border-purple-500/35', xp: 40 },
-            antique: { label: 'Коллекционное', color: 'text-amber-400', border: 'border-amber-500/40', xp: 70 },
-            legendary: { label: 'Легендарное', color: 'text-emerald-400', border: 'border-emerald-500/45', xp: 120 }
+            trash: { label: 'Хлам', color: 'text-gray-400', border: 'border-white/10', xp: 15 },
+            common: { label: 'Обычное', color: 'text-sky-400', border: 'border-sky-500/30', xp: 25 },
+            rare: { label: 'Редкое', color: 'text-purple-400', border: 'border-purple-500/35', xp: 45 },
+            antique: { label: 'Коллекционное', color: 'text-amber-400', border: 'border-amber-500/40', xp: 75 },
+            legendary: { label: 'Легендарное', color: 'text-emerald-400', border: 'border-emerald-500/45', xp: 130 }
         };
 
         const ITEMS_CATALOG = [
-            // --- КРОССОВКИ (цвет коробки/деталей совпадает с названием) ---
-            { id: 'snk_worn', tier: 'starter', category: 'sneakers', shape: 'shoebox', colorVariant: 'worn', name: 'Поношенные серые кроссовки в мятой коробке', rarity: 'trash', baseValue: 25, appraisable: false },
-            { id: 'snk_nb550', tier: 'starter', category: 'sneakers', shape: 'shoebox', colorVariant: 'green', name: 'Бело-зелёные New Balance 550 (в коробке)', rarity: 'common', baseValue: 145, appraisable: false },
-            { id: 'snk_dunk', tier: 'starter', category: 'sneakers', shape: 'shoebox', colorVariant: 'blue', name: 'Сине-белые Nike SB Dunk Low Classic', rarity: 'rare', baseValue: 340, appraisable: true },
-            { id: 'snk_aj1', tier: 'pro', category: 'sneakers', shape: 'shoebox', colorVariant: 'red', name: 'Красно-чёрные Air Jordan 1 High Chicago', rarity: 'legendary', baseValue: 1350, appraisable: true },
-            { id: 'snk_yeezy', tier: 'pro', category: 'sneakers', shape: 'shoebox', colorVariant: 'black', name: 'Чёрные Adidas Yeezy Boost 350 Pirate Black', rarity: 'antique', baseValue: 680, appraisable: true },
+            // --- КРОССОВКИ ---
+            { id: 'snk_worn', tier: 'starter', category: 'sneakers', shape: 'shoebox', colorVariant: 'worn', name: 'Поношенные серые кроссовки в мятой коробке', rarity: 'trash', baseValue: 35, appraisable: false },
+            { id: 'snk_nb550', tier: 'starter', category: 'sneakers', shape: 'shoebox', colorVariant: 'green', name: 'Бело-зелёные New Balance 550 (в коробке)', rarity: 'common', baseValue: 185, appraisable: false },
+            { id: 'snk_dunk', tier: 'starter', category: 'sneakers', shape: 'shoebox', colorVariant: 'blue', name: 'Сине-белые Nike SB Dunk Low Classic', rarity: 'rare', baseValue: 390, appraisable: true },
+            { id: 'snk_aj1', tier: 'pro', category: 'sneakers', shape: 'shoebox', colorVariant: 'red', name: 'Красно-чёрные Air Jordan 1 High Chicago', rarity: 'legendary', baseValue: 1450, appraisable: true },
+            { id: 'snk_yeezy', tier: 'pro', category: 'sneakers', shape: 'shoebox', colorVariant: 'black', name: 'Чёрные Adidas Yeezy Boost 350 Pirate Black', rarity: 'antique', baseValue: 740, appraisable: true },
 
             // --- ОДЕЖДА И АКСЕССУАРЫ ---
-            { id: 'clt_adidas_red', tier: 'starter', category: 'clothes', shape: 'duffel_bag', colorVariant: 'red', name: 'Красная спортивная сумка Adidas Originals', rarity: 'common', baseValue: 135, appraisable: false },
-            { id: 'clt_nike_navy', tier: 'starter', category: 'clothes', shape: 'duffel_bag', colorVariant: 'navy', name: 'Тёмно-синий дорожный баул Nike Vintage', rarity: 'common', baseValue: 125, appraisable: false },
-            { id: 'clt_leather', tier: 'starter', category: 'clothes', shape: 'garment_bag', colorVariant: 'black', name: 'Чёрная кожаная косуха Schott NYC в чехле', rarity: 'rare', baseValue: 390, appraisable: true },
-            { id: 'clt_bomber_olive', tier: 'starter', category: 'clothes', shape: 'garment_bag', colorVariant: 'olive', name: 'Оливковый лётный бомбер Alpha Industries в чехле', rarity: 'rare', baseValue: 310, appraisable: false },
-            { id: 'clt_glasses', tier: 'pro', category: 'clothes', shape: 'small_case', colorVariant: 'gold', name: 'Золотые очки Cartier в коричневом футляре', rarity: 'antique', baseValue: 820, appraisable: true },
-            { id: 'clt_omega', tier: 'pro', category: 'clothes', shape: 'small_case', colorVariant: 'silver', name: 'Стальные часы Omega Seamaster в футляре', rarity: 'legendary', baseValue: 1650, appraisable: true },
+            { id: 'clt_adidas_red', tier: 'starter', category: 'clothes', shape: 'duffel_bag', colorVariant: 'red', name: 'Красная спортивная сумка Adidas Originals', rarity: 'common', baseValue: 170, appraisable: false },
+            { id: 'clt_nike_navy', tier: 'starter', category: 'clothes', shape: 'duffel_bag', colorVariant: 'navy', name: 'Тёмно-синий дорожный баул Nike Vintage', rarity: 'common', baseValue: 160, appraisable: false },
+            { id: 'clt_leather', tier: 'starter', category: 'clothes', shape: 'garment_bag', colorVariant: 'black', name: 'Чёрная кожаная косуха Schott NYC в чехле', rarity: 'rare', baseValue: 430, appraisable: true },
+            { id: 'clt_bomber_olive', tier: 'starter', category: 'clothes', shape: 'garment_bag', colorVariant: 'olive', name: 'Оливковый лётный бомбер Alpha Industries в чехле', rarity: 'rare', baseValue: 350, appraisable: false },
+            { id: 'clt_glasses', tier: 'pro', category: 'clothes', shape: 'small_case', colorVariant: 'gold', name: 'Золотые очки Cartier в коричневом футляре', rarity: 'antique', baseValue: 880, appraisable: true },
+            { id: 'clt_omega', tier: 'pro', category: 'clothes', shape: 'small_case', colorVariant: 'silver', name: 'Стальные часы Omega Seamaster в футляре', rarity: 'legendary', baseValue: 1750, appraisable: true },
 
             // --- ТЕХНИКА И ГАДЖЕТЫ ---
-            { id: 'tch_cables', tier: 'starter', category: 'tech', shape: 'tech_crate', colorVariant: 'gray', name: 'Серый ящик со старыми проводами и пультами', rarity: 'trash', baseValue: 15, appraisable: false },
-            { id: 'tch_snes', tier: 'starter', category: 'tech', shape: 'tech_crate', colorVariant: 'purple', name: 'Приставка Super Nintendo + 4 картриджа в кейсе', rarity: 'rare', baseValue: 290, appraisable: false },
-            { id: 'tch_senn', tier: 'starter', category: 'tech', shape: 'small_case', colorVariant: 'black', name: 'Студийные наушники Sennheiser HD 600 в кейсе', rarity: 'rare', baseValue: 260, appraisable: false },
-            { id: 'tch_wacom', tier: 'pro', category: 'tech', shape: 'tech_crate', colorVariant: 'cyan', name: 'Графический дисплей Wacom Cintiq в защитном боксе', rarity: 'antique', baseValue: 640, appraisable: false },
-            { id: 'tch_leica', tier: 'pro', category: 'tech', shape: 'small_case', colorVariant: 'brown', name: 'Дальномерная камера Leica M3 в кожаном кофре', rarity: 'legendary', baseValue: 1750, appraisable: true },
+            { id: 'tch_cables', tier: 'starter', category: 'tech', shape: 'tech_crate', colorVariant: 'gray', name: 'Серый ящик со старыми проводами и пультами', rarity: 'trash', baseValue: 25, appraisable: false },
+            { id: 'tch_snes', tier: 'starter', category: 'tech', shape: 'tech_crate', colorVariant: 'purple', name: 'Приставка Super Nintendo + 4 картриджа в кейсе', rarity: 'rare', baseValue: 340, appraisable: false },
+            { id: 'tch_senn', tier: 'starter', category: 'tech', shape: 'small_case', colorVariant: 'black', name: 'Студийные наушники Sennheiser HD 600 в кейсе', rarity: 'rare', baseValue: 310, appraisable: false },
+            { id: 'tch_wacom', tier: 'pro', category: 'tech', shape: 'tech_crate', colorVariant: 'cyan', name: 'Графический дисплей Wacom Cintiq в защитном боксе', rarity: 'antique', baseValue: 690, appraisable: false },
+            { id: 'tch_leica', tier: 'pro', category: 'tech', shape: 'small_case', colorVariant: 'brown', name: 'Дальномерная камера Leica M3 в кожаном кофре', rarity: 'legendary', baseValue: 1850, appraisable: true },
 
             // --- МЕБЕЛЬ И ИНТЕРЬЕР ---
-            { id: 'frn_fridge_broken', tier: 'starter', category: 'furniture', shape: 'retro_fridge', colorVariant: 'mint', name: 'Нерабочий мятный ретро-холодильник 60-х', rarity: 'trash', baseValue: 60, appraisable: false, repairable: { cost: 110, newName: 'Отреставрированный мятный холодильник Smeg', newRarity: 'rare', newValue: 440 } },
-            { id: 'frn_fridge_red', tier: 'pro', category: 'furniture', shape: 'retro_fridge', colorVariant: 'red', name: 'Красный винтажный холодильник Smeg FAB28', rarity: 'antique', baseValue: 740, appraisable: false },
-            { id: 'frn_mini_fridge', tier: 'starter', category: 'furniture', shape: 'mini_fridge', colorVariant: 'black', name: 'Чёрный мини-холодильник для напитков', rarity: 'common', baseValue: 130, appraisable: false },
-            { id: 'frn_lamp', tier: 'starter', category: 'furniture', shape: 'floor_lamp', colorVariant: 'amber', name: 'Латунный торшер с янтарным абажуром', rarity: 'rare', baseValue: 270, appraisable: false },
-            { id: 'frn_chair_torn', tier: 'starter', category: 'furniture', shape: 'armchair', colorVariant: 'brown', name: 'Ободранное коричневое кожаное кресло', rarity: 'trash', baseValue: 55, appraisable: false, repairable: { cost: 95, newName: 'Коричневое кресло Eames после перетяжки', newRarity: 'rare', newValue: 390 } },
-            { id: 'frn_shelf', tier: 'starter', category: 'furniture', shape: 'bookshelf', colorVariant: 'wood', name: 'Деревянный стеллаж с подборкой винила', rarity: 'rare', baseValue: 310, appraisable: true },
-            { id: 'frn_dresser', tier: 'pro', category: 'furniture', shape: 'dresser', colorVariant: 'oak', name: 'Антикварный дубовый комод с латунными ручками', rarity: 'antique', baseValue: 890, appraisable: true },
+            { id: 'frn_fridge_broken', tier: 'starter', category: 'furniture', shape: 'retro_fridge', colorVariant: 'mint', name: 'Нерабочий мятный ретро-холодильник 60-х', rarity: 'trash', baseValue: 85, appraisable: false, repairable: { cost: 110, newName: 'Отреставрированный мятный холодильник Smeg', newRarity: 'rare', newValue: 510 } },
+            { id: 'frn_fridge_red', tier: 'pro', category: 'furniture', shape: 'retro_fridge', colorVariant: 'red', name: 'Красный винтажный холодильник Smeg FAB28', rarity: 'antique', baseValue: 820, appraisable: false },
+            { id: 'frn_mini_fridge', tier: 'starter', category: 'furniture', shape: 'mini_fridge', colorVariant: 'black', name: 'Чёрный мини-холодильник для напитков', rarity: 'common', baseValue: 165, appraisable: false },
+            { id: 'frn_lamp', tier: 'starter', category: 'furniture', shape: 'floor_lamp', colorVariant: 'amber', name: 'Латунный торшер с янтарным абажуром', rarity: 'rare', baseValue: 310, appraisable: false },
+            { id: 'frn_chair_torn', tier: 'starter', category: 'furniture', shape: 'armchair', colorVariant: 'brown', name: 'Ободранное коричневое кожаное кресло', rarity: 'trash', baseValue: 75, appraisable: false, repairable: { cost: 95, newName: 'Коричневое кресло Eames после перетяжки', newRarity: 'rare', newValue: 450 } },
+            { id: 'frn_shelf', tier: 'starter', category: 'furniture', shape: 'bookshelf', colorVariant: 'wood', name: 'Деревянный стеллаж с подборкой винила', rarity: 'rare', baseValue: 350, appraisable: true },
+            { id: 'frn_dresser', tier: 'pro', category: 'furniture', shape: 'dresser', colorVariant: 'oak', name: 'Антикварный дубовый комод с латунными ручками', rarity: 'antique', baseValue: 940, appraisable: true },
 
             // --- АВТО, МОТО И ПК ---
-            { id: 'apc_tire_old', tier: 'starter', category: 'auto_pc', shape: 'car_wheel', colorVariant: 'rust', name: 'Ржавый чёрный штамп с лысой шиной', rarity: 'trash', baseValue: 35, appraisable: false, repairable: { cost: 85, newName: 'Отпескоструенный диск с новой резиной', newRarity: 'common', newValue: 260 } },
-            { id: 'apc_pc_old', tier: 'starter', category: 'auto_pc', shape: 'pc_tower', colorVariant: 'beige', name: 'Пыльный бежевый системный блок 2008 года', rarity: 'trash', baseValue: 45, appraisable: false, repairable: { cost: 100, newName: 'Обслуженный игровой ПК с подсветкой', newRarity: 'rare', newValue: 360 } },
-            { id: 'apc_helmet', tier: 'starter', category: 'auto_pc', shape: 'moto_helmet', colorVariant: 'blue', name: 'Синий мотошлем Shoei с тонированным визором', rarity: 'rare', baseValue: 320, appraisable: false },
-            { id: 'apc_tools', tier: 'starter', category: 'auto_pc', shape: 'tool_chest', colorVariant: 'red', name: 'Красный инструментальный ящик Snap-on', rarity: 'rare', baseValue: 380, appraisable: false },
-            { id: 'apc_gpu_1080', tier: 'starter', category: 'auto_pc', shape: 'gpu_box', colorVariant: 'green', name: 'Зелёная коробка видеокарты GTX 1080 Ti', rarity: 'rare', baseValue: 295, appraisable: false },
-            { id: 'apc_bbs', tier: 'pro', category: 'auto_pc', shape: 'car_wheel', colorVariant: 'gold', name: 'Золотой кованый диск BBS RS с полкой', rarity: 'antique', baseValue: 780, appraisable: true },
-            { id: 'apc_exhaust', tier: 'pro', category: 'auto_pc', shape: 'exhaust_pipe', colorVariant: 'titanium', name: 'Титановый выхлоп Akrapovic с синим отливом', rarity: 'antique', baseValue: 860, appraisable: false },
-            { id: 'apc_gpu_4090', tier: 'pro', category: 'auto_pc', shape: 'gpu_box', colorVariant: 'emerald', name: 'Запечатанная видеокарта RTX 4090 Founders', rarity: 'legendary', baseValue: 1680, appraisable: true },
-            { id: 'apc_v8', tier: 'pro', category: 'auto_pc', shape: 'engine_block', colorVariant: 'red', name: 'Контрактный двигатель V8 с красными крышками', rarity: 'legendary', baseValue: 1920, appraisable: true },
+            { id: 'apc_tire_old', tier: 'starter', category: 'auto_pc', shape: 'car_wheel', colorVariant: 'rust', name: 'Ржавый чёрный штамп с лысой шиной', rarity: 'trash', baseValue: 55, appraisable: false, repairable: { cost: 85, newName: 'Отпескоструенный диск с новой резиной', newRarity: 'common', newValue: 310 } },
+            { id: 'apc_pc_old', tier: 'starter', category: 'auto_pc', shape: 'pc_tower', colorVariant: 'beige', name: 'Пыльный бежевый системный блок 2008 года', rarity: 'trash', baseValue: 65, appraisable: false, repairable: { cost: 100, newName: 'Обслуженный игровой ПК с подсветкой', newRarity: 'rare', newValue: 420 } },
+            { id: 'apc_helmet', tier: 'starter', category: 'auto_pc', shape: 'moto_helmet', colorVariant: 'blue', name: 'Синий мотошлем Shoei с тонированным визором', rarity: 'rare', baseValue: 360, appraisable: false },
+            { id: 'apc_tools', tier: 'starter', category: 'auto_pc', shape: 'tool_chest', colorVariant: 'red', name: 'Красный инструментальный ящик Snap-on', rarity: 'rare', baseValue: 420, appraisable: false },
+            { id: 'apc_gpu_1080', tier: 'starter', category: 'auto_pc', shape: 'gpu_box', colorVariant: 'green', name: 'Зелёная коробка видеокарты GTX 1080 Ti', rarity: 'rare', baseValue: 340, appraisable: false },
+            { id: 'apc_bbs', tier: 'pro', category: 'auto_pc', shape: 'car_wheel', colorVariant: 'gold', name: 'Золотой кованый диск BBS RS с полкой', rarity: 'antique', baseValue: 840, appraisable: true },
+            { id: 'apc_exhaust', tier: 'pro', category: 'auto_pc', shape: 'exhaust_pipe', colorVariant: 'titanium', name: 'Титановый выхлоп Akrapovic с синим отливом', rarity: 'antique', baseValue: 910, appraisable: false },
+            { id: 'apc_gpu_4090', tier: 'pro', category: 'auto_pc', shape: 'gpu_box', colorVariant: 'emerald', name: 'Запечатанная видеокарта RTX 4090 Founders', rarity: 'legendary', baseValue: 1780, appraisable: true },
+            { id: 'apc_v8', tier: 'pro', category: 'auto_pc', shape: 'engine_block', colorVariant: 'red', name: 'Контрактный двигатель V8 с красными крышками', rarity: 'legendary', baseValue: 2050, appraisable: true },
 
             // --- ТАЙНИКИ И АНТИКВАРИАТ ---
-            { id: 'str_junk', tier: 'starter', category: 'storage', shape: 'box', colorVariant: 'cardboard', name: 'Картонная коробка с макулатурой и журналами', rarity: 'trash', baseValue: 10, appraisable: false },
-            { id: 'str_guitar', tier: 'starter', category: 'storage', shape: 'guitar_case', colorVariant: 'brown', name: 'Электрогитара Fender Stratocaster в кофре', rarity: 'antique', baseValue: 490, appraisable: true },
-            { id: 'str_vase', tier: 'starter', category: 'storage', shape: 'fragile_box', colorVariant: 'red_tag', name: 'Фарфоровый сервиз в ящике со стикером FRAGILE', rarity: 'rare', baseValue: 280, appraisable: true },
-            { id: 'str_safe_pro', tier: 'pro', category: 'storage', shape: 'safe_box', colorVariant: 'steel', name: 'Тяжёлый стальной сейф с кодовым замком', rarity: 'legendary', baseValue: 1850, appraisable: true }
+            { id: 'str_junk', tier: 'starter', category: 'storage', shape: 'box', colorVariant: 'cardboard', name: 'Картонная коробка с макулатурой и журналами', rarity: 'trash', baseValue: 20, appraisable: false },
+            { id: 'str_guitar', tier: 'starter', category: 'storage', shape: 'guitar_case', colorVariant: 'brown', name: 'Электрогитара Fender Stratocaster в кофре', rarity: 'antique', baseValue: 540, appraisable: true },
+            { id: 'str_vase', tier: 'starter', category: 'storage', shape: 'fragile_box', colorVariant: 'red_tag', name: 'Фарфоровый сервиз в ящике со стикером FRAGILE', rarity: 'rare', baseValue: 320, appraisable: true },
+            { id: 'str_safe_pro', tier: 'pro', category: 'storage', shape: 'safe_box', colorVariant: 'steel', name: 'Тяжёлый стальной сейф с кодовым замком', rarity: 'legendary', baseValue: 1950, appraisable: true }
         ];
 
         const LOT_SCENARIOS = [
@@ -996,7 +1051,7 @@
                 id: 'guide',
                 name: 'Справочник реселлера',
                 icon: '📈',
-                desc: 'Показывает тренд спроса дня (+15% к цене категории) и повышает выручку от продажи на +10% за уровень.',
+                desc: 'Повышает бонус срочного заказа дня (+15%) и увеличивает выручку от продажи на +10% за уровень.',
                 costs: [380, 820, 1450],
                 maxLevel: 3
             },
@@ -1021,11 +1076,13 @@
         // =========================================================================
         // 3. СОСТОЯНИЕ ИГРЫ И СОХРАНЕНИЕ
         // =========================================================================
-        const STORAGE_KEY = 'garage_auction_v6';
+        const STORAGE_KEY = 'garage_auction_v7';
 
         function defaultState() {
             return {
                 balance: 2500,
+                bankDeposit: 0,
+                bankDebt: 0,
                 day: 1,
                 level: 1,
                 xp: 0,
@@ -1057,6 +1114,8 @@
                 return {
                     ...base,
                     ...parsed,
+                    bankDeposit: Number(parsed.bankDeposit) || 0,
+                    bankDebt: Number(parsed.bankDebt) || 0,
                     trophies: Array.isArray(parsed.trophies) ? parsed.trophies : [],
                     upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
                     settings: { ...base.settings, ...(parsed.settings || {}) }
@@ -1090,14 +1149,58 @@
         };
 
         // =========================================================================
-        // 4. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ПРОГРЕССИИ И НАСТРОЕК
+        // 4. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ПРОГРЕССИИ, БАНКА И НАСТРОЕК
         // =========================================================================
         function formatMoney(val) {
             return '$' + Math.round(val).toLocaleString('en-US');
         }
 
+        /**
+         * Ступенчатая оценка уровня торгов и лута:
+         * 0 = базовый старт новичков
+         * 1 = LVL 5+ при балансе < $5,000 (мягкий подъём с лимитом до ~$2,500)
+         * 2 = баланс >= $5,000 (включая LVL 3 с $5k+) или LVL 5+ с $5k+
+         * 3+ = дальнейший рост по мере прокачки уровня и капитала
+         */
+        function getMarketTier() {
+            const lvl = gameState.level;
+            const bal = gameState.balance;
+
+            if (bal >= 5000) {
+                const extraLvl = Math.max(0, lvl - 5);
+                const extraCash = Math.floor((bal - 5000) / 5000);
+                return 2 + Math.min(4, extraLvl + extraCash);
+            }
+
+            if (lvl >= 5) {
+                return 1;
+            }
+
+            return 0;
+        }
+
+        function getRivalBidCap(rival, vipDay) {
+            const tier = getMarketTier();
+            const agg = rival.aggressiveness;
+
+            if (tier === 0) {
+                const base = vipDay ? 500 : 400;
+                return Math.max(120, Math.round((base + agg * 220 + Math.random() * 70) / 25) * 25);
+            }
+
+            if (tier === 1) {
+                // 5+ уровень, но баланс до $5,000: подъём ставок с потолком до ~$2,500
+                const baseCap = 1550 + agg * 680 + Math.random() * 270;
+                return Math.min(2500, Math.round(baseCap / 50) * 50);
+            }
+
+            // Баланс >= $5,000 (даже на 3 уровне) или высокий прогресс: высокие ставки и дальнейший рост
+            const highBase = 2600 + (tier - 2) * 1450 + agg * 950 + Math.random() * 550;
+            return Math.round(highBase / 50) * 50;
+        }
+
         function isProLeague() {
-            return gameState.level >= 5 && gameState.balance >= 5000;
+            return getMarketTier() >= 2;
         }
 
         function isVipWeekendDay() {
@@ -1105,7 +1208,7 @@
         }
 
         function getXpForNextLevel(lvl) {
-            return 100 + (lvl - 1) * 60;
+            return 90 + (lvl - 1) * 50;
         }
 
         function getLotsPerDay() {
@@ -1118,7 +1221,7 @@
 
         function addPlayerXP(baseAmount) {
             const trophyMultiplier = 1 + gameState.trophies.length * 0.05;
-            const slowPenalty = (gameState.level >= 5 && gameState.balance < 5000) ? 0.35 : 1;
+            const slowPenalty = (gameState.level >= 5 && gameState.balance < 5000) ? 0.45 : 1;
             const gained = Math.max(1, Math.round(baseAmount * trophyMultiplier * slowPenalty));
             gameState.xp += gained;
 
@@ -1135,10 +1238,15 @@
 
         function applyUserSettings() {
             const s = gameState.settings;
+            if (s.theme !== 'dark' && s.theme !== 'gta6') {
+                s.theme = 'dark';
+            }
             sound.enabled = s.soundEnabled;
             sound.volume = (s.volume ?? 70) / 100;
 
-            document.body.classList.toggle('theme-light', s.theme === 'light');
+            document.body.classList.remove('theme-light');
+            document.body.classList.toggle('theme-dark', s.theme === 'dark');
+            document.body.classList.toggle('theme-gta6', s.theme === 'gta6');
             document.body.classList.toggle('font-bold-mode', !!s.boldFont);
 
             const sndToggle = document.getElementById('settings-sound-toggle');
@@ -1149,13 +1257,13 @@
             if (volVal) volVal.textContent = `${s.volume}%`;
 
             const darkBtn = document.getElementById('theme-dark-btn');
-            const lightBtn = document.getElementById('theme-light-btn');
-            if (darkBtn && lightBtn) {
+            const gtaBtn = document.getElementById('theme-gta6-btn');
+            if (darkBtn && gtaBtn) {
                 darkBtn.className = s.theme === 'dark'
                     ? 'py-2 px-3 rounded-lg border border-amber-500/50 bg-amber-500/15 text-amber-300 text-xs font-bold transition'
                     : 'py-2 px-3 rounded-lg border border-white/10 bg-slatebox text-gray-400 text-xs font-semibold transition';
-                lightBtn.className = s.theme === 'light'
-                    ? 'py-2 px-3 rounded-lg border border-amber-500/50 bg-amber-500/15 text-amber-300 text-xs font-bold transition'
+                gtaBtn.className = s.theme === 'gta6'
+                    ? 'py-2 px-3 rounded-lg border border-fuchsia-400/60 bg-fuchsia-500/20 text-fuchsia-200 text-xs font-bold transition'
                     : 'py-2 px-3 rounded-lg border border-white/10 bg-slatebox text-gray-400 text-xs font-semibold transition';
             }
 
@@ -1177,17 +1285,23 @@
             document.getElementById('hud-balance').textContent = formatMoney(gameState.balance);
             document.getElementById('hud-level').textContent = `LVL ${gameState.level}`;
 
+            const bankDot = document.getElementById('hud-bank-dot');
+            if (bankDot) {
+                bankDot.classList.toggle('hidden', gameState.bankDeposit <= 0 && gameState.bankDebt <= 0);
+            }
+
             const needed = getXpForNextLevel(gameState.level);
             const pct = Math.min(100, Math.round((gameState.xp / needed) * 100));
             document.getElementById('hud-xp-bar').style.width = `${pct}%`;
 
+            const tier = getMarketTier();
             const leagueBadge = document.getElementById('hud-league-badge');
-            if (isProLeague()) {
-                leagueBadge.textContent = '★ Профи-лига';
+            if (tier >= 2) {
+                leagueBadge.textContent = `★ Профи-лига (Т.${tier})`;
                 leagueBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 border border-amber-500/40 text-amber-300 shrink-0';
-            } else if (gameState.level >= 5 && gameState.balance < 5000) {
-                leagueBadge.textContent = 'Лига новичков (нужно $5k)';
-                leagueBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/10 border border-sky-500/30 text-sky-300 shrink-0';
+            } else if (tier === 1) {
+                leagueBadge.textContent = 'Лига LVL 5 (лимит $2.5k)';
+                leagueBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-500/15 border border-purple-400/35 text-purple-300 shrink-0';
             } else {
                 leagueBadge.textContent = 'Лига новичков';
                 leagueBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/10 border border-sky-500/30 text-sky-300 shrink-0';
@@ -1204,6 +1318,40 @@
             } else {
                 xpBonusEl.classList.add('hidden');
             }
+
+            renderBankModal();
+        }
+
+        function renderBankModal() {
+            const cashEl = document.getElementById('bank-cash-val');
+            const depEl = document.getElementById('bank-deposit-val');
+            const debtEl = document.getElementById('bank-debt-val');
+            if (!cashEl || !depEl || !debtEl) return;
+
+            cashEl.textContent = formatMoney(gameState.balance);
+            depEl.textContent = formatMoney(gameState.bankDeposit);
+            debtEl.textContent = formatMoney(gameState.bankDebt);
+
+            const btnDep250 = document.getElementById('btn-deposit-250');
+            const btnDep1000 = document.getElementById('btn-deposit-1000');
+            const btnWithdraw = document.getElementById('btn-withdraw-all');
+            btnDep250.disabled = gameState.balance < 250;
+            btnDep250.classList.toggle('opacity-40', btnDep250.disabled);
+            btnDep1000.disabled = gameState.balance < 1000;
+            btnDep1000.classList.toggle('opacity-40', btnDep1000.disabled);
+            btnWithdraw.disabled = gameState.bankDeposit <= 0;
+            btnWithdraw.classList.toggle('opacity-40', btnWithdraw.disabled);
+
+            const maxDebt = 1500;
+            const btnLoan500 = document.getElementById('btn-loan-500');
+            const btnLoan1000 = document.getElementById('btn-loan-1000');
+            const btnRepay = document.getElementById('btn-repay-debt');
+            btnLoan500.disabled = gameState.bankDebt + 560 > maxDebt;
+            btnLoan500.classList.toggle('opacity-40', btnLoan500.disabled);
+            btnLoan1000.disabled = gameState.bankDebt + 1120 > maxDebt;
+            btnLoan1000.classList.toggle('opacity-40', btnLoan1000.disabled);
+            btnRepay.disabled = gameState.bankDebt <= 0 || gameState.balance <= 0;
+            btnRepay.classList.toggle('opacity-40', btnRepay.disabled);
         }
 
         function showToast(message, type = 'info') {
@@ -1255,7 +1403,7 @@
             for (let i = 0; i < count; i++) {
                 const scenario = LOT_SCENARIOS[(gameState.day + i + Math.floor(Math.random() * LOT_SCENARIOS.length)) % LOT_SCENARIOS.length];
                 const poolIds = pro ? scenario.proPool : scenario.starterPool;
-                const itemCount = 3 + Math.floor(Math.random() * 2); // 3-4 предмета
+                const itemCount = 3 + Math.floor(Math.random() * 2);
                 const layout = floorLayouts[(i + gameState.day) % floorLayouts.length];
 
                 let floorIdx = 0;
@@ -1274,8 +1422,8 @@
                     const isWallMounted = isWallEligible;
                     const assignedSlot = isWallMounted ? wallSlots[wallIdx++] : layout[floorIdx++ % layout.length];
 
-                    const variance = 0.88 + Math.random() * 0.26;
-                    const finalVal = Math.max(10, Math.round((tpl.baseValue * variance) / 5) * 5);
+                    const variance = 0.92 + Math.random() * 0.24;
+                    const finalVal = Math.max(15, Math.round((tpl.baseValue * variance) / 5) * 5);
 
                     items.push({
                         uid: `lot_${i}_item_${idx}`,
@@ -1297,12 +1445,14 @@
                     });
                 }
 
-                // Сортируем по глубине Y, чтобы передние предметы не перекрывались задними
                 items.sort((a, b) => a.slot.y - b.slot.y);
 
-                const startBid = pro
-                    ? Math.round((250 + Math.random() * 200) / 25) * 25
-                    : Math.round((75 + Math.random() * 75) / 25) * 25;
+                const tier = getMarketTier();
+                const startBid = tier >= 2
+                    ? Math.round((260 + (tier - 2) * 180 + Math.random() * 180) / 25) * 25
+                    : tier === 1
+                        ? Math.round((150 + Math.random() * 120) / 25) * 25
+                        : Math.round((50 + Math.random() * 50) / 25) * 25;
 
                 dayLots.push({
                     index: i,
@@ -1338,23 +1488,18 @@
                         </div>
                         <div class="relative flex-1 w-full rounded-lg overflow-hidden bg-[#0a0c10] border border-white/[0.06]">
                             <svg viewBox="0 0 260 190" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
-                                <!-- Задняя стена и пол бокса -->
                                 <rect x="18" y="10" width="224" height="170" fill="#14171f"/>
                                 <polygon points="18,122 242,122 256,184 4,184" fill="#1b1f29"/>
                                 <line x1="18" y1="122" x2="242" y2="122" stroke="#2c3240" stroke-width="1.2"/>
-                                <!-- Настенные крючки для сумок и чехлов -->
                                 <circle cx="66" cy="58" r="2.2" fill="#64748b"/>
                                 <circle cx="194" cy="58" r="2.2" fill="#64748b"/>
-                                <!-- Лампа под потолком бокса -->
                                 <rect x="108" y="13" width="44" height="4" rx="2" fill="#fbbf24" opacity="0.7"/>
                                 <polygon points="108,17 152,17 195,122 65,122" fill="#fbbf24" opacity="0.04"/>
 
-                                <!-- Предметы внутри бокса -->
                                 <g id="unit-items-${idx}">
                                     ${itemsSVG}
                                 </g>
 
-                                <!-- Металлическая роллетная дверь -->
                                 <g id="unit-shutter-${idx}" class="${doorClass}">
                                     <rect x="16" y="8" width="228" height="174" fill="#20242e" stroke="#333947" stroke-width="1.5"/>
                                     <g stroke="#14171f" stroke-width="1.5">
@@ -1368,7 +1513,6 @@
                                         <line x1="18" y1="152" x2="242" y2="152"/>
                                         <line x1="18" y1="170" x2="242" y2="170"/>
                                     </g>
-                                    <!-- Ручка и пломба внизу ворот -->
                                     <g id="unit-handle-${idx}">
                                         <rect class="shutter-handle-box" x="112" y="156" width="36" height="10" rx="3" fill="#151820" stroke="#475569" stroke-width="1.2"/>
                                         <circle cx="130" cy="161" r="2.5" fill="#f59e0b"/>
@@ -1422,7 +1566,6 @@
         }
 
         function bindGarageInteractions() {
-            // Клик по ручке/воротам для открытия выигранного гаража
             dayLots.forEach(lot => {
                 const shutter = document.getElementById(`unit-shutter-${lot.index}`);
                 if (shutter) {
@@ -1434,7 +1577,6 @@
                 }
             });
 
-            // Клик по предметам внутри открытого гаража
             document.querySelectorAll('.loot-hotspot').forEach(el => {
                 el.onclick = (e) => {
                     e.stopPropagation();
@@ -1735,7 +1877,6 @@
 
             const lot = dayLots[gameState.lotIndex];
             const cat = CATEGORIES[lot.scenario.categoryKey];
-            const pro = isProLeague();
 
             updateHUD();
             updateCameraPosition(gameState.lotIndex > 0);
@@ -1759,27 +1900,16 @@
                 document.getElementById('auctioneer-detail').textContent = lot.scenario.detailNormal;
             }
 
+            // Показываем срочный заказ дня всем игрокам (дополнительный способ заработка!)
             const trendBadge = document.getElementById('market-trend-badge');
-            if (gameState.upgrades.guide > 0) {
-                trendBadge.classList.remove('hidden');
-                trendBadge.textContent = `📈 Спрос дня: ${CATEGORIES[hotCategoryKey].name} +15%`;
-            } else {
-                trendBadge.classList.add('hidden');
-            }
+            const orderBonusPct = 35 + gameState.upgrades.guide * 15;
+            trendBadge.classList.remove('hidden');
+            trendBadge.textContent = `📋 Заказ дня: ${CATEGORIES[hotCategoryKey].name} +${orderBonusPct}%`;
 
             const vipDay = isVipWeekendDay();
+            const tier = getMarketTier();
             const rivals = RIVALS_BASE.map(r => {
-                const noise = (vipDay ? 0.88 : 0.78) + Math.random() * 0.48;
-                let maxWilling = Math.round((trueBoxValue * noise * (0.75 + r.aggressiveness * 0.35)) / 25) * 25;
-
-                if (!pro) {
-                    const baseCap = vipDay ? 1350 : 1150;
-                    const rookieCap = Math.round((baseCap + r.aggressiveness * 650 + Math.random() * 150) / 25) * 25;
-                    maxWilling = Math.min(maxWilling, rookieCap);
-                }
-
-                maxWilling = Math.max(lot.startBid + 75, maxWilling);
-
+                const maxWilling = Math.max(lot.startBid + 50, getRivalBidCap(r, vipDay));
                 return {
                     ...r,
                     maxWilling,
@@ -1801,12 +1931,12 @@
             const feed = document.getElementById('auction-feed');
             feed.innerHTML = '';
             const vipIntro = vipDay ? ' ★ VIP-аукцион выходного дня: повышенный шанс редких вещей!' : '';
-            appendFeedMessage('Аукционист', `Открываем торги за ${lot.boxNumber} (${lot.scenario.title}). Начинаем с ${formatMoney(lot.startBid)}!${vipIntro}`, 'system');
+            const tierNote = tier === 1 ? ' (Потолок торгов на 5 ур. до $5k: ~$2,500)' : tier >= 2 ? ' (Крупный капитал: высокие ставки!)' : '';
+            appendFeedMessage('Аукционист', `Открываем торги за ${lot.boxNumber} (${lot.scenario.title}). Стартуем с ${formatMoney(lot.startBid)}!${vipIntro}${tierNote}`, 'system');
 
             renderRivals();
             updateAuctionUI();
 
-            // При первом входе в игру ждём нажатия на кнопку «Вступить в торги» прямо на чате
             const joinOverlay = document.getElementById('join-auction-overlay');
             if (firstEntryAwaitingJoin) {
                 joinOverlay.classList.remove('hidden');
@@ -1817,7 +1947,7 @@
                 });
             } else {
                 joinOverlay.classList.add('hidden');
-                auctionState.loopId = setInterval(runAuctionTick, 450);
+                auctionState.loopId = setInterval(runAuctionTick, 460);
             }
         }
 
@@ -1937,10 +2067,10 @@
                 const candidate = activeRivals[Math.floor(Math.random() * activeRivals.length)];
                 const step = isProLeague()
                     ? [25, 50, 100][Math.floor(Math.random() * 3)]
-                    : [25, 25, 50][Math.floor(Math.random() * 3)];
+                    : 25;
                 const nextBid = auctionState.currentBid + step;
 
-                if (nextBid <= candidate.maxWilling && Math.random() < (0.45 + candidate.aggressiveness * 0.35)) {
+                if (nextBid <= candidate.maxWilling && Math.random() < (0.42 + candidate.aggressiveness * 0.30)) {
                     auctionState.currentBid = nextBid;
                     auctionState.highestBidderId = candidate.id;
                     auctionState.highestBidderName = candidate.name;
@@ -1992,14 +2122,14 @@
                 gameState.balance -= auctionState.currentBid;
                 gameState.dayWonCount += 1;
                 lot.paidAmount = auctionState.currentBid;
-                addPlayerXP(35);
+                addPlayerXP(45);
                 updateHUD();
                 saveGame();
 
                 appendFeedMessage('Аукционист', `ПРОДАНО! ${lot.boxNumber} достаётся вам за ${formatMoney(auctionState.currentBid)}!`, 'player');
                 enterUnpackPhase();
             } else {
-                addPlayerXP(10);
+                addPlayerXP(12);
                 appendFeedMessage('Аукционист', `ПРОДАНО! Бокс забирает ${auctionState.highestBidderName} за ${formatMoney(auctionState.currentBid)}.`, 'system');
                 enterLostPhase();
             }
@@ -2073,8 +2203,10 @@
 
         function getEffectiveItemValue(item) {
             let val = item.value;
-            if (gameState.upgrades.guide > 0 && item.category === hotCategoryKey) {
-                val = Math.round(val * 1.15);
+            // Срочный заказ скупщика дня (+35% базово + 15% за каждый уровень справочника)
+            if (item.category === hotCategoryKey) {
+                const orderMult = 1.35 + gameState.upgrades.guide * 0.15;
+                val = Math.round(val * orderMult);
             }
             return Math.round(val * getSaleBonusMultiplier());
         }
@@ -2095,13 +2227,14 @@
             }
 
             const appraiserLvl = gameState.upgrades.appraiser;
-            const appraisalCost = appraiserLvl >= 2 ? 25 : appraiserLvl === 1 ? 45 : 80;
+            const appraisalCost = appraiserLvl >= 2 ? 25 : appraiserLvl === 1 ? 45 : 70;
 
             list.innerHTML = '';
             revealedItems.forEach(item => {
                 const meta = RARITY_META[item.rarity];
                 const cat = CATEGORIES[item.category];
                 const effVal = getEffectiveItemValue(item);
+                const isHotOrder = item.category === hotCategoryKey;
                 const canBeTrophy = !item.keptAsTrophy && (item.rarity === 'rare' || item.rarity === 'antique' || item.rarity === 'legendary');
                 const alreadyInCollection = gameState.trophies.some(t => t.name === item.name);
 
@@ -2113,6 +2246,7 @@
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span class="text-[10px] font-bold uppercase tracking-wider ${meta.color}">${meta.label}</span>
                                 <span class="text-[10px] text-gray-500">• ${cat.icon} ${cat.name}</span>
+                                ${isHotOrder ? '<span class="text-[10px] text-emerald-400 font-semibold">📋 Заказ дня!</span>' : ''}
                                 ${item.appraised ? '<span class="text-[10px] text-emerald-400 font-semibold">✓ Подтверждено</span>' : ''}
                                 ${item.repaired ? '<span class="text-[10px] text-sky-400 font-semibold">🔧 Отреставрировано</span>' : ''}
                                 ${item.keptAsTrophy ? '<span class="text-[10px] text-amber-300 font-semibold">📦 В Моих Вещах</span>' : ''}
@@ -2193,7 +2327,7 @@
             item.appraisable = true;
 
             sound.playRepair();
-            addPlayerXP(30);
+            addPlayerXP(35);
             showToast(`🔧 Реставрация завершена: «${item.name}»!`, 'success');
 
             const lot = dayLots[gameState.lotIndex];
@@ -2215,7 +2349,7 @@
 
         function appraiseItem(item) {
             const appraiserLvl = gameState.upgrades.appraiser;
-            const cost = appraiserLvl >= 2 ? 25 : appraiserLvl === 1 ? 45 : 80;
+            const cost = appraiserLvl >= 2 ? 25 : appraiserLvl === 1 ? 45 : 70;
             if (gameState.balance < cost) {
                 sound.playError();
                 showToast('Недостаточно средств на экспертизу', 'error');
@@ -2224,17 +2358,17 @@
 
             gameState.balance -= cost;
             item.appraised = true;
-            const successChance = appraiserLvl >= 2 ? 0.95 : appraiserLvl === 1 ? 0.85 : 0.65;
+            const successChance = appraiserLvl >= 2 ? 0.95 : appraiserLvl === 1 ? 0.85 : 0.70;
 
             if (Math.random() < successChance) {
                 const mult = 1.65 + Math.random() * 0.35;
                 item.value = Math.round((item.value * mult) / 10) * 10;
                 item.name = `${item.name} [Сертификат]`;
                 sound.playReveal('legendary');
-                addPlayerXP(35);
+                addPlayerXP(40);
                 showToast(`Подлинность подтверждена! Цена выросла до ${formatMoney(item.value)}`, 'success');
             } else {
-                item.value = Math.max(25, Math.round(item.value * 0.55));
+                item.value = Math.max(25, Math.round(item.value * 0.6));
                 item.name = `${item.name} [Реплика]`;
                 sound.playError();
                 showToast('Эксперт выявил реплику — цена снижена', 'error');
@@ -2287,7 +2421,7 @@
             if (item.upgradeLevel === 3 && item.rarity === 'antique') item.rarity = 'legendary';
 
             sound.playRepair();
-            addPlayerXP(25);
+            addPlayerXP(30);
             updateHUD();
             saveGame();
             showToast(`✨ Вещь улучшена до Ур. ${item.upgradeLevel}! Новая цена: ${formatMoney(item.value)}`, 'success');
@@ -2400,7 +2534,7 @@
             gameState.dayNetProfit += netProfit;
 
             if (netProfit > 0) {
-                addPlayerXP(Math.min(120, Math.round(netProfit / 12)));
+                addPlayerXP(Math.min(140, Math.round(netProfit / 10)));
             }
 
             sound.playCash();
@@ -2412,7 +2546,7 @@
         }
 
         // =========================================================================
-        // 9. ПРОИГРЫШ ЛОТА И ИТОГИ ДНЯ
+        // 9. ПРОИГРЫШ ЛОТА И ИТОГИ ДНЯ (С РАСЧЁТАМИ БАНКА)
         // =========================================================================
         function enterLostPhase() {
             currentPhase = 'lost';
@@ -2464,6 +2598,27 @@
             currentPhase = 'summary';
             switchRightPanel('panel-day-summary');
 
+            // Начисляем проценты по вкладу в Банке (+1.5%) и списываем 25% долга по кредиту
+            const bankNotice = [];
+            if (gameState.bankDeposit > 0) {
+                const interest = Math.max(1, Math.round(gameState.bankDeposit * 0.015));
+                gameState.bankDeposit += interest;
+                bankNotice.push(`🏦 Вклад принес +${formatMoney(interest)} (1.5%)`);
+            }
+            if (gameState.bankDebt > 0) {
+                const payment = Math.min(gameState.bankDebt, Math.max(50, Math.round(gameState.bankDebt * 0.25)));
+                const actualPay = Math.min(gameState.balance, payment);
+                if (actualPay > 0) {
+                    gameState.balance -= actualPay;
+                    gameState.bankDebt -= actualPay;
+                    bankNotice.push(`💳 Погашено по кредиту: ${formatMoney(actualPay)}`);
+                }
+            }
+            if (bankNotice.length > 0) {
+                showToast(bankNotice.join(' • '), 'info');
+            }
+
+            updateHUD();
             document.getElementById('phase-status-pill').textContent = 'Аукционный день завершён';
             document.getElementById('summary-day-label').textContent = `Перед Днём ${gameState.day + 1}`;
             document.getElementById('summary-won-count').textContent = `${gameState.dayWonCount} / ${dayLots.length}`;
@@ -2557,14 +2712,13 @@
             document.getElementById('btn-pass').addEventListener('click', () => playerPass());
             document.getElementById('btn-sell-all').addEventListener('click', () => sellAllLoot());
 
-            // Кнопка «Вступить в торги» при первом заходе в игру
             document.getElementById('btn-join-auction').addEventListener('click', () => {
                 if (!firstEntryAwaitingJoin) return;
                 firstEntryAwaitingJoin = false;
                 sound.playBid(true);
                 document.getElementById('join-auction-overlay').classList.add('hidden');
                 updateAuctionUI();
-                auctionState.loopId = setInterval(runAuctionTick, 450);
+                auctionState.loopId = setInterval(runAuctionTick, 460);
             });
 
             document.getElementById('btn-peek-lot').addEventListener('click', () => peekIntoLostLot());
@@ -2577,18 +2731,97 @@
                 startNewDay();
             });
 
-            // Нижняя панель навигации
-            document.getElementById('nav-btn-auction').addEventListener('click', () => {
+            // Банк по нажатию на баланс
+            const bankOverlay = document.getElementById('bank-overlay');
+            document.getElementById('btn-open-bank').addEventListener('click', () => {
                 sound.playClick();
-                document.getElementById('trophy-overlay').classList.add('hidden');
-                document.getElementById('settings-overlay').classList.add('hidden');
+                renderBankModal();
+                bankOverlay.classList.remove('hidden');
+            });
+            document.getElementById('bank-close').addEventListener('click', () => {
+                sound.playClick();
+                bankOverlay.classList.add('hidden');
             });
 
-            // Мои Вещи
+            document.getElementById('btn-deposit-250').addEventListener('click', () => {
+                if (gameState.balance < 250) return;
+                gameState.balance -= 250;
+                gameState.bankDeposit += 250;
+                sound.playCash();
+                updateHUD();
+                updateAuctionUI();
+                saveGame();
+                showToast('🏦 Положено $250 на вклад (+1.5% в день)', 'success');
+            });
+            document.getElementById('btn-deposit-1000').addEventListener('click', () => {
+                if (gameState.balance < 1000) return;
+                gameState.balance -= 1000;
+                gameState.bankDeposit += 1000;
+                sound.playCash();
+                updateHUD();
+                updateAuctionUI();
+                saveGame();
+                showToast('🏦 Положено $1,000 на вклад (+1.5% в день)', 'success');
+            });
+            document.getElementById('btn-withdraw-all').addEventListener('click', () => {
+                if (gameState.bankDeposit <= 0) return;
+                const amount = gameState.bankDeposit;
+                gameState.bankDeposit = 0;
+                gameState.balance += amount;
+                sound.playCash();
+                updateHUD();
+                updateAuctionUI();
+                saveGame();
+                showToast(`💵 Снято со вклада: ${formatMoney(amount)}`, 'success');
+            });
+
+            document.getElementById('btn-loan-500').addEventListener('click', () => {
+                if (gameState.bankDebt + 560 > 1500) return;
+                gameState.balance += 500;
+                gameState.bankDebt += 560;
+                sound.playCash();
+                updateHUD();
+                updateAuctionUI();
+                saveGame();
+                showToast('💳 Выдан кредит $500 (долг вырос на $560)', 'info');
+            });
+            document.getElementById('btn-loan-1000').addEventListener('click', () => {
+                if (gameState.bankDebt + 1120 > 1500) return;
+                gameState.balance += 1000;
+                gameState.bankDebt += 1120;
+                sound.playCash();
+                updateHUD();
+                updateAuctionUI();
+                saveGame();
+                showToast('💳 Выдан кредит $1,000 (долг вырос на $1,120)', 'info');
+            });
+            document.getElementById('btn-repay-debt').addEventListener('click', () => {
+                if (gameState.bankDebt <= 0 || gameState.balance <= 0) return;
+                const pay = Math.min(gameState.balance, gameState.bankDebt);
+                gameState.balance -= pay;
+                gameState.bankDebt -= pay;
+                sound.playCash();
+                updateHUD();
+                updateAuctionUI();
+                saveGame();
+                showToast(`✅ Погашено ${formatMoney(pay)} по кредиту`, 'success');
+            });
+
+            // Нижняя панель навигации
             const trophyOverlay = document.getElementById('trophy-overlay');
+            const settingsOverlay = document.getElementById('settings-overlay');
+
+            document.getElementById('nav-btn-auction').addEventListener('click', () => {
+                sound.playClick();
+                trophyOverlay.classList.add('hidden');
+                settingsOverlay.classList.add('hidden');
+                bankOverlay.classList.add('hidden');
+            });
+
             document.getElementById('nav-btn-items').addEventListener('click', () => {
                 sound.playClick();
-                document.getElementById('settings-overlay').classList.add('hidden');
+                settingsOverlay.classList.add('hidden');
+                bankOverlay.classList.add('hidden');
                 renderTrophyModal();
                 trophyOverlay.classList.remove('hidden');
             });
@@ -2597,11 +2830,10 @@
                 trophyOverlay.classList.add('hidden');
             });
 
-            // Настройки
-            const settingsOverlay = document.getElementById('settings-overlay');
             document.getElementById('nav-btn-settings').addEventListener('click', () => {
                 sound.playClick();
                 trophyOverlay.classList.add('hidden');
+                bankOverlay.classList.add('hidden');
                 applyUserSettings();
                 settingsOverlay.classList.remove('hidden');
             });
@@ -2610,7 +2842,6 @@
                 settingsOverlay.classList.add('hidden');
             });
 
-            // Заглушки под будущие разделы в нижней панели
             document.getElementById('nav-btn-soon-1').addEventListener('click', () => {
                 sound.playError();
                 showToast('🎡 Колесо фортуны пока заблокировано — откроется в следующем обновлении!', 'info');
@@ -2628,21 +2859,24 @@
                 saveGame();
             });
             document.getElementById('settings-volume-range').addEventListener('input', (e) => {
-                gameState.settings.volume = Number(e.target.value);
-                if (gameState.settings.volume > 0) gameState.settings.soundEnabled = true;
+                const vol = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+                gameState.settings.volume = vol;
+                if (vol > 0 && !gameState.settings.soundEnabled) {
+                    gameState.settings.soundEnabled = true;
+                }
                 applyUserSettings();
                 saveGame();
             });
 
-            // Темы оформления
+            // Темы оформления (Чёрный глянец и GTA 6 Neon)
             document.getElementById('theme-dark-btn').addEventListener('click', () => {
                 gameState.settings.theme = 'dark';
                 sound.playClick();
                 applyUserSettings();
                 saveGame();
             });
-            document.getElementById('theme-light-btn').addEventListener('click', () => {
-                gameState.settings.theme = 'light';
+            document.getElementById('theme-gta6-btn').addEventListener('click', () => {
+                gameState.settings.theme = 'gta6';
                 sound.playClick();
                 applyUserSettings();
                 saveGame();
@@ -2688,7 +2922,6 @@
 
             window.addEventListener('resize', () => updateCameraPosition(false));
 
-            // Подготовка сцены на фоне и запуск после 1.5-секундной заставки
             generateDayLots();
             renderGarageComplex();
             updateHUD();
