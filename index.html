@@ -39,7 +39,14 @@
             color: #e5e7eb;
             user-select: none;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: env(safe-area-inset-bottom);
             transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Убираем лишнюю задержку клика на мобильных экранах */
+        button, .loot-hotspot, .shutter-door {
+            touch-action: manipulation;
         }
 
         /* МЯГКАЯ СВЕТЛАЯ ТЕМА (не ослепляюще белая, тёплая серо-песочная палитра) */
@@ -243,54 +250,71 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-amber-500/20 selection:text-amber-200">
 
-    <!-- ВЕРХНЯЯ ПАНЕЛЬ СТАТУСА (HUD) -->
-    <header class="w-full bg-charcoal border-b border-white/[0.08] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
-        <!-- Логотип, текущий день и лига -->
-        <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-slatebox border border-white/10 flex items-center justify-center text-amber-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v10h14V10M9 20v-6h6v6M3 10l9-6 9 6"/>
-                </svg>
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ СТАТУСА (HUD) — АДАПТИРОВАНА ПОД УЗКИЙ ЭКРАН -->
+    <header class="w-full bg-charcoal/95 backdrop-blur-md border-b border-white/[0.08] px-2.5 sm:px-4 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sticky top-0 z-30">
+        <!-- Верхняя строка на телефоне: Лого + Трофеи + Настройки -->
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-slatebox border border-white/10 flex items-center justify-center text-amber-400">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v10h14V10M9 20v-6h6v6M3 10l9-6 9 6"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-xs sm:text-base font-bold tracking-tight text-gray-100 flex items-center gap-1.5 truncate">
+                        <span class="truncate">ОХОТНИКИ ЗА СКЛАДАМИ</span>
+                        <span id="hud-vip-badge" class="hidden shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40">★ VIP</span>
+                    </h1>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                        <span id="hud-day-badge" class="text-[10px] sm:text-xs font-mono px-1.5 py-0.2 rounded bg-slatebox text-amber-300 border border-white/10">День 1 • Бокс 1/4</span>
+                        <span id="hud-league-badge" class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-sky-500/10 text-sky-300 border border-sky-500/25 truncate">Лига новичков</span>
+                    </div>
+                </div>
             </div>
-            <div>
-                <h1 class="text-sm sm:text-base font-bold tracking-tight text-gray-100 flex flex-wrap items-center gap-2">
-                    ОХОТНИКИ ЗА СКЛАДАМИ
-                    <span id="hud-day-badge" class="text-xs font-mono px-2 py-0.5 rounded-md bg-slatebox text-amber-300 border border-white/10">День 1 • Бокс 1/4</span>
-                    <span id="hud-league-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/25">Лига новичков</span>
-                    <span id="hud-vip-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/40">★ VIP АУКЦИОН</span>
-                </h1>
-                <p class="text-[11px] text-gray-500 hidden sm:block">Закрытые аукционы складских ячеек • Сектор B</p>
+
+            <!-- Кнопки Трофеев и Настроек на мобильном справа вверху -->
+            <div class="flex sm:hidden items-center gap-1.5 shrink-0">
+                <button id="btn-trophy-modal-mobile" title="Витрина редких трофеев" class="p-2 rounded-xl bg-slatebox active:bg-steel border border-amber-500/25 text-gray-200 transition flex items-center gap-1 text-xs font-semibold">
+                    <span>🏆</span>
+                    <span id="hud-trophy-count-mobile" class="font-mono text-[11px] text-amber-300">0</span>
+                </button>
+                <button id="btn-settings-modal-mobile" title="Настройки игры" class="p-2 rounded-xl bg-slatebox active:bg-steel border border-white/10 text-gray-200 transition">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </button>
             </div>
         </div>
 
-        <!-- Показатели игрока: Баланс + Уровень + Витрина трофеев + Настройки -->
-        <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <!-- Вторая строка на телефоне (и правая часть на ПК): Баланс + Уровень + Десктоп-кнопки -->
+        <div class="grid grid-cols-2 sm:flex items-center gap-2">
             <!-- Баланс -->
-            <div class="bg-obsidian border border-emerald-500/25 rounded-xl px-3 py-1.5 flex items-center gap-2">
-                <span class="text-xs text-gray-400">Баланс:</span>
+            <div class="bg-obsidian border border-emerald-500/25 rounded-xl px-2.5 sm:px-3 py-1.5 flex items-center justify-between sm:justify-start gap-1.5">
+                <span class="text-[11px] sm:text-xs text-gray-400">Баланс:</span>
                 <span id="hud-balance" class="font-mono font-bold text-sm sm:text-base text-emerald-400">$2,500</span>
             </div>
 
             <!-- Уровень (LVL) и шкала опыта -->
-            <div class="bg-obsidian border border-white/[0.08] rounded-xl px-3 py-1.5 flex flex-col justify-center min-w-[135px] sm:min-w-[165px]">
-                <div class="flex items-center justify-between gap-2 text-[11px]">
-                    <span id="hud-level" class="font-mono font-bold text-amber-300">LVL 1 • Новичок</span>
-                    <span id="hud-xp-text" class="font-mono text-[10px] text-gray-400">0/100 XP</span>
+            <div class="bg-obsidian border border-white/[0.08] rounded-xl px-2.5 sm:px-3 py-1.5 flex flex-col justify-center sm:min-w-[165px]">
+                <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px]">
+                    <span id="hud-level" class="font-mono font-bold text-amber-300 truncate">LVL 1 • Новичок</span>
+                    <span id="hud-xp-text" class="font-mono text-[10px] text-gray-400 shrink-0">0/100</span>
                 </div>
                 <div class="w-full h-1.5 bg-slatebox rounded-full overflow-hidden mt-1">
                     <div id="hud-xp-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
                 </div>
             </div>
 
-            <!-- Кнопка Витрины трофеев -->
-            <button id="btn-trophy-modal" title="Витрина редких трофеев" class="py-2 px-3 rounded-xl bg-slatebox hover:bg-steel border border-amber-500/25 text-gray-200 transition flex items-center gap-1.5 text-xs font-semibold">
+            <!-- Кнопка Витрины трофеев (Десктоп) -->
+            <button id="btn-trophy-modal" title="Витрина редких трофеев" class="hidden sm:flex py-2 px-3 rounded-xl bg-slatebox hover:bg-steel border border-amber-500/25 text-gray-200 transition items-center gap-1.5 text-xs font-semibold">
                 <span>🏆</span>
-                <span class="hidden sm:inline">Трофеи</span>
+                <span>Трофеи</span>
                 <span id="hud-trophy-count" class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-obsidian text-amber-300 border border-white/10">0</span>
             </button>
 
-            <!-- Единая кнопка Настроек -->
-            <button id="btn-settings-modal" title="Настройки игры" class="py-2 px-3 rounded-xl bg-slatebox hover:bg-steel border border-white/10 text-gray-200 transition flex items-center gap-1.5 text-xs font-semibold">
+            <!-- Единая кнопка Настроек (Десктоп) -->
+            <button id="btn-settings-modal" title="Настройки игры" class="hidden sm:flex py-2 px-3 rounded-xl bg-slatebox hover:bg-steel border border-white/10 text-gray-200 transition items-center gap-1.5 text-xs font-semibold">
                 <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -301,56 +325,56 @@
     </header>
 
     <!-- ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ -->
-    <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+    <main class="flex-1 max-w-7xl w-full mx-auto p-2.5 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
 
-        <!-- ЛЕВАЯ ЧАСТЬ: РЯД ГАРАЖНЫХ БОКСОВ И ОПИСАНИЕ АУКЦИОНИСТА (7 КОЛОНОК) -->
-        <section class="lg:col-span-7 bg-charcoal border border-white/[0.08] rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden">
+        <!-- ЛЕВАЯ/ВЕРХНЯЯ ЧАСТЬ: РЯД ГАРАЖНЫХ БОКСОВ И ОПИСАНИЕ АУКЦИОНИСТА -->
+        <section class="lg:col-span-7 bg-charcoal border border-white/[0.08] rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between relative overflow-hidden">
 
             <!-- Верхняя строка над сценой -->
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-2">
-                    <span id="lot-number-badge" class="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slatebox border border-white/10 text-amber-300">БОКС #101</span>
-                    <span id="lot-debt-tag" class="text-xs text-gray-400">Неоплата аренды: 4 мес.</span>
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                    <span id="lot-number-badge" class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-slatebox border border-white/10 text-amber-300 shrink-0">БОКС #101</span>
+                    <span id="lot-debt-tag" class="text-[11px] sm:text-xs text-gray-400 truncate">Неоплата: 4 мес.</span>
                 </div>
-                <span id="phase-status-pill" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-obsidian border border-white/10 text-gray-300">
-                    Дверь опечатана • Закрытые торги
+                <span id="phase-status-pill" class="text-[10px] sm:text-[11px] font-medium px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-obsidian border border-white/10 text-gray-300 shrink-0">
+                    Опечатан • Закрытые торги
                 </span>
             </div>
 
-            <!-- ОКНО КАМЕРЫ СКЛАДСКОГО КОМПЛЕКСА -->
-            <div id="complex-viewport" class="relative w-full h-[270px] sm:h-[300px] bg-[#090a0c] rounded-xl border border-white/[0.08] overflow-hidden">
+            <!-- ОКНО КАМЕРЫ СКЛАДСКОГО КОМПЛЕКСА (компактная высота для телефона, увеличенная для ПК) -->
+            <div id="complex-viewport" class="relative w-full h-[215px] sm:h-[290px] bg-[#090a0c] rounded-xl border border-white/[0.08] overflow-hidden">
                 <!-- Верхняя бетонная балка комплекса -->
-                <div class="absolute top-0 inset-x-0 h-5 bg-[#0e1014] border-b border-white/[0.06] z-10 flex items-center justify-between px-4 text-[10px] font-mono text-gray-600">
-                    <span id="sector-label">КОРПУС A • СТАРТОВЫЙ РЯД</span>
-                    <span>ВИДЕОНАБЛЮДЕНИЕ ВКЛ</span>
+                <div class="absolute top-0 inset-x-0 h-5 bg-[#0e1014] border-b border-white/[0.06] z-10 flex items-center justify-between px-3 sm:px-4 text-[9px] sm:text-[10px] font-mono text-gray-600">
+                    <span id="sector-label" class="truncate">КОРПУС A • СТАРТОВЫЙ РЯД</span>
+                    <span class="shrink-0">КАМЕРА ВКЛ</span>
                 </div>
 
-                <!-- Горизонтальная лента гаражей (сдвигается при смене лота) -->
+                <!-- Горизонтальная лента гаражей -->
                 <div id="garage-track" class="h-full pt-5 pb-2">
                     <!-- Карточки гаражей генерируются в JS -->
                 </div>
 
                 <!-- Бетонная площадка перед боксами -->
-                <div class="absolute bottom-0 inset-x-0 h-3 bg-[#14171d] border-t border-white/[0.06] pointer-events-none"></div>
+                <div class="absolute bottom-0 inset-x-0 h-2.5 sm:h-3 bg-[#14171d] border-t border-white/[0.06] pointer-events-none"></div>
             </div>
 
-            <!-- КАРТОЧКА ОПИСАНИЯ АУКЦИОНИСТА -->
-            <div class="mt-3 bg-obsidian border border-white/[0.08] rounded-xl p-3">
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                    <div class="flex items-center gap-2">
+            <!-- КАРТОЧКА ОПИСАНИЯ АУКЦИОНИСТА (компактная на мобильном) -->
+            <div class="mt-2.5 bg-obsidian border border-white/[0.08] rounded-xl p-2.5 sm:p-3">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <div class="flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Сводка аукциониста</span>
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400">Сводка аукциониста</span>
                     </div>
-                    <span id="category-hint-tag" class="text-[11px] font-mono text-gray-400">Категория: Смешанный груз</span>
+                    <span id="category-hint-tag" class="text-[10px] sm:text-[11px] font-mono text-gray-400">Категория: Груз</span>
                 </div>
 
-                <p id="auctioneer-description" class="text-xs sm:text-[13px] text-gray-200 leading-relaxed">
+                <p id="auctioneer-description" class="text-xs sm:text-[13px] text-gray-200 leading-snug sm:leading-relaxed">
                     «Загружаем данные о лоте...»
                 </p>
 
                 <!-- Дополнительная наводка -->
-                <div id="insider-clue-box" class="mt-2 pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <span id="auctioneer-detail" class="text-gray-400">🔍 Внешний осмотр: стандартная пломба на воротах.</span>
+                <div id="insider-clue-box" class="mt-1.5 pt-1.5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
+                    <span id="auctioneer-detail" class="text-gray-400">🔍 Внешний осмотр: стандартная пломба.</span>
                     <span id="market-trend-badge" class="hidden font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
                         📈 Спрос дня: Кроссовки +15%
                     </span>
@@ -358,67 +382,67 @@
             </div>
         </section>
 
-        <!-- ПРАВАЯ ЧАСТЬ: ПАНЕЛЬ ТОРГОВ / ОТКРЫТИЯ ВОРОТ / РАЗБОРА НАХОДОК (5 КОЛОНОК) -->
-        <section class="lg:col-span-5 bg-charcoal border border-white/[0.08] rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-h-[430px]">
+        <!-- ПРАВАЯ/НИЖНЯЯ ЧАСТЬ: ПАНЕЛЬ ТОРГОВ / ОТКРЫТИЯ ВОРОТ / РАЗБОРА НАХОДОК -->
+        <section class="lg:col-span-5 bg-charcoal border border-white/[0.08] rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-h-[340px] sm:min-h-[430px]">
 
             <!-- ================= ФАЗА 1: ЗАКРЫТЫЕ ТОРГИ (AUCTION) ================= -->
             <div id="panel-auction" class="h-full flex flex-col justify-between">
                 <div>
                     <!-- Карточки конкурентов -->
-                    <div class="grid grid-cols-3 gap-2 mb-3" id="rivals-container">
+                    <div class="grid grid-cols-3 gap-1.5 sm:gap-2 mb-2.5" id="rivals-container">
                         <!-- Заполняется из JS -->
                     </div>
 
                     <!-- Текущая ставка и статус молотка -->
-                    <div class="bg-obsidian border border-white/10 rounded-xl p-3 mb-3">
+                    <div class="bg-obsidian border border-white/10 rounded-xl p-2.5 sm:p-3 mb-2.5">
                         <div class="flex items-center justify-between">
                             <div>
-                                <span class="text-[11px] uppercase tracking-wider text-gray-500 block">Текущая ставка</span>
+                                <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-500 block">Текущая ставка</span>
                                 <div class="flex items-baseline gap-2 mt-0.5">
                                     <span id="current-bid" class="font-mono text-2xl sm:text-3xl font-extrabold text-emerald-400">$100</span>
-                                    <span id="highest-bidder" class="text-xs font-medium text-gray-400">Старт</span>
+                                    <span id="highest-bidder" class="text-xs font-medium text-gray-400 truncate max-w-[120px] sm:max-w-none">Старт</span>
                                 </div>
                             </div>
                             <div class="text-right flex flex-col items-end">
-                                <div id="gavel-icon" class="w-8 h-8 rounded-lg bg-slatebox border border-white/10 flex items-center justify-center text-amber-400 mb-1 text-sm">
+                                <div id="gavel-icon" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slatebox border border-white/10 flex items-center justify-center text-amber-400 mb-1 text-sm">
                                     🔨
                                 </div>
-                                <span id="auction-call-status" class="text-xs font-bold text-amber-400">Идут торги...</span>
+                                <span id="auction-call-status" class="text-[11px] sm:text-xs font-bold text-amber-400">Идут торги...</span>
                             </div>
                         </div>
                         <!-- Прогресс-бар до удара молотка -->
-                        <div class="w-full h-1 bg-slatebox rounded-full overflow-hidden mt-2.5">
+                        <div class="w-full h-1 bg-slatebox rounded-full overflow-hidden mt-2">
                             <div id="auction-progress" class="h-full bg-amber-500 transition-all duration-150" style="width: 100%"></div>
                         </div>
                     </div>
 
-                    <!-- Лента торгов -->
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Ход аукциона</span>
-                        <span class="text-[10px] text-gray-500">Дверь откроется после удара молотка</span>
+                    <!-- Лента торгов (компактная высота на телефоне) -->
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] sm:text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Ход аукциона</span>
+                        <span class="text-[10px] text-gray-500">Дверь откроется после торгов</span>
                     </div>
-                    <div id="auction-feed" class="bg-obsidian border border-white/[0.07] rounded-xl p-2.5 h-[145px] overflow-y-auto space-y-1.5 text-xs">
+                    <div id="auction-feed" class="bg-obsidian border border-white/[0.07] rounded-xl p-2 sm:p-2.5 h-[105px] sm:h-[145px] overflow-y-auto space-y-1 text-[11px] sm:text-xs">
                         <!-- Реплики участников -->
                     </div>
                 </div>
 
-                <!-- Тёмные матовые кнопки управления ставками -->
-                <div class="pt-3 border-t border-white/[0.08] mt-3 space-y-2">
+                <!-- Крупные удобные кнопки управления ставками под большой палец -->
+                <div class="pt-2.5 border-t border-white/[0.08] mt-2.5 space-y-2">
                     <div class="grid grid-cols-4 gap-1.5" id="bid-buttons-grid">
-                        <button data-bid="25" class="bid-btn py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel border border-white/10 text-emerald-400 font-mono font-bold text-xs sm:text-sm transition">
+                        <button data-bid="25" class="bid-btn py-3 sm:py-2.5 px-1.5 rounded-xl bg-slatebox active:bg-steel hover:bg-steel border border-white/10 text-emerald-400 font-mono font-bold text-xs sm:text-sm transition">
                             +$25
                         </button>
-                        <button data-bid="50" class="bid-btn py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel border border-white/10 text-emerald-400 font-mono font-bold text-xs sm:text-sm transition">
+                        <button data-bid="50" class="bid-btn py-3 sm:py-2.5 px-1.5 rounded-xl bg-slatebox active:bg-steel hover:bg-steel border border-white/10 text-emerald-400 font-mono font-bold text-xs sm:text-sm transition">
                             +$50
                         </button>
-                        <button data-bid="150" class="bid-btn py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel border border-white/10 text-emerald-400 font-mono font-bold text-xs sm:text-sm transition">
+                        <button data-bid="150" class="bid-btn py-3 sm:py-2.5 px-1.5 rounded-xl bg-slatebox active:bg-steel hover:bg-steel border border-white/10 text-emerald-400 font-mono font-bold text-xs sm:text-sm transition">
                             +$150
                         </button>
-                        <button id="btn-all-in" class="py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel border border-amber-500/35 text-amber-300 font-bold text-xs transition">
+                        <button id="btn-all-in" class="py-3 sm:py-2.5 px-1.5 rounded-xl bg-slatebox active:bg-steel hover:bg-steel border border-amber-500/35 text-amber-300 font-bold text-xs transition">
                             Ва-банк
                         </button>
                     </div>
-                    <button id="btn-pass" class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-slatebox border border-white/10 text-gray-400 hover:text-gray-200 font-semibold text-xs transition">
+                    <button id="btn-pass" class="w-full py-3 sm:py-2.5 px-4 rounded-xl bg-obsidian active:bg-slatebox hover:bg-slatebox border border-white/10 text-gray-400 hover:text-gray-200 font-semibold text-xs transition">
                         Пас (выйти из торгов за этот бокс)
                     </button>
                 </div>
@@ -473,13 +497,13 @@
                     </div>
 
                     <!-- Список вскрытых предметов -->
-                    <div id="revealed-items-list" class="space-y-2 max-h-[250px] overflow-y-auto pr-1">
+                    <div id="revealed-items-list" class="space-y-2 max-h-[210px] sm:max-h-[250px] overflow-y-auto pr-1">
                         <!-- Карточки предметов -->
                     </div>
                 </div>
 
                 <!-- Сводка и кнопка продажи -->
-                <div class="pt-3 border-t border-white/[0.08] mt-2 space-y-2">
+                <div class="pt-2.5 border-t border-white/[0.08] mt-2 space-y-2">
                     <div class="bg-obsidian rounded-xl p-2.5 border border-white/[0.08] flex items-center justify-between text-xs">
                         <div>
                             <span class="text-gray-400 block">Куплено за: <b id="summary-cost" class="font-mono text-gray-200">$0</b></span>
@@ -491,7 +515,7 @@
                         </div>
                     </div>
 
-                    <button id="btn-sell-all" disabled class="w-full py-2.5 px-4 rounded-xl bg-slatebox disabled:opacity-40 hover:bg-steel border border-emerald-500/40 text-emerald-400 font-bold text-sm transition">
+                    <button id="btn-sell-all" disabled class="w-full py-3 sm:py-2.5 px-4 rounded-xl bg-slatebox disabled:opacity-40 active:bg-steel hover:bg-steel border border-emerald-500/40 text-emerald-400 font-bold text-sm transition">
                         Сначала вскройте все предметы
                     </button>
                 </div>
@@ -499,15 +523,15 @@
 
             <!-- ================= ФАЗА 4: ИТОГИ БОКСА / МАГАЗИН МЕЖДУ ДНЯМИ ================= -->
             <div id="panel-summary" class="hidden h-full flex flex-col justify-between">
-                <div id="summary-content" class="space-y-2.5 overflow-y-auto max-h-[340px] pr-1">
+                <div id="summary-content" class="space-y-2.5 overflow-y-auto max-h-[290px] sm:max-h-[340px] pr-1">
                     <!-- Заполняется динамически -->
                 </div>
 
-                <div class="pt-3 border-t border-white/[0.08] mt-3 space-y-2">
-                    <button id="btn-peek-lost" class="hidden w-full py-2 px-4 rounded-xl bg-obsidian hover:bg-slatebox border border-white/10 text-gray-300 text-xs font-medium transition">
+                <div class="pt-2.5 border-t border-white/[0.08] mt-2.5 space-y-2">
+                    <button id="btn-peek-lost" class="hidden w-full py-2.5 px-4 rounded-xl bg-obsidian active:bg-slatebox hover:bg-slatebox border border-white/10 text-gray-300 text-xs font-medium transition">
                         👁️ Подсмотреть содержимое у соперника ($25)
                     </button>
-                    <button id="btn-next-step" class="w-full py-3 px-4 rounded-xl bg-slatebox hover:bg-steel border border-amber-500/40 text-amber-300 font-bold text-sm transition">
+                    <button id="btn-next-step" class="w-full py-3 px-4 rounded-xl bg-slatebox active:bg-steel hover:bg-steel border border-amber-500/40 text-amber-300 font-bold text-sm transition">
                         Переехать к следующему боксу →
                     </button>
                 </div>
@@ -1362,7 +1386,9 @@
 
             const trophyCount = gameState.trophies ? gameState.trophies.length : 0;
             const trophyCountEl = document.getElementById('hud-trophy-count');
+            const trophyCountMobileEl = document.getElementById('hud-trophy-count-mobile');
             if (trophyCountEl) trophyCountEl.textContent = trophyCount;
+            if (trophyCountMobileEl) trophyCountMobileEl.textContent = trophyCount;
 
             const vipBadge = document.getElementById('hud-vip-badge');
             if (vipBadge) vipBadge.classList.toggle('hidden', !isVipWeekendDay());
@@ -1371,19 +1397,19 @@
             const leagueBadge = document.getElementById('hud-league-badge');
             if (pro) {
                 leagueBadge.textContent = 'Профи-лига';
-                leagueBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30';
+                leagueBadge.className = 'text-[10px] font-semibold px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 truncate';
                 document.getElementById('sector-label').textContent = isVipWeekendDay()
                     ? 'VIP-СЕКТОР • АУКЦИОН ВЫХОДНОГО ДНЯ'
                     : 'КОРПУС B • ЭЛИТНЫЙ РЯД';
             } else if (gameState.level >= 5 && gameState.balance < 5000) {
-                leagueBadge.textContent = 'Лига новичков (нужно $5k • XP x0.35)';
-                leagueBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/25';
+                leagueBadge.textContent = 'Новичок (нужно $5k)';
+                leagueBadge.className = 'text-[10px] font-semibold px-1.5 py-0.2 rounded bg-sky-500/10 text-sky-300 border border-sky-500/25 truncate';
                 document.getElementById('sector-label').textContent = isVipWeekendDay()
                     ? 'VIP-СЕКТОР • АУКЦИОН ВЫХОДНОГО ДНЯ'
                     : 'КОРПУС A • СТАРТОВЫЙ РЯД';
             } else {
-                leagueBadge.textContent = 'Лига новичков (до LVL 5 и $5k)';
-                leagueBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/25';
+                leagueBadge.textContent = 'Лига новичков';
+                leagueBadge.className = 'text-[10px] font-semibold px-1.5 py-0.2 rounded bg-sky-500/10 text-sky-300 border border-sky-500/25 truncate';
                 document.getElementById('sector-label').textContent = isVipWeekendDay()
                     ? 'VIP-СЕКТОР • АУКЦИОН ВЫХОДНОГО ДНЯ'
                     : 'КОРПУС A • СТАРТОВЫЙ РЯД';
@@ -1393,7 +1419,7 @@
             const nextXp = getXpForNextLevel(gameState.level);
             const pct = Math.min(100, Math.round((gameState.xp / nextXp) * 100));
             document.getElementById('hud-level').textContent = `LVL ${gameState.level} • ${getLevelTitle(gameState.level)}`;
-            document.getElementById('hud-xp-text').textContent = `${gameState.xp}/${nextXp} XP`;
+            document.getElementById('hud-xp-text').textContent = `${gameState.xp}/${nextXp}`;
             document.getElementById('hud-xp-bar').style.width = `${pct}%`;
 
             // Адаптируем шаги кнопок ставок под текущую лигу
@@ -1589,7 +1615,7 @@
 
             allCards.forEach((entry) => {
                 const unit = document.createElement('div');
-                unit.className = 'garage-unit shrink-0 w-[62%] sm:w-[46%] px-1.5 flex flex-col justify-between transition-opacity duration-500';
+                unit.className = 'garage-unit shrink-0 w-[76%] sm:w-[46%] px-1.5 flex flex-col justify-between transition-opacity duration-500';
 
                 if (entry.isDeco) {
                     unit.classList.add('opacity-35');
@@ -2940,27 +2966,27 @@
                 btn.addEventListener('click', () => placePlayerBid(Number(btn.dataset.bid), false));
             });
 
-            document.getElementById('btn-all-in').addEventListener('click', () => placePlayerBid(0, true));
-            document.getElementById('btn-pass').addEventListener('click', () => playerPass());
-            document.getElementById('btn-sell-all').addEventListener('click', () => sellAllLoot());
-
-            // Витрина трофеев: открытие / закрытие модального окна
-            document.getElementById('btn-trophy-modal').addEventListener('click', () => {
+            // Витрина трофеев: открытие / закрытие модального окна (десктоп + мобильная кнопка)
+            const openTrophyModal = () => {
                 sound.playClick();
                 renderTrophyModal();
                 document.getElementById('trophy-overlay').classList.remove('hidden');
-            });
+            };
+            document.getElementById('btn-trophy-modal').addEventListener('click', openTrophyModal);
+            document.getElementById('btn-trophy-modal-mobile').addEventListener('click', openTrophyModal);
             document.getElementById('trophy-close').addEventListener('click', () => {
                 sound.playClick();
                 document.getElementById('trophy-overlay').classList.add('hidden');
             });
 
-            // Настройки: открытие / закрытие модального окна
-            document.getElementById('btn-settings-modal').addEventListener('click', () => {
+            // Настройки: открытие / закрытие модального окна (десктоп + мобильная кнопка)
+            const openSettingsModal = () => {
                 sound.playClick();
                 applyUserSettings();
                 document.getElementById('settings-overlay').classList.remove('hidden');
-            });
+            };
+            document.getElementById('btn-settings-modal').addEventListener('click', openSettingsModal);
+            document.getElementById('btn-settings-modal-mobile').addEventListener('click', openSettingsModal);
             document.getElementById('settings-close').addEventListener('click', () => {
                 sound.playClick();
                 document.getElementById('settings-overlay').classList.add('hidden');
@@ -3009,23 +3035,6 @@
             document.getElementById('btn-font-bold').addEventListener('click', () => {
                 gameState.settings.fontWeight = 'bold';
                 sound.playClick();
-                applyUserSettings();
-                saveGame();
-            });
-            document.getElementById('btn-theme-light').addEventListener('click', () => {
-                gameState.settings.theme = 'light';
-                applyUserSettings();
-                saveGame();
-            });
-
-            // Выбор шрифта
-            document.getElementById('btn-font-normal').addEventListener('click', () => {
-                gameState.settings.fontWeight = 'normal';
-                applyUserSettings();
-                saveGame();
-            });
-            document.getElementById('btn-font-bold').addEventListener('click', () => {
-                gameState.settings.fontWeight = 'bold';
                 applyUserSettings();
                 saveGame();
             });
