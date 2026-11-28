@@ -790,7 +790,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-extrabold text-emerald-400">📈 Накопительный вклад</span>
-                        <p class="text-[11px] text-gray-400">Начисляет <b class="text-emerald-300">+1.5%</b> в конце каждого дня</p>
+                        <p class="text-[11px] text-gray-400">Начисляет <b class="text-emerald-300">+0.5%</b> в день. Лимит вклада растёт с уровнем гаража ($5k / $20k / $50k)</p>
                     </div>
                     <div class="text-right">
                         <div class="text-[10px] text-gray-500">На вкладе</div>
@@ -822,7 +822,7 @@
                     </div>
                 </div>
                 <p class="text-[10px] text-gray-500 leading-snug">
-                    Комиссия 12%. После погашения долга лимит снова открывается — кредит можно брать повторно.
+                    Комиссия 12% + 3% в день на остаток долга. После погашения долга лимит снова открывается — кредит можно брать повторно.
                 </p>
                 <div class="grid grid-cols-3 gap-1.5 pt-1">
                     <button id="btn-loan-500" class="py-2 px-2 rounded-lg bg-purple-600/20 hover:bg-purple-600/30 border border-purple-400/40 text-purple-200 font-mono text-[11px] font-extrabold transition">
@@ -1130,7 +1130,8 @@
             { id: 'car_porsche_partial', tier: 'vip', category: 'auto_pc', shape: 'car_vehicle', carModel: 'Porsche 911 Turbo (930)', carCondition: 'partial', colorVariant: 'porsche', name: 'Porsche 911 Turbo 930 без двигателя и коробки', rarity: 'antique', baseValue: 82000, appraisable: false },
             { id: 'car_gtr_partial', tier: 'vip', category: 'auto_pc', shape: 'car_vehicle', carModel: 'Nissan Skyline GT-R R34 V-Spec', carCondition: 'partial', colorVariant: 'gtr', name: 'Nissan Skyline GT-R R34 без мотора RB26DETT', rarity: 'antique', baseValue: 79000, appraisable: false },
             { id: 'car_ferrari_whole', tier: 'vip', category: 'auto_pc', shape: 'car_vehicle', carModel: 'Ferrari F40 Rossa Corsa', carCondition: 'whole', colorVariant: 'ferrari', name: 'Целый коллекционный суперкар Ferrari F40 на ходу!', rarity: 'legendary', baseValue: 112000, appraisable: true },
-            { id: 'car_lambo_whole', tier: 'vip', category: 'auto_pc', shape: 'car_vehicle', carModel: 'Lamborghini Countach LP500', carCondition: 'whole', colorVariant: 'lambo', name: 'Целый идеальный Lamborghini Countach в чехле!', rarity: 'legendary', baseValue: 118000, appraisable: true }
+            { id: 'car_lambo_whole', tier: 'vip', category: 'auto_pc', shape: 'car_vehicle', carModel: 'Lamborghini Countach LP500', carCondition: 'whole', colorVariant: 'lambo', name: 'Целый идеальный Lamborghini Countach в чехле!', rarity: 'legendary', baseValue: 118000, appraisable: true },
+            { id: 'car_bmw_partial', tier: 'vip', category: 'auto_pc', shape: 'car_vehicle', carModel: 'BMW M5 Competition (F90)', carCondition: 'partial', colorVariant: 'bmw', name: 'BMW M5 Competition F90 без двигателя S63', rarity: 'antique', baseValue: 82000, appraisable: false }
         ];
 
         const GARAGE_TIERS = {
@@ -1251,7 +1252,7 @@
                 auctioneerQuote: '«Широкий красно-золотой ангар! В центре стоит коллекционный автомобиль, а по бокам тележки с запчастями и кофры.»',
                 detailNormal: '🔍 Внешний осмотр: широкие красные ворота VIP-ангара, внутри виден силуэт крупного спорткара.',
                 detailInsider: '🕵️ Инсайдер: машину можно забрать в Автопарк и восстановить по этапам, чтобы увеличить её стоимость!',
-                carPool: ['car_mustang_stripped', 'car_porsche_partial', 'car_gtr_partial', 'car_ferrari_whole', 'car_lambo_whole'],
+                carPool: ['car_mustang_stripped', 'car_porsche_partial', 'car_gtr_partial', 'car_ferrari_whole', 'car_lambo_whole', 'car_bmw_partial'],
                 sidePool: ['t3_spare_crates', 't3_f1_telemetry', 't3_patek', 't3_art_vault']
             }
         ];
@@ -1293,7 +1294,7 @@
                 id: 'guide',
                 name: 'Справочник реселлера',
                 icon: '📈',
-                desc: 'Повышает бонус срочного заказа дня (+15%) и увеличивает выручку от продажи на +10% за уровень.',
+                desc: 'Повышает бонус заказа дня (+5%) и выручку от продажи на +5% за уровень. Цена растёт вместе с капиталом.',
                 costs: [380, 820, 1450],
                 maxLevel: 3
             },
@@ -1438,35 +1439,26 @@
             return 0;
         }
 
-        function getRivalBidCap(rival, vipDay, startBid) {
+        // Соперники видят только часть содержимого бокса: оценка = средняя по дню + 30% отклонения лота,
+        // плюс личная ошибка ±25%. Тот, кто знает содержимое точнее (инсайдер, осмотр), покупает дёшево.
+        const RIVAL_HOT_MULT = 1.20;
+        function getLotMarketValue(lot) {
+            return lot.items.reduce((s, i) => s + i.value * (i.category === hotCategoryKey ? RIVAL_HOT_MULT : 1), 0);
+        }
+
+        function getRivalBidCap(rival, vipDay, startBid, lot) {
             const gTier = gameState.selectedGarageTier || 1;
             const agg = rival.aggressiveness;
-            const bal = gameState.balance;
-
-            if (gTier === 1) {
-                const mTier = getMarketTier();
-                if (mTier === 0) {
-                    const base = vipDay ? 520 : 400;
-                    const rawCap = Math.round((base + agg * 220 + Math.random() * 80) / 25) * 25;
-                    const safeCeiling = Math.max(startBid + 75, Math.round((bal * (0.68 + agg * 0.12)) / 25) * 25);
-                    return Math.max(125, Math.min(rawCap, safeCeiling));
-                }
-                const highT1 = Math.round((1800 + agg * 4200 + Math.random() * 900) / 50) * 50;
-                const safeT1 = Math.max(startBid + 200, Math.round((bal * (0.78 + agg * 0.12)) / 50) * 50);
-                return Math.min(7000, Math.min(highT1, safeT1));
-            }
-
-            // Уровень 2: ставки от $10,000 с плавным ростом (как на 1 уровне)
-            if (gTier === 2) {
-                const rawCap = Math.round((12500 + agg * 8500 + Math.random() * 3500) / 500) * 500;
-                const safeCeiling = Math.max(startBid + 1500, Math.round((bal * (0.75 + agg * 0.12)) / 500) * 500);
-                return Math.min(28000, Math.min(rawCap, safeCeiling));
-            }
-
-            // Уровень 3: ставки от $100,000 с плавным ростом
-            const rawVipCap = Math.round((112000 + agg * 48000 + Math.random() * 18000) / 2500) * 2500;
-            const safeVipCeiling = Math.max(startBid + 10000, Math.round((bal * (0.80 + agg * 0.12)) / 2500) * 2500);
-            return Math.min(185000, Math.min(rawVipCap, safeVipCeiling));
+            const V = lot ? getLotMarketValue(lot) : startBid * 3;
+            const avg = (typeof dayLots !== 'undefined' && dayLots && dayLots.length)
+                ? dayLots.reduce((s, l) => s + getLotMarketValue(l), 0) / dayLots.length : V;
+            const perceived = avg + 0.30 * (V - avg);
+            const tierF = (gTier === 1 && getMarketTier() === 0) ? 0.85 : 1.0;   // мягкий старт на 1 уровне
+            const raw = perceived * tierF * (0.66 + agg * 0.38) * (1 + (Math.random() * 2 - 1) * 0.25);
+            const step = gTier === 1 ? 25 : gTier === 2 ? 500 : 2500;
+            // страховка для новичка: соперники не торгуются выше доли от твоего баланса
+            const safe = Math.max(startBid + step * 2, Math.round((gameState.balance * (0.80 + agg * 0.12)) / step) * step);
+            return Math.max(startBid + step, Math.min(Math.round(raw / step) * step, safe));
         }
 
         function isProLeague() {
@@ -1485,9 +1477,15 @@
             return 3 + Math.min(2, gameState.upgrades.truck);
         }
 
+        // Цены улучшений растут с капиталом, разовые сборы (экспертиза, подглядывание) — с уровнем гаража
+        function getUpgradeCostMult() { return Math.max(1, Math.round(Math.pow(getTotalCapital() / 3000, 0.85))); }
+        function getUpgradeCost(upg, lvl) { return Math.round((upg.costs[lvl] * getUpgradeCostMult()) / 50) * 50; }
+        function getTierFeeMult() { return [1, 15, 150][(gameState.selectedGarageTier || 1) - 1] || 1; }
+        function getDepositCap() { return [5000, 20000, 50000][(gameState.selectedGarageTier || 1) - 1] || 5000; }
+
         function getSaleBonusMultiplier() {
-            const guideBonus = gameState.upgrades.guide * 0.10;
-            const streakBonus = Math.min(0.25, gameState.winStreak * 0.05);
+            const guideBonus = gameState.upgrades.guide * 0.05;
+            const streakBonus = Math.min(0.15, gameState.winStreak * 0.03);
             return 1 + guideBonus + streakBonus;
         }
 
@@ -1908,6 +1906,39 @@
             }
         }
 
+        // Граффити на воротах VIP-ангара (3 варианта, без красного)
+        function buildGateGraffiti(cx, v) {
+            const P = [
+                { w: 'NITRO', a: '#f472b6', b: '#22d3ee' },
+                { w: 'TURBO', a: '#a3e635', b: '#f472b6' },
+                { w: 'DRIFT', a: '#22d3ee', b: '#f472b6' }
+            ][v];
+            const s = v === 1 ? -1 : 1;
+            const word = (dx, dy, fill, stroke, sw) => `<text x="${dx}" y="${dy}" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="44" font-style="italic" font-weight="900" letter-spacing="2" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" paint-order="stroke">${P.w}</text>`;
+            const spark = (x, y, k, c) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 -9 L2.5 -2.5 L9 0 L2.5 2.5 L0 9 L-2.5 2.5 L-9 0 L-2.5 -2.5 Z" fill="${c}"/>`;
+            return `
+                <g transform="translate(${cx} 0)" pointer-events="none" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="rotate(-6 0 70)">
+                        ${word(2.5, 78.5, 'none', P.b, 1.6)}
+                        ${word(0, 76, P.a, '#12062b', 5)}
+                        <path d="M-52 84v13M-20 84v18M14 84v10M46 84v16" stroke="${P.a}" stroke-width="3.6" fill="none"/>
+                        <circle cx="-52" cy="99" r="2.6" fill="${P.a}"/><circle cx="-20" cy="104" r="2.8" fill="${P.a}"/><circle cx="14" cy="96" r="2.4" fill="${P.a}"/><circle cx="46" cy="102" r="2.7" fill="${P.a}"/>
+                        <path d="M-70 114q35-9 70 0t70-3" stroke="#f5f3ff" stroke-width="2.4" fill="none" opacity="0.9"/>
+                    </g>
+                    <path d="M-18 40 L-15 26 L-7 34 L0 20 L7 34 L15 26 L18 40 Z" fill="#fde047" stroke="#12062b" stroke-width="2"/>
+                    <polygon transform="translate(${-104 * s} 92)" points="10,0 -8,22 2,22 -4,46 16,16 5,16" fill="#22d3ee" stroke="#12062b" stroke-width="2"/>
+                    <g transform="translate(${104 * s} 128)">
+                        <circle r="15" fill="#fde047" stroke="#12062b" stroke-width="2"/>
+                        <path d="M-8 -6l5 5m0-5l-5 5M3 -6l5 5m0-5l-5 5M-7 5q7 7 14 0" stroke="#12062b" stroke-width="2" fill="none"/>
+                    </g>
+                    <text transform="translate(${-96 * s} 150) rotate(${-8 * s})" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="20" font-style="italic" fill="#a3e635" stroke="#12062b" stroke-width="3" paint-order="stroke">OG 33</text>
+                    ${spark(124 * s, 36, 1, '#f5f3ff')}${spark(-112 * s, 52, 0.7, '#22d3ee')}${spark(70 * s, 148, 0.6, '#f472b6')}
+                    <circle cx="${-60 * s}" cy="30" r="2.5" fill="#f472b6"/><circle cx="${-52 * s}" cy="37" r="1.6" fill="#f472b6"/>
+                    <circle cx="${78 * s}" cy="24" r="2.2" fill="#a3e635"/><circle cx="${86 * s}" cy="31" r="1.5" fill="#a3e635"/>
+                    <circle cx="${40 * s}" cy="140" r="2" fill="#22d3ee"/><circle cx="${-30 * s}" cy="132" r="1.7" fill="#fde047"/>
+                </g>`;
+        }
+
         function buildGarageUnitHTML(lot, displayLabel, isDummy = false) {
             const idx = lot ? lot.index : displayLabel;
             const gTier = gameState.selectedGarageTier || 1;
@@ -1925,24 +1956,24 @@
 
             // Цветовая схема для 3-го уровня: благородный красно-бордовый VIP-ангар с золотыми акцентами
             const cardFrameClass = isVipRed
-                ? 'bg-gradient-to-b from-[#2b0b14] to-[#1a070d] border-red-500/45 shadow-[inset_0_0_24px_rgba(220,38,38,0.2)]'
+                ? 'bg-gradient-to-b from-[#1b0f36] to-[#0e0720] border-violet-500/45 shadow-[inset_0_0_24px_rgba(139,92,246,0.22)]'
                 : 'bg-[#13101f] border-purple-500/20';
             const badgeClass = isVipRed
-                ? 'bg-red-500/20 text-yellow-300 border-yellow-400/45'
+                ? 'bg-violet-500/20 text-violet-200 border-violet-400/45'
                 : 'bg-purple-500/15 text-purple-300 border-purple-400/30';
-            const innerWallFill = isVipRed ? '#260b13' : '#151224';
-            const innerFloorFill = isVipRed ? '#33101a' : '#1d1830';
-            const floorLineStroke = isVipRed ? '#6b1d30' : '#31294f';
-            const lampColor = isVipRed ? '#facc15' : '#c084fc';
-            const shutterFill = isVipRed ? '#7f1d1d' : '#1f1a33';
-            const shutterStroke = isVipRed ? '#facc15' : '#382f59';
-            const shutterRibStroke = isVipRed ? '#450a0a' : '#120e1f';
-            const handleStroke = isVipRed ? '#facc15' : '#6d589c';
-            const handleDot = isVipRed ? '#facc15' : '#c084fc';
+            const innerWallFill = isVipRed ? '#150b2e' : '#151224';
+            const innerFloorFill = isVipRed ? '#1f1142' : '#1d1830';
+            const floorLineStroke = isVipRed ? '#3d2878' : '#31294f';
+            const lampColor = isVipRed ? '#a78bfa' : '#c084fc';
+            const shutterFill = isVipRed ? '#2a1458' : '#1f1a33';
+            const shutterStroke = isVipRed ? '#7c5ce0' : '#382f59';
+            const shutterRibStroke = isVipRed ? '#170a38' : '#120e1f';
+            const handleStroke = isVipRed ? '#a78bfa' : '#6d589c';
+            const handleDot = isVipRed ? '#c4b5fd' : '#c084fc';
 
             const itemsSVG = lot ? lot.items.map(item => `
                 <g class="loot-hotspot" data-lot-idx="${lot.index}" data-item-uid="${item.uid}" transform="translate(${item.slot.x}, ${item.slot.y}) scale(${item.slot.scale})">
-                    <circle class="hover-ring" cx="0" cy="0" r="${item.shape === 'car_vehicle' ? 56 : 32}" fill="none" stroke="${isVipRed ? '#facc15' : '#c084fc'}" stroke-width="1.6" stroke-dasharray="3 3"/>
+                    <circle class="hover-ring" cx="0" cy="0" r="${item.shape === 'car_vehicle' ? 56 : 32}" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="3 3"/>
                     ${getCompactShapeSVG(item.shape, item.revealed, item.rarity, item.isWallMounted, item.colorVariant, item.carCondition)}
                 </g>
             `).join('') : '';
@@ -1956,7 +1987,7 @@
                 <div id="garage-unit-${idx}" class="garage-unit ${isWide ? 'wide-hangar' : ''} ${isDummy ? 'inactive' : ''}">
                     <div class="w-full h-full ${cardFrameClass} border rounded-xl p-2 sm:p-2.5 flex flex-col justify-between shadow-inner">
                         <div class="flex items-center justify-between px-1 mb-1">
-                            <span class="font-mono text-[11px] sm:text-xs font-extrabold ${isVipRed ? 'text-yellow-200' : 'text-gray-100'}">${boxTitle}</span>
+                            <span class="font-mono text-[11px] sm:text-xs font-extrabold ${isVipRed ? 'text-violet-200' : 'text-gray-100'}">${boxTitle}</span>
                             <span id="unit-badge-${idx}" class="font-mono text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded border ${badgeClass}">${statusText}</span>
                         </div>
                         <div class="relative flex-1 w-full rounded-lg overflow-hidden bg-[#0a0812] border border-white/[0.06]">
@@ -1964,7 +1995,7 @@
                                 <rect x="18" y="10" width="${wallW}" height="170" fill="${innerWallFill}"/>
                                 <polygon points="18,122 ${vbW - 18},122 ${vbW - 4},184 4,184" fill="${innerFloorFill}"/>
                                 <line x1="18" y1="122" x2="${vbW - 18}" y2="122" stroke="${floorLineStroke}" stroke-width="1.3"/>
-                                ${isVipRed ? `<line x1="26" y1="176" x2="${vbW - 26}" y2="176" stroke="#facc15" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.55"/>` : ''}
+                                ${isVipRed ? `<line x1="26" y1="176" x2="${vbW - 26}" y2="176" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.4"/>` : ''}
                                 <rect x="${(vbW / 2) - 32}" y="13" width="64" height="4" rx="2" fill="${lampColor}" opacity="0.85"/>
                                 <polygon points="${(vbW / 2) - 32},17 ${(vbW / 2) + 32},17 ${(vbW / 2) + 88},122 ${(vbW / 2) - 88},122" fill="${lampColor}" opacity="0.07"/>
 
@@ -1977,7 +2008,7 @@
                                     <g stroke="${shutterRibStroke}" stroke-width="1.6">
                                         ${linesSVG}
                                     </g>
-                                    ${isVipRed ? `<rect x="${(vbW / 2) - 34}" y="78" width="68" height="22" rx="4" fill="#450a0a" stroke="#facc15" stroke-width="1.2"/><text x="${vbW / 2}" y="93" text-anchor="middle" fill="#facc15" font-size="9.5" font-weight="900">VIP AUTO</text>` : ''}
+                                    ${isVipRed ? buildGateGraffiti(vbW / 2, Math.abs(parseInt(idx, 10) || 0) % 3) : ''}
                                     <g id="unit-handle-${idx}">
                                         <rect class="shutter-handle-box" x="${handleX}" y="156" width="36" height="10" rx="3" fill="#141024" stroke="${handleStroke}" stroke-width="1.4"/>
                                         <circle cx="${handleCx}" cy="161" r="2.5" fill="${handleDot}"/>
@@ -2060,6 +2091,142 @@
         }
 
         // =========================================================================
+        // НОВЫЕ МОДЕЛИ МАШИН (low-poly, вид сзади-сбоку). Стадии: stripped / partial / whole
+        //  stripped — голый кузов в грунте на кирпичах, без стёкол, колёс и фонарей
+        //  partial  — собранная и покрашенная, но тёмная: фонари погашены, без номера
+        //  whole    — свежая: горят фонари и фары, номер, глянец, выхлоп
+        // =========================================================================
+        function carInnerSVG(variant, stage) {
+            const strip = stage === 'stripped', whole = stage === 'whole';
+            const T = {
+                fastback: { low: [[0,20],[.08,25],[.5,27],[.8,25],[1,19]], cab: [[.14,26],[.44,44],[.6,44],[.8,27]] },
+                sedan:    { low: [[0,25],[.17,28],[.56,28],[.82,26],[1,21]], cab: [[.2,28],[.29,46],[.57,46],[.7,29]] },
+                coupe:    { low: [[0,24],[.14,27],[.55,27],[.82,25],[1,20]], cab: [[.18,27],[.3,43],[.56,43],[.72,28]] },
+                wedge:    { low: [[0,22],[.07,26],[.5,26],[.88,19],[1,15]],  cab: [[.2,26],[.42,39],[.62,39],[.78,24]] }
+            };
+            const V = {
+                porsche: { t: 'fastback', c: '#62dcb2', lamp: 'bar',    sp: 10 },
+                bmw:     { t: 'sedan',    c: '#2f9d55', lamp: 'corner', sp: 10 },
+                ferrari: { t: 'wedge',    c: '#dc2626', lamp: 'round',  sp: 5, wing: 1 },
+                lambo:   { t: 'wedge',    c: '#facc15', lamp: 'corner', sp: 6 },
+                gtr:     { t: 'coupe',    c: '#2563eb', lamp: 'round',  sp: 6, wing: 1 },
+                muscle:  { t: 'fastback', c: '#64748b', lamp: 'tri',    sp: 5 },
+                lada:    { t: 'sedan',    c: '#1b1e26', lamp: 'corner', sp: 5 }
+            };
+            const v = V[variant] || V.muscle, L = T[v.t].low, C = T[v.t].cab, h0 = L[0][1];
+
+            const sh = (hex, k) => {
+                const n = parseInt(hex.slice(1), 16), t = k < 0 ? 0 : 255, a = Math.abs(k);
+                return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(x => Math.round(x + (t - x) * a).toString(16).padStart(2, '0')).join('');
+            };
+            const base = strip ? '#8e97a4' : whole ? v.c : sh(v.c, -.5);
+            const cTop = sh(base, whole ? .2 : .12), cSide = sh(base, -.24), cDark = sh(base, -.42);
+            const glass = strip ? '#0b0e13' : whole ? '#15212b' : '#06090d';
+
+            // проекция: l — вдоль машины (0 = зад), w — поперёк (1 = видимый борт), h — высота
+            const P = (l, w, h) => [-104 + 84 * w + 140 * l, 40 + 14 * w - 30 * l - 1.3 * h];
+            const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+            const poly = (a, f, s = f, sw = 1.1, d = '') =>
+                `<polygon points="${pts(a)}" fill="${f}" stroke="${s}" stroke-width="${sw}" stroke-linejoin="round" ${d ? `stroke-dasharray="${d}"` : ''}/>`;
+            const line = (a, b, s, sw = 1, op = 1) =>
+                `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${s}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}"/>`;
+
+            // ---------- колёса ----------
+            const wheel = (l, r) => {
+                const [x, y] = P(l, 1, 13), rx = r * .7;
+                let s = `<ellipse cx="${x}" cy="${y}" rx="${rx + 1.5}" ry="${r + 1.5}" fill="#05070a"/>`;
+                if (strip) return s;
+                const rr = r * .72, rrx = rr * .7;
+                s += `<ellipse cx="${x - 3.5}" cy="${y}" rx="${rx}" ry="${r}" fill="#07090c"/>`
+                   + `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${r}" fill="${whole ? '#1b1f26' : '#101318'}"/>`
+                   + `<ellipse cx="${x + .5}" cy="${y}" rx="${rrx}" ry="${rr}" fill="#262b34" stroke="${whole ? '#e5e9ef' : '#7d858f'}" stroke-width="1.2"/>`;
+                for (let k = 0; k < v.sp; k++) {
+                    const a = k * 2 * Math.PI / v.sp + .3;
+                    s += line([x + .5, y], [x + .5 + Math.cos(a) * rrx * .92, y + Math.sin(a) * rr * .92], whole ? '#e5e9ef' : '#7d858f', v.sp > 6 ? 1 : 1.8);
+                }
+                return s + `<ellipse cx="${x + .5}" cy="${y}" rx="${rrx * .25}" ry="${rr * .25}" fill="#0b0d10" stroke="#9aa3ad" stroke-width=".7"/>`;
+            };
+
+            // ---------- кузов ----------
+            let c = '';
+            c += poly([P(0,0,h0), P(0,1,h0), P(0,1,8), P(0,0,8)], base);                                   // корма
+            c += poly([P(0,0,11), P(0,1,11), P(0,1,8), P(0,0,8)], strip ? '#5c6470' : '#12151a');          // нижний бампер
+            c += poly([...L.map(([l, h]) => P(l, 1, h)), P(1,1,8), P(0,1,8)], cSide);                       // борт
+            if (strip) c += `<ellipse cx="${P(.35,1,12)[0]}" cy="${P(.35,1,12)[1]}" rx="9" ry="3" fill="rgba(160,80,40,.35)"/>`;
+            c += wheel(.2, 16) + wheel(.8, 14.5);
+            for (let i = L.length - 2; i >= 0; i--) {                                                       // капот / багажник / крыша нижней части
+                const a = L[i], b = L[i + 1];
+                c += poly([P(a[0],0,a[1]), P(b[0],0,b[1]), P(b[0],1,b[1]), P(a[0],1,a[1])], b[1] < a[1] ? sh(cTop, -.08) : cTop);
+            }
+            if (whole) c += poly([P(.12,.15,L[1][1]+.5), P(.5,.15,L[2][1]+.5), P(.5,.4,L[2][1]+.5), P(.12,.4,L[1][1]+.5)], 'rgba(255,255,255,.16)', 'none', 0);
+
+            // ---------- салон ----------
+            const cl = .13, cr = .87;
+            for (let i = C.length - 2; i >= 0; i--) {
+                const a = C[i], b = C[i + 1], roof = i === 1;
+                c += poly([P(a[0],cl,a[1]), P(b[0],cl,b[1]), P(b[0],cr,b[1]), P(a[0],cr,a[1])], roof ? sh(cTop, .05) : glass, strip && !roof ? '#7a8494' : undefined, strip && !roof ? .9 : 1.1, strip && !roof ? '3 2' : '');
+            }
+            c += poly(C.map(([l, h]) => P(l, cr, h)), glass, strip ? '#7a8494' : sh(cTop, -.05), strip ? .9 : 1.4, strip ? '3 2' : '');
+            const mid = (C[1][0] + C[2][0]) / 2;
+            c += line(P(mid, cr, C[1][1]), P(mid, cr, C[0][1] - 1), sh(base, -.1), 2);                       // стойка
+            if (whole) c += poly([P(C[0][0]+.04,cr,C[0][1]+2), P(C[1][0]+.02,cr,C[1][1]-3), P(C[1][0]+.07,cr,C[1][1]-3), P(C[0][0]+.1,cr,C[0][1]+2)], 'rgba(255,255,255,.1)', 'none', 0);
+            // дверь, ручка, зеркало
+            c += line(P(.5, 1, 8), P(.5, 1, C[0][1] - 1), strip ? '#5b6573' : cDark, 1);
+            if (!strip) {
+                c += line(P(.55, 1, 22), P(.62, 1, 22.5), cDark, 1.8);
+                c += poly([P(.7,1.03,31), P(.77,1.03,31), P(.77,1.03,27.5), P(.7,1.03,27.5)], cDark);
+            }
+
+            // ---------- антикрыло ----------
+            if (whole && v.wing) {
+                const hw = h0 + 11;
+                c += line(P(.06,.12,h0+2), P(.06,.12,hw), '#0f1217', 1.6) + line(P(.06,.88,h0+2), P(.06,.88,hw), '#0f1217', 1.6);
+                c += poly([P(.0,.04,hw), P(.0,.96,hw), P(.13,.96,hw+1.5), P(.13,.04,hw+1.5)], '#171a20', sh(v.c, -.2), .8);
+            }
+
+            // ---------- фонари ----------
+            const lo = h0 - 9, hi = h0 - 3, K = {
+                bar:    [[.03, .97, h0 - 3.5, h0 - 1.5, 0]],
+                corner: [[.02, .27, lo, hi, 0], [.73, .98, lo, hi, 0]],
+                round:  [[.06, .19, lo, hi, 1], [.2, .33, lo, hi, 1], [.67, .8, lo, hi, 1], [.81, .94, lo, hi, 1]],
+                tri:    [[.03, .1], [.11, .18], [.19, .26], [.74, .81], [.82, .89], [.9, .97]].map(a => [a[0], a[1], lo, hi, 0])
+            };
+            K[v.lamp].forEach(([w0, w1, a, b, rd]) => {
+                const col = strip ? '#0e1115' : whole ? '#ff3b2e' : '#3d0f0c';
+                if (whole) c += poly([P(0,w0-.03,b+2), P(0,w1+.03,b+2), P(0,w1+.03,a-2), P(0,w0-.03,a-2)], 'rgba(255,50,30,.3)', 'none', 0);
+                if (rd) { const [x, y] = P(0, (w0 + w1) / 2, (a + b) / 2); c += `<ellipse cx="${x}" cy="${y}" rx="${(w1 - w0) * 42}" ry="${(b - a) * .65 * 1.3 * .6}" fill="${col}" stroke="#0a0c0f" stroke-width=".7"/>`; }
+                else c += poly([P(0,w0,b), P(0,w1,b), P(0,w1,a), P(0,w0,a)], col);
+            });
+            if (v.lamp === 'corner') c += poly([P(0,1,hi), P(.05,1,hi-.5), P(.05,1,lo), P(0,1,lo)], strip ? '#0e1115' : whole ? '#ff5a2e' : '#3d0f0c');
+            if (whole && v.lamp === 'bar') c += poly([P(0,.06,h0-2.7), P(0,.94,h0-2.7), P(0,.94,h0-3), P(0,.06,h0-3)], '#ffc2b8');
+
+            // ---------- номер и выхлоп (только целая) ----------
+            if (whole) {
+                c += poly([P(0,.37,15), P(0,.63,15), P(0,.63,9), P(0,.37,9)], '#f5f3ea', '#1a1d22', .8);
+                c += poly([P(0,.37,15), P(0,.42,15), P(0,.42,9), P(0,.37,9)], '#2b55c8', 'none', 0);
+                const [tx, ty] = P(0, .435, 10.4);
+                c += `<text transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) matrix(1 .167 0 1 0 0)" font-size="5.2" font-weight="800" fill="#1a1d22" font-family="monospace" textLength="14" lengthAdjust="spacingAndGlyphs">A777BC</text>`;
+                [.16, .84].forEach(w => { const [x, y] = P(0, w, 9.2); c += `<ellipse cx="${x}" cy="${y}" rx="3.4" ry="1.9" fill="#d3dae2" stroke="#0f1217" stroke-width=".7"/><ellipse cx="${x}" cy="${y}" rx="2.1" ry="1.1" fill="#07080a"/>`; });
+            }
+
+            // ---------- фары спереди и свет ----------
+            { const a = P(.95, 1, 11), b = P(1, 1, 11), d = P(1, 1, 16), e = P(.95, 1, 16);
+              c += poly([a, b, d, e], whole ? '#fff6c4' : strip ? '#0e1115' : '#3a3a30');
+              if (whole) { const [x, y] = P(1, 1, 13.5); c += `<polygon points="${x},${y - 3} ${x + 42},${y - 20} ${x + 42},${y + 6} ${x},${y + 3}" fill="rgba(255,244,190,.17)"/>`; } }
+
+            // ---------- кирпичи (только кузов) ----------
+            let bricks = '';
+            if (strip) {
+                const stack = (l, w) => { const [x, y] = P(l, w, 0);
+                    return `<g transform="translate(${x.toFixed(1)} ${(y + 1).toFixed(1)})"><polygon points="-9,-12 3,-10 3,0 -9,-2" fill="#b0412c"/><polygon points="3,-10 13,-12.1 13,-2.1 3,0" fill="#7e2a1c"/><polygon points="-9,-12 3,-10 13,-12.1 1,-14.1" fill="#d8694d"/><path d="M-9,-8.5 L3,-6.5 M-9,-5 L3,-3 M3,-6.5 L13,-8.6 M3,-3 L13,-5.1 M-3,-10.5 L-3,-8 M-6,-6.8 L-6,-4.4 M0,-5.4 L0,-3" stroke="#e9d8c6" stroke-width=".8" fill="none"/></g>`; };
+                bricks = stack(.2, .98) + stack(.8, .98) + stack(.06, .14);
+            }
+
+            const shadow = poly([P(-.04,-.06,0), P(1.04,-.06,0), P(1.06,1.12,0), P(-.04,1.12,0)], 'rgba(0,0,0,.5)');
+            return shadow + `<g transform="translate(0 ${strip ? -9 : 0})">${c}</g>` + bricks;
+        }
+
+        // =========================================================================
         // 6. ДЕТАЛИЗИРОВАННЫЕ SVG-МОДЕЛИ ПРЕДМЕТОВ И КРУПНЫХ АВТОМОБИЛЕЙ
         // =========================================================================
         function getCompactShapeSVG(shape, revealed, rarity, isWallMounted = false, variant = 'default', carCondition = 'whole') {
@@ -2073,44 +2240,8 @@
 
             switch (shape) {
                 case 'car_vehicle': {
-                    const bodyColor = variant === 'ferrari' ? '#ef4444'
-                        : variant === 'lambo' ? '#facc15'
-                        : variant === 'porsche' ? '#f8fafc'
-                        : variant === 'gtr' ? '#3b82f6'
-                        : '#64748b';
-                    const isStripped = carCondition === 'stripped';
-                    const isPartial = carCondition === 'partial';
-                    const fillPaint = isStripped ? '#475569' : bodyColor;
-
                     return `
-                        <ellipse cx="0" cy="22" rx="64" ry="9" fill="rgba(0,0,0,0.68)"/>
-                        <path class="item-outline" d="M-58,13 L-58,0 L-38,-5 L-19,-21 L22,-21 L41,-4 L58,0 L58,13 Z"
-                              fill="${fillPaint}" stroke="${strokeColor}" stroke-width="2" ${isStripped ? 'stroke-dasharray="4 2"' : ''}/>
-                        ${!isStripped ? `
-                            <polygon points="-17,-18 19,-18 34,-4 -31,-4" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.1"/>
-                            <line x1="2" y1="-18" x2="2" y2="-4" stroke="#475569" stroke-width="1.1"/>
-                        ` : `
-                            <polygon points="-17,-18 19,-18 34,-4 -31,-4" fill="#090d16" stroke="#64748b" stroke-width="1" stroke-dasharray="2 2"/>
-                        `}
-                        ${isPartial ? `
-                            <line x1="34" y1="-4" x2="54" y2="-16" stroke="${bodyColor}" stroke-width="3" stroke-linecap="round"/>
-                            <rect x="37" y="-2" width="15" height="6" rx="1" fill="#090d16" stroke="#ef4444" stroke-width="1"/>
-                        ` : ''}
-                        ${isStripped ? `
-                            <rect x="-43" y="11" width="14" height="7" rx="1.5" fill="#7f1d1d"/>
-                            <rect x="29" y="11" width="14" height="7" rx="1.5" fill="#7f1d1d"/>
-                        ` : `
-                            <circle cx="-36" cy="13" r="11" fill="#090d16" stroke="#e2e8f0" stroke-width="1.8"/>
-                            <circle cx="-36" cy="13" r="5.2" fill="#475569"/>
-                            <circle cx="36" cy="13" r="11" fill="#090d16" stroke="#e2e8f0" stroke-width="1.8"/>
-                            <circle cx="36" cy="13" r="5.2" fill="#475569"/>
-                        `}
-                        <rect x="52" y="2" width="5" height="4" rx="1" fill="#fef08a"/>
-                        <rect x="-57" y="2" width="4" height="4" rx="1" fill="#dc2626"/>
-                        <rect x="-26" y="1" width="52" height="8" rx="2" fill="rgba(9,13,22,0.88)"/>
-                        <text x="0" y="7" text-anchor="middle" fill="${isStripped ? '#cbd5e1' : isPartial ? '#facc15' : '#4ade80'}" font-size="6" font-weight="900">
-                            ${isStripped ? 'КУЗОВ' : isPartial ? 'БЕЗ МОТОРА' : 'ЦЕЛЫЙ'}
-                        </text>
+                        <g transform="translate(-4 -2) scale(0.5)">${carInnerSVG(variant, carCondition)}</g>
                         ${checkMark}
                     `;
                 }
@@ -2478,13 +2609,13 @@
             }
 
             const trendBadge = document.getElementById('market-trend-badge');
-            const orderBonusPct = 35 + gameState.upgrades.guide * 15;
+            const orderBonusPct = 20 + gameState.upgrades.guide * 5;
             trendBadge.classList.remove('hidden');
             trendBadge.textContent = `📋 Заказ дня: ${CATEGORIES[hotCategoryKey].name} +${orderBonusPct}%`;
 
             const vipDay = isVipWeekendDay();
             const rivals = RIVALS_BASE.map(r => {
-                const maxWilling = Math.max(lot.startBid + 50, getRivalBidCap(r, vipDay, lot.startBid));
+                const maxWilling = Math.max(lot.startBid + 50, getRivalBidCap(r, vipDay, lot.startBid, lot));
                 return {
                     ...r,
                     maxWilling,
@@ -2791,7 +2922,7 @@
         function getEffectiveItemValue(item) {
             let val = item.value;
             if (item.category === hotCategoryKey) {
-                const orderMult = 1.35 + gameState.upgrades.guide * 0.15;
+                const orderMult = 1.20 + gameState.upgrades.guide * 0.05;
                 val = Math.round(val * orderMult);
             }
             return Math.round(val * getSaleBonusMultiplier());
@@ -2813,7 +2944,7 @@
             }
 
             const appraiserLvl = gameState.upgrades.appraiser;
-            const appraisalCost = appraiserLvl >= 2 ? 25 : appraiserLvl === 1 ? 45 : 70;
+            const appraisalCost = (appraiserLvl >= 2 ? 25 : appraiserLvl === 1 ? 45 : 70) * getTierFeeMult();
 
             list.innerHTML = '';
             revealedItems.forEach(item => {
@@ -2951,7 +3082,7 @@
 
         function appraiseItem(item) {
             const appraiserLvl = gameState.upgrades.appraiser;
-            const cost = appraiserLvl >= 2 ? 25 : appraiserLvl === 1 ? 45 : 70;
+            const cost = (appraiserLvl >= 2 ? 25 : appraiserLvl === 1 ? 45 : 70) * getTierFeeMult();
             if (gameState.balance < cost) {
                 sound.playError();
                 showToast('Недостаточно средств на экспертизу', 'error');
@@ -3015,6 +3146,7 @@
                 colorVariant: item.colorVariant || 'muscle',
                 stage,
                 value: item.value,
+                baseValue: item.value,
                 dayFound: gameState.day
             });
 
@@ -3025,11 +3157,16 @@
             renderRevealedList();
         }
 
+        function getCarRestoreCost(car) {
+            const b = car.baseValue || car.value;
+            return Math.round((b * (car.stage === 0 ? 0.14 : 0.22)) / 500) * 500;
+        }
+
         function restoreCarStage(idx) {
             const car = gameState.cars[idx];
             if (!car || car.stage >= 2) return;
 
-            const restoreCost = car.stage === 0 ? 15000 : 25000;
+            const restoreCost = getCarRestoreCost(car);
             if (gameState.balance < restoreCost) {
                 sound.playError();
                 showToast(`Недостаточно средств (нужно ${formatMoney(restoreCost)})`, 'error');
@@ -3037,18 +3174,22 @@
             }
 
             gameState.balance -= restoreCost;
+            const baseV = car.baseValue || car.value;
+            const roll0 = Math.random();
+            const roll = roll0 < 0.15 ? 0.4 : roll0 > 0.90 ? 1.6 : 0.8 + Math.random() * 0.4;   // дефект / обычно / оригинальные детали
+            const gain = Math.round((baseV * (car.stage === 0 ? 0.30 : 0.42) * roll) / 500) * 500;
             car.stage += 1;
-            car.value = car.stage === 1
-                ? car.value + 22000
-                : car.value + 36000;
+            car.value += gain;
 
             sound.playRepair();
             addPlayerXP(80);
             updateHUD();
             saveGame();
-            const msg = car.stage === 1
-                ? `🔧 Кузов собран и покрашен! Осталось установить двигатель.`
-                : `🏁 Двигатель установлен! «${car.model}» полностью восстановлен!`;
+            let msg = car.stage === 1
+                ? `🔧 Кузов собран и покрашен! Осталось установить двигатель. (+${formatMoney(gain)})`
+                : `🏁 Двигатель установлен! «${car.model}» полностью восстановлен! (+${formatMoney(gain)})`;
+            if (roll0 < 0.15) msg = `⚠️ Скрытый дефект: рама и детали хуже, чем казалось. Прибавка всего +${formatMoney(gain)}`;
+            else if (roll0 > 0.90) msg = `✨ Нашлись оригинальные детали! Прибавка +${formatMoney(gain)}`;
             showToast(msg, 'success');
             renderCarsModal();
         }
@@ -3089,15 +3230,15 @@
             }
 
             const stageLabels = [
-                { title: 'Этап 1/3: Разобранный кузов', badge: 'text-gray-300 bg-slatebox border-white/10', nextBtn: '🔧 Собрать кузов и салон ($15,000)', condKey: 'stripped' },
-                { title: 'Этап 2/3: Нет двигателя', badge: 'text-yellow-300 bg-yellow-400/15 border-yellow-400/40', nextBtn: '⚙️ Установить двигатель ($25,000)', condKey: 'partial' },
+                { title: 'Этап 1/3: Разобранный кузов', badge: 'text-gray-300 bg-slatebox border-white/10', nextBtn: '🔧 Собрать кузов и салон', condKey: 'stripped' },
+                { title: 'Этап 2/3: Нет двигателя', badge: 'text-yellow-300 bg-yellow-400/15 border-yellow-400/40', nextBtn: '⚙️ Установить двигатель', condKey: 'partial' },
                 { title: 'Этап 3/3: Целый на ходу', badge: 'text-emerald-300 bg-emerald-500/20 border-emerald-400/45', nextBtn: '🏁 Полностью восстановлен', condKey: 'whole' }
             ];
 
             listEl.innerHTML = gameState.cars.map((car, idx) => {
                 const st = stageLabels[car.stage] || stageLabels[0];
                 const isMax = car.stage >= 2;
-                const restoreCost = car.stage === 0 ? 15000 : 25000;
+                const restoreCost = getCarRestoreCost(car);
                 const sellPrice = Math.round(car.value * getSaleBonusMultiplier());
 
                 return `
@@ -3127,7 +3268,7 @@
                                         ? 'bg-purple-600/25 hover:bg-purple-600/35 border-purple-400/50 text-purple-200'
                                         : 'bg-charcoal border-white/5 text-gray-600 cursor-not-allowed'
                             }">
-                                ${st.nextBtn}
+                                ${st.nextBtn}${isMax ? '' : ' (' + formatMoney(restoreCost) + ')'}
                             </button>
                             <button data-car-sell-idx="${idx}" class="car-sell-btn py-2 px-2.5 rounded-lg bg-slatebox hover:bg-steel border border-emerald-500/40 text-emerald-400 text-[11px] font-extrabold transition">
                                 💵 Продать (${formatMoney(sellPrice)})
@@ -3597,13 +3738,13 @@
             document.getElementById('lost-winner-text').textContent = `${auctionState.highestBidderName} забрал бокс за ${formatMoney(auctionState.currentBid)}`;
             document.getElementById('peek-result-box').classList.add('hidden');
             const peekBtn = document.getElementById('btn-peek-lot');
-            peekBtn.disabled = gameState.balance < 25;
+            peekBtn.disabled = gameState.balance < 25 * getTierFeeMult();
             peekBtn.classList.toggle('opacity-40', peekBtn.disabled);
         }
 
         function peekIntoLostLot() {
-            if (gameState.balance < 25) return;
-            gameState.balance -= 25;
+            if (gameState.balance < 25 * getTierFeeMult()) return;
+            gameState.balance -= 25 * getTierFeeMult();
             updateHUD();
             saveGame();
 
@@ -3649,7 +3790,7 @@
 
             let interestEarned = 0;
             if (gameState.bankDeposit > 0) {
-                interestEarned = Math.max(1, Math.round(gameState.bankDeposit * 0.015));
+                interestEarned = Math.max(1, Math.round(gameState.bankDeposit * 0.005));
                 gameState.bankDeposit += interestEarned;
             }
 
@@ -3657,6 +3798,8 @@
                 gameState.balance += 300;
                 showToast('Выдана субсидия $300 для продолжения торгов', 'info');
             }
+
+            if (gameState.bankDebt > 0) gameState.bankDebt += Math.max(1, Math.round(gameState.bankDebt * 0.03));   // 3% в день на долг
 
             addPlayerXP(45);
             updateHUD();
@@ -3682,7 +3825,7 @@
             container.innerHTML = UPGRADES_CATALOG.map(upg => {
                 const curLvl = gameState.upgrades[upg.id] || 0;
                 const isMax = curLvl >= upg.maxLevel;
-                const cost = isMax ? 0 : upg.costs[curLvl];
+                const cost = isMax ? 0 : getUpgradeCost(upg, curLvl);
                 const canAfford = !isMax && gameState.balance >= cost;
 
                 return `
@@ -3714,7 +3857,7 @@
                     if (!upg) return;
                     const curLvl = gameState.upgrades[upg.id] || 0;
                     if (curLvl >= upg.maxLevel) return;
-                    const cost = upg.costs[curLvl];
+                    const cost = getUpgradeCost(upg, curLvl);
                     if (gameState.balance < cost) return;
 
                     gameState.balance -= cost;
@@ -3798,6 +3941,7 @@
 
             document.getElementById('btn-deposit-250').addEventListener('click', () => {
                 if (gameState.balance < 250) return;
+                if (gameState.bankDeposit + 250 > getDepositCap()) { sound.playError(); showToast('Лимит вклада для этого уровня гаража: ' + formatMoney(getDepositCap()), 'error'); return; }
                 gameState.balance -= 250;
                 gameState.bankDeposit += 250;
                 sound.playCash();
@@ -3808,6 +3952,7 @@
             });
             document.getElementById('btn-deposit-1000').addEventListener('click', () => {
                 if (gameState.balance < 1000) return;
+                if (gameState.bankDeposit + 1000 > getDepositCap()) { sound.playError(); showToast('Лимит вклада для этого уровня гаража: ' + formatMoney(getDepositCap()), 'error'); return; }
                 gameState.balance -= 1000;
                 gameState.bankDeposit += 1000;
                 sound.playCash();
