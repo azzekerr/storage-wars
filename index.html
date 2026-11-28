@@ -9,7 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -32,10 +32,12 @@
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
+            font-weight: 700;
         }
         body {
             background-color: #0b0c0e;
             color: #e5e7eb;
+            font-weight: 700;
             overflow-x: hidden;
             user-select: none;
             touch-action: manipulation;
@@ -57,22 +59,14 @@
             background-color: #151822 !important;
         }
 
-        /* ЖИРНЫЙ ШРИФТ В НАСТРОЙКАХ */
-        body.font-bold-mode {
-            font-weight: 700 !important;
-        }
-        body.font-bold-mode p,
-        body.font-bold-mode span,
-        body.font-bold-mode div,
-        body.font-bold-mode button {
-            font-weight: 700;
-        }
-
-        /* ФИОЛЕТОВАЯ ТЕМА В СТИЛЕ GTA 6 (глубокий чёрный фон + неоновое фиолетовое свечение) */
+        /* ФИОЛЕТОВАЯ ТЕМА В СТИЛЕ GTA 6 🌴 (глубокий чёрный фон + фиолетовый неон + жёлтое свечение в левом верхнем и правом нижнем углах) */
         body.theme-gta6 {
             background-color: #050309;
-            background-image: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.22), transparent 55%),
-                              radial-gradient(circle at 85% 25%, rgba(217, 70, 239, 0.12), transparent 45%);
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(250, 204, 21, 0.24), transparent 36%),
+                radial-gradient(circle at 100% 100%, rgba(250, 204, 21, 0.22), transparent 38%),
+                radial-gradient(circle at 50% 18%, rgba(168, 85, 247, 0.22), transparent 55%),
+                radial-gradient(circle at 85% 25%, rgba(217, 70, 239, 0.12), transparent 45%);
             color: #f3e8ff;
         }
         body.theme-gta6 .bg-obsidian {
@@ -86,7 +80,7 @@
         }
         body.theme-gta6 .bg-charcoal {
             background-color: rgba(18, 10, 32, 0.94) !important;
-            box-shadow: 0 10px 30px -12px rgba(168, 85, 247, 0.25);
+            box-shadow: 0 10px 30px -12px rgba(168, 85, 247, 0.28);
         }
         body.theme-gta6 .bg-slatebox {
             background-color: #23133d !important;
@@ -101,7 +95,7 @@
         body.theme-gta6 .border-white\/\[0\.09\],
         body.theme-gta6 .border-white\/10,
         body.theme-gta6 .border-white\/15 {
-            border-color: rgba(192, 132, 252, 0.22) !important;
+            border-color: rgba(192, 132, 252, 0.24) !important;
         }
         body.theme-gta6 .text-gray-100,
         body.theme-gta6 .text-gray-200,
@@ -117,21 +111,17 @@
         body.theme-gta6 .text-gray-500 {
             color: #a78bfa !important;
         }
-        body.theme-gta6 .text-amber-300,
-        body.theme-gta6 .text-amber-400 {
-            color: #f0abfc !important;
-        }
         body.theme-gta6 #complex-viewport {
             background-color: #080410 !important;
-            box-shadow: inset 0 0 28px rgba(168, 85, 247, 0.24);
+            box-shadow: inset 0 0 28px rgba(168, 85, 247, 0.26);
         }
         body.theme-gta6 .garage-unit > div {
             background-color: #120921 !important;
         }
         body.theme-gta6 .bottom-dock {
             background: rgba(15, 8, 28, 0.94);
-            border-color: rgba(192, 132, 252, 0.32) !important;
-            box-shadow: 0 8px 32px rgba(147, 51, 234, 0.35);
+            border-color: rgba(192, 132, 252, 0.34) !important;
+            box-shadow: 0 8px 32px rgba(147, 51, 234, 0.38);
         }
         body.theme-gta6 ::-webkit-scrollbar-track {
             background: #080510;
@@ -188,18 +178,18 @@
             transform: translateY(-96%);
         }
 
-        /* Интерактивная ручка ворот */
+        /* Интерактивная ручка ворот (фиолетовое неоновое свечение) */
         .shutter-ready-to-open {
             cursor: pointer;
         }
         .shutter-ready-to-open .shutter-handle-box {
-            stroke: #f59e0b;
+            stroke: #a855f7;
             stroke-width: 1.8;
             animation: handleGlow 1.3s ease-in-out infinite;
         }
         @keyframes handleGlow {
-            0%, 100% { filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.35)); }
-            50% { filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.95)); }
+            0%, 100% { filter: drop-shadow(0 0 2px rgba(168, 85, 247, 0.45)); }
+            50% { filter: drop-shadow(0 0 9px rgba(192, 132, 252, 0.95)); }
         }
 
         /* Интерактивные предметы внутри гаража: строго неподвижны при наведении */
@@ -212,18 +202,18 @@
         }
         .loot-hotspot:hover .hover-ring,
         .loot-hotspot:active .hover-ring {
-            opacity: 0.9;
+            opacity: 0.95;
         }
         .loot-hotspot:hover .item-outline,
         .loot-hotspot:active .item-outline {
-            stroke: #fbbf24;
+            stroke: #c084fc;
             stroke-width: 2.3;
         }
 
-        /* Анимация пульсации при отсчёте молотка */
+        /* Анимация пульсации при отсчёте молотка (фиолетовая) */
         @keyframes pulseBorder {
-            0%, 100% { border-color: rgba(245, 158, 11, 0.35); }
-            50% { border-color: rgba(245, 158, 11, 0.9); }
+            0%, 100% { border-color: rgba(168, 85, 247, 0.38); }
+            50% { border-color: rgba(192, 132, 252, 0.95); }
         }
         .hammer-warning {
             animation: pulseBorder 0.7s infinite;
@@ -247,22 +237,24 @@
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
-        body.theme-light .bottom-dock {
-            background: rgba(214, 221, 230, 0.94);
+
+        /* Вращение колеса фортуны */
+        #fortune-wheel-disk {
+            transition: transform 4.2s cubic-bezier(0.15, 0.88, 0.22, 1);
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body class="theme-dark min-h-screen flex flex-col antialiased selection:bg-purple-500/30 selection:text-purple-200">
 
     <!-- СТАРТОВАЯ ЗАСТАВКА НА 1.5 СЕК (ФИОЛЕТОВЫЙ ФОН + ЛОГОТИП ГАРАЖА) -->
     <div id="splash-screen" class="fixed inset-0 z-[100] splash-bg flex flex-col items-center justify-between py-12 px-6 transition-opacity duration-300">
         <div class="w-full flex justify-end">
-            <button id="btn-skip-splash" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] text-purple-200/80 transition">
+            <button id="btn-skip-splash" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] text-purple-200/85 transition">
                 Пропустить
             </button>
         </div>
 
-        <!-- Центр: логотип гаража LOT $$$ -->
+        <!-- Центр: оригинальный логотип гаража LOT $$$ -->
         <div class="flex flex-col items-center text-center -mt-4">
             <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-[36px] bg-gradient-to-b from-[#f8fafc] via-[#e2e8f0] to-[#cbd5e1] p-2 shadow-[0_0_60px_rgba(147,51,234,0.55)] border-2 border-white/80">
                 <div class="w-full h-full rounded-[28px] border-[4px] border-[#14111c] bg-gradient-to-b from-[#f1f5f9] to-[#e2e8f0] flex flex-col items-center justify-between p-3 relative overflow-hidden">
@@ -298,9 +290,9 @@
             <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(168,85,247,0.5)]">
                 Гаражный Аукцион
             </h1>
-            <p class="text-xs text-purple-200/75">Открываем ворота складского комплекса...</p>
+            <p class="text-xs text-purple-200/80">Открываем ворота складского комплекса...</p>
             <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-purple-400 via-fuchsia-400 to-amber-300 rounded-full splash-bar-fill"></div>
+                <div class="h-full bg-gradient-to-r from-purple-500 via-fuchsia-400 to-purple-300 rounded-full splash-bar-fill"></div>
             </div>
         </div>
     </div>
@@ -312,51 +304,57 @@
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                     <div class="w-8 h-8 rounded-lg bg-purple-500/15 border border-purple-500/35 flex items-center justify-center text-purple-300 font-bold text-sm shrink-0">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-6 9 6v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V10z"/>
                         </svg>
                     </div>
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
-                            <h1 class="text-xs sm:text-sm font-bold tracking-tight text-white truncate">Гаражный Аукцион</h1>
-                            <span id="vip-day-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-[9px] font-bold text-amber-300 uppercase shrink-0">
+                            <h1 class="text-xs sm:text-sm font-extrabold tracking-tight text-white truncate">Гаражный Аукцион</h1>
+                            <span id="vip-day-badge" class="hidden px-1.5 py-0.5 rounded bg-purple-500/20 border border-purple-400/45 text-[9px] font-extrabold text-purple-200 uppercase shrink-0">
                                 ★ VIP
                             </span>
                         </div>
                         <p class="text-[10px] sm:text-xs text-gray-400 truncate">
-                            День <span id="hud-day" class="text-gray-200 font-semibold">1</span> • Бокс <span id="hud-lot-progress" class="text-gray-200 font-semibold">1/3</span>
+                            День <span id="hud-day" class="text-gray-200 font-bold">1</span> • Бокс <span id="hud-lot-progress" class="text-gray-200 font-bold">1/3</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- Бейдж лиги -->
-                <span id="hud-league-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/10 border border-sky-500/30 text-sky-300 shrink-0">
+                <span id="hud-league-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 border border-purple-400/35 text-purple-200 shrink-0">
                     Лига новичков
                 </span>
             </div>
 
-            <!-- Вторая строка: Кликабельный Баланс (открывает БАНК) и Уровень (XP) -->
-            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
-                <!-- Капитал + кнопка открытия БАНКА -->
-                <button id="btn-open-bank" title="Открыть БАНК (вклад и кредит)" class="bg-obsidian hover:bg-slatebox active:scale-[0.98] border border-emerald-500/30 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 transition text-left">
-                    <div class="flex items-center gap-1">
-                        <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">Баланс</span>
-                        <span id="hud-bank-dot" class="hidden w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <span id="hud-balance" class="font-mono text-xs sm:text-sm font-bold text-emerald-400">$2,500</span>
-                        <span class="text-[10px] px-1 rounded bg-emerald-500/15 text-emerald-300 font-bold">🏦</span>
-                    </div>
+            <!-- Вторая строка: Баланс, Звёзды (⭐), отдельная кнопка БАНК и Уровень (XP) -->
+            <div class="flex items-center justify-between sm:justify-end gap-1 sm:gap-2 overflow-x-auto">
+                <!-- Капитал -->
+                <div class="bg-obsidian border border-emerald-500/30 rounded-xl px-2 py-1.5 flex items-center gap-1 shrink-0">
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gray-400 font-bold">Баланс</span>
+                    <span id="hud-balance" class="font-mono text-xs sm:text-sm font-extrabold text-emerald-400">$2,500</span>
+                </div>
+
+                <!-- Валюта ЗВЕЗДА (жёлтая) -->
+                <div title="Звёзды — премиум-валюта для Колеса фортуны и редких боксов" class="bg-obsidian border border-yellow-400/40 rounded-xl px-2 py-1.5 flex items-center gap-1 shadow-[0_0_12px_rgba(250,204,21,0.14)] shrink-0">
+                    <span class="text-yellow-400 text-xs leading-none">⭐</span>
+                    <span id="hud-stars" class="font-mono text-xs sm:text-sm font-extrabold text-yellow-400">5</span>
+                </div>
+
+                <!-- Отдельная кнопка БАНК -->
+                <button id="btn-open-bank" title="Открыть Складской Банк" class="bg-purple-600/20 hover:bg-purple-600/35 active:scale-[0.97] border border-purple-400/45 rounded-xl px-2 py-1.5 flex items-center gap-1 text-[11px] sm:text-xs font-extrabold text-purple-200 shadow-[0_0_12px_rgba(168,85,247,0.2)] transition shrink-0">
+                    <span>🏦 Банк</span>
+                    <span id="hud-bank-dot" class="hidden w-1.5 h-1.5 rounded-full bg-purple-300"></span>
                 </button>
 
                 <!-- Уровень и прогресс опыта -->
-                <div class="bg-obsidian border border-white/[0.08] rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <div class="bg-obsidian border border-purple-500/25 rounded-xl px-2 py-1.5 flex items-center gap-1.5 shrink-0">
                     <div class="flex items-center gap-1">
-                        <span id="hud-level" class="font-mono text-xs font-bold text-amber-400">LVL 1</span>
+                        <span id="hud-level" class="font-mono text-[11px] sm:text-xs font-extrabold text-purple-300">LVL 1</span>
                         <span id="hud-xp-bonus" class="hidden text-[9px] font-mono text-emerald-400">+0%</span>
                     </div>
-                    <div class="w-14 sm:w-20 h-1.5 bg-slatebox rounded-full overflow-hidden">
-                        <div id="hud-xp-bar" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    <div class="w-9 sm:w-20 h-1.5 bg-slatebox rounded-full overflow-hidden">
+                        <div id="hud-xp-bar" class="h-full bg-purple-500 rounded-full transition-all duration-300" style="width: 0%"></div>
                     </div>
                 </div>
             </div>
@@ -371,10 +369,10 @@
             <div class="bg-charcoal border border-white/[0.08] rounded-2xl p-2.5 sm:p-4 shadow-xl flex flex-col">
                 <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
                     <div class="flex items-center gap-2">
-                        <span id="lot-number-badge" class="font-mono text-xs sm:text-sm font-bold text-white tracking-wide">БОКС #112</span>
+                        <span id="lot-number-badge" class="font-mono text-xs sm:text-sm font-extrabold text-white tracking-wide">БОКС #112</span>
                         <span id="lot-debt-tag" class="text-[10px] sm:text-xs text-gray-400 bg-obsidian px-2 py-0.5 rounded-md border border-white/[0.06]">Неоплата аренды: 3 мес.</span>
                     </div>
-                    <span id="phase-status-pill" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                    <span id="phase-status-pill" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-500/15 text-purple-300 border border-purple-400/30">
                         Дверь опечатана
                     </span>
                 </div>
@@ -389,7 +387,7 @@
 
                 <div class="mt-2 flex items-center justify-between text-[11px] text-gray-400 px-0.5 gap-2">
                     <span id="scene-hint-text" class="truncate">Ворота закрыты. Оцените лот по описанию аукциониста.</span>
-                    <span class="font-mono text-[10px] text-gray-500 shrink-0">Секция B</span>
+                    <span class="font-mono text-[10px] text-purple-300/70 shrink-0">Секция B</span>
                 </div>
             </div>
 
@@ -397,10 +395,10 @@
             <div class="bg-charcoal border border-white/[0.08] rounded-2xl p-3 sm:p-4">
                 <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                     <div class="flex items-center gap-1.5">
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Сводка аукциониста</span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-purple-300">Сводка аукциониста</span>
                         <span id="category-hint-tag" class="text-[10px] px-2 py-0.5 rounded-md bg-slatebox text-gray-300 border border-white/[0.08]">Категория</span>
                     </div>
-                    <span id="market-trend-badge" class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 font-medium">
+                    <span id="market-trend-badge" class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 font-bold">
                         📋 Заказ дня: +35%
                     </span>
                 </div>
@@ -419,28 +417,28 @@
             <!-- ПАНЕЛЬ 1: ЗАКРЫТЫЙ АУКЦИОН -->
             <div id="panel-auction" class="bg-charcoal border border-white/[0.08] rounded-2xl p-3 sm:p-5 flex flex-col justify-between shadow-xl">
                 <div>
-                    <div id="bid-display-card" class="bg-obsidian border border-white/[0.08] rounded-xl p-2.5 sm:p-3.5 mb-2.5 transition-colors">
+                    <div id="bid-display-card" class="bg-obsidian border border-purple-500/25 rounded-xl p-2.5 sm:p-3.5 mb-2.5 transition-colors">
                         <div class="flex items-center justify-between text-[11px] text-gray-400 mb-0.5">
                             <span>Текущая ставка</span>
-                            <span id="auction-call-status" class="font-semibold text-amber-400">Приём ставок...</span>
+                            <span id="auction-call-status" class="font-bold text-purple-300">Приём ставок...</span>
                         </div>
                         <div class="flex items-baseline justify-between gap-2">
                             <span id="current-bid-amount" class="font-mono text-2xl sm:text-3xl font-extrabold text-white">$100</span>
-                            <span id="current-bidder-name" class="text-xs sm:text-sm font-medium text-gray-300 truncate max-w-[160px]">Стартовая цена</span>
+                            <span id="current-bidder-name" class="text-xs sm:text-sm font-bold text-gray-300 truncate max-w-[160px]">Стартовая цена</span>
                         </div>
                     </div>
 
                     <div id="rivals-container" class="grid grid-cols-3 gap-1.5 sm:gap-2 mb-2.5"></div>
 
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] sm:text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Ход аукциона</span>
-                        <span class="text-[10px] text-gray-500">Дверь откроется после торгов</span>
+                        <span class="text-[10px] sm:text-[11px] text-gray-400 uppercase tracking-wider font-bold">Ход аукциона</span>
+                        <span class="text-[10px] text-purple-300/75">Дверь откроется после торгов</span>
                     </div>
                     <div class="relative">
                         <div id="auction-feed" class="bg-obsidian border border-white/[0.07] rounded-xl p-2 sm:p-2.5 h-[105px] sm:h-[145px] overflow-y-auto space-y-1 text-[11px] sm:text-xs"></div>
-                        <div id="join-auction-overlay" class="hidden absolute inset-0 bg-obsidian/90 backdrop-blur-[2px] border border-amber-500/35 rounded-xl flex flex-col items-center justify-center p-3 text-center z-10">
-                            <p class="text-[11px] text-gray-300 mb-2">Аукционист готов открыть первый бокс</p>
-                            <button id="btn-join-auction" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-[#0b0c0e] font-extrabold text-xs uppercase tracking-wider shadow-lg transition">
+                        <div id="join-auction-overlay" class="hidden absolute inset-0 bg-obsidian/92 backdrop-blur-[2px] border border-purple-500/45 rounded-xl flex flex-col items-center justify-center p-3 text-center z-10">
+                            <p id="join-auction-prompt" class="text-[11px] text-purple-200 mb-2">Аукционист готов открыть бокс</p>
+                            <button id="btn-join-auction" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 active:scale-95 text-white font-extrabold text-xs uppercase tracking-wider shadow-[0_0_22px_rgba(168,85,247,0.45)] transition">
                                 🔨 Вступить в торги
                             </button>
                         </div>
@@ -449,21 +447,21 @@
 
                 <div class="mt-2.5 pt-2.5 border-t border-white/[0.08]">
                     <div class="grid grid-cols-3 gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
-                        <button data-inc="25" class="bid-btn py-2.5 sm:py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel active:scale-95 border border-white/10 font-mono text-xs sm:text-sm font-bold text-white transition">
+                        <button data-inc="25" class="bid-btn py-2.5 sm:py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel active:scale-95 border border-purple-400/25 font-mono text-xs sm:text-sm font-extrabold text-white transition">
                             +$25
                         </button>
-                        <button data-inc="50" class="bid-btn py-2.5 sm:py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel active:scale-95 border border-white/10 font-mono text-xs sm:text-sm font-bold text-white transition">
+                        <button data-inc="50" class="bid-btn py-2.5 sm:py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel active:scale-95 border border-purple-400/25 font-mono text-xs sm:text-sm font-extrabold text-white transition">
                             +$50
                         </button>
-                        <button data-inc="150" class="bid-btn py-2.5 sm:py-2.5 px-2 rounded-xl bg-slatebox hover:bg-steel active:scale-95 border border-white/10 font-mono text-xs sm:text-sm font-bold text-amber-300 transition">
+                        <button data-inc="150" class="bid-btn py-2.5 sm:py-2.5 px-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 active:scale-95 border border-purple-400/45 font-mono text-xs sm:text-sm font-extrabold text-purple-200 transition">
                             +$150
                         </button>
                     </div>
                     <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
-                        <button id="btn-all-in" class="py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 border border-amber-500/40 text-amber-300 font-semibold text-xs sm:text-sm transition">
+                        <button id="btn-all-in" class="py-2.5 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 active:scale-95 border border-purple-400/50 text-white font-extrabold text-xs sm:text-sm shadow-[0_0_18px_rgba(168,85,247,0.35)] transition">
                             Ва-банк
                         </button>
-                        <button id="btn-pass" class="py-2.5 px-3 rounded-xl bg-obsidian hover:bg-red-950/40 active:scale-95 border border-white/10 hover:border-red-500/40 text-gray-300 hover:text-red-300 font-semibold text-xs sm:text-sm transition">
+                        <button id="btn-pass" class="py-2.5 px-3 rounded-xl bg-obsidian hover:bg-red-950/40 active:scale-95 border border-white/10 hover:border-red-500/40 text-gray-300 hover:text-red-300 font-bold text-xs sm:text-sm transition">
                             Пас (выйти)
                         </button>
                     </div>
@@ -474,16 +472,16 @@
             <div id="panel-unpack" class="hidden bg-charcoal border border-white/[0.08] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between shadow-xl">
                 <div>
                     <div class="flex items-center justify-between mb-2.5">
-                        <h2 class="text-sm sm:text-base font-bold text-white">Распаковка находок</h2>
-                        <span id="unpack-paid-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-obsidian border border-white/10 text-gray-300">Ставка: $300</span>
+                        <h2 class="text-sm sm:text-base font-extrabold text-white">Распаковка находок</h2>
+                        <span id="unpack-paid-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-obsidian border border-purple-400/30 text-purple-200">Ставка: $300</span>
                     </div>
 
-                    <div id="seal-gate-box" class="bg-obsidian border border-amber-500/35 rounded-xl p-3.5 mb-3 text-center">
-                        <div class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto mb-1.5 text-amber-300 text-base">
+                    <div id="seal-gate-box" class="bg-obsidian border border-purple-500/40 rounded-xl p-3.5 mb-3 text-center">
+                        <div class="w-9 h-9 rounded-full bg-purple-500/20 border border-purple-400/40 flex items-center justify-center mx-auto mb-1.5 text-purple-300 text-base">
                             🔒
                         </div>
-                        <p class="text-xs sm:text-sm text-gray-200 font-semibold mb-1">Бокс ваш! Ворота всё ещё опечатаны</p>
-                        <p class="text-[11px] text-amber-300/90">Нажмите на светящуюся ручку внизу ворот слева, чтобы открыть гараж.</p>
+                        <p class="text-xs sm:text-sm text-gray-200 font-bold mb-1">Бокс ваш! Ворота всё ещё опечатаны</p>
+                        <p class="text-[11px] text-purple-300">Нажмите на светящуюся фиолетовую ручку внизу ворот слева, чтобы открыть гараж.</p>
                     </div>
 
                     <div id="revealed-items-list" class="space-y-2 max-h-[290px] sm:max-h-[340px] overflow-y-auto pr-1"></div>
@@ -493,15 +491,15 @@
                     <div class="bg-obsidian rounded-xl p-2.5 border border-white/[0.07] flex items-center justify-between">
                         <div>
                             <div class="text-[10px] text-gray-400">Оценка вскрытых вещей</div>
-                            <div id="unpack-total-value" class="font-mono text-base sm:text-lg font-bold text-white">$0</div>
+                            <div id="unpack-total-value" class="font-mono text-base sm:text-lg font-extrabold text-white">$0</div>
                         </div>
                         <div class="text-right">
                             <div class="text-[10px] text-gray-400">Чистая прибыль</div>
-                            <div id="unpack-net-profit" class="font-mono text-base sm:text-lg font-bold text-gray-400">$0</div>
+                            <div id="unpack-net-profit" class="font-mono text-base sm:text-lg font-extrabold text-gray-400">$0</div>
                         </div>
                     </div>
 
-                    <button id="btn-sell-all" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-[#0b0c0e] font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/10">
+                    <button id="btn-sell-all" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-[#0b0c0e] font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/15">
                         Продать находки и перейти дальше
                     </button>
                 </div>
@@ -512,21 +510,21 @@
                 <div class="space-y-3">
                     <div class="bg-obsidian border border-white/[0.08] rounded-xl p-3.5">
                         <div class="text-[11px] text-gray-400 mb-0.5">Лот ушёл конкуренту</div>
-                        <div id="lost-winner-text" class="text-sm sm:text-base font-bold text-white">Виктор забрал бокс за $450</div>
+                        <div id="lost-winner-text" class="text-sm sm:text-base font-extrabold text-white">Виктор забрал бокс за $450</div>
                     </div>
 
                     <div id="peek-result-box" class="hidden bg-obsidian/70 border border-white/[0.07] rounded-xl p-3 space-y-1.5">
-                        <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Что было внутри:</div>
+                        <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Что было внутри:</div>
                         <div id="peek-items-list" class="text-xs text-gray-300 space-y-1"></div>
                         <div id="peek-summary-line" class="pt-1.5 border-t border-white/[0.07] font-mono text-xs"></div>
                     </div>
                 </div>
 
                 <div class="mt-4 pt-3 border-t border-white/[0.08] space-y-2">
-                    <button id="btn-peek-lot" class="w-full py-2.5 px-4 rounded-xl bg-slatebox hover:bg-steel border border-white/10 text-gray-200 font-semibold text-xs transition">
+                    <button id="btn-peek-lot" class="w-full py-2.5 px-4 rounded-xl bg-slatebox hover:bg-steel border border-purple-400/25 text-purple-200 font-bold text-xs transition">
                         Подсмотреть содержимое за $25
                     </button>
-                    <button id="btn-next-after-loss" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0b0c0e] font-bold text-xs sm:text-sm transition">
+                    <button id="btn-next-after-loss" class="w-full py-3 px-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs sm:text-sm shadow-[0_0_20px_rgba(168,85,247,0.35)] transition">
                         Переехать к следующему гаражу →
                     </button>
                 </div>
@@ -536,18 +534,18 @@
             <div id="panel-day-summary" class="hidden bg-charcoal border border-white/[0.08] rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xl">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-base font-bold text-white">Улучшения и связи</h2>
-                        <span id="summary-day-label" class="text-xs text-gray-400">Перед Днём 2</span>
+                        <h2 class="text-base font-extrabold text-white">Улучшения и связи</h2>
+                        <span id="summary-day-label" class="text-xs text-purple-300">Перед Днём 2</span>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
                         <div class="bg-obsidian border border-white/[0.07] rounded-xl p-2.5">
                             <div class="text-[10px] text-gray-400">Выиграно боксов</div>
-                            <div id="summary-won-count" class="font-mono text-base font-bold text-white mt-0.5">0 / 3</div>
+                            <div id="summary-won-count" class="font-mono text-base font-extrabold text-white mt-0.5">0 / 3</div>
                         </div>
                         <div class="bg-obsidian border border-white/[0.07] rounded-xl p-2.5">
                             <div class="text-[10px] text-gray-400">Итог дня</div>
-                            <div id="summary-day-profit" class="font-mono text-base font-bold text-emerald-400 mt-0.5">+$0</div>
+                            <div id="summary-day-profit" class="font-mono text-base font-extrabold text-emerald-400 mt-0.5">+$0</div>
                         </div>
                     </div>
 
@@ -555,7 +553,7 @@
                 </div>
 
                 <div class="mt-4 pt-3 border-t border-white/[0.08]">
-                    <button id="btn-start-next-day" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0b0c0e] font-bold text-xs sm:text-sm transition shadow-lg shadow-amber-500/10">
+                    <button id="btn-start-next-day" class="w-full py-3 px-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs sm:text-sm transition shadow-[0_0_22px_rgba(168,85,247,0.4)]">
                         Начать следующий аукционный день →
                     </button>
                 </div>
@@ -566,67 +564,167 @@
 
     <!-- НИЖНЯЯ ПЛАВАЮЩАЯ ПАНЕЛЬ НАВИГАЦИИ С ИКОНКАМИ -->
     <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
-        <div class="bottom-dock border border-white/10 rounded-full px-2.5 py-1.5 shadow-2xl flex items-center justify-between gap-1">
+        <div class="bottom-dock border border-purple-500/25 rounded-full px-2.5 py-1.5 shadow-2xl flex items-center justify-between gap-1">
             <!-- 1. Аукцион -->
-            <button id="nav-btn-auction" title="Аукцион" class="nav-dock-btn active flex-1 h-11 rounded-full bg-white/[0.09] text-amber-400 flex items-center justify-center transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <button id="nav-btn-auction" title="Аукцион" class="nav-dock-btn active flex-1 h-11 rounded-full bg-purple-500/20 text-purple-300 flex items-center justify-center transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 4l13 8-13 8V4z"/>
                 </svg>
             </button>
 
             <!-- 2. Мои Вещи -->
             <button id="nav-btn-items" title="Мои Вещи" class="nav-dock-btn relative flex-1 h-11 rounded-full hover:bg-white/[0.06] text-gray-300 flex items-center justify-center transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16V8z"/>
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
                 </svg>
-                <span id="hud-trophy-count" class="absolute top-1.5 right-3.5 min-w-[16px] h-4 px-1 rounded-full bg-amber-500 text-[#0b0c0e] font-mono text-[10px] font-extrabold flex items-center justify-center">0</span>
+                <span id="hud-trophy-count" class="absolute top-1.5 right-3.5 min-w-[16px] h-4 px-1 rounded-full bg-purple-600 text-white font-mono text-[10px] font-extrabold flex items-center justify-center">0</span>
             </button>
 
-            <!-- 3. Колесо фортуны (заблокировано) -->
-            <button id="nav-btn-soon-1" title="Колесо фортуны (Скоро)" class="nav-dock-btn relative flex-1 h-11 rounded-full opacity-55 text-gray-400 flex items-center justify-center transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9"/>
-                    <circle cx="12" cy="12" r="2.2"/>
-                    <line x1="12" y1="3" x2="12" y2="9.8"/>
-                    <line x1="12" y1="14.2" x2="12" y2="21"/>
-                    <line x1="3" y1="12" x2="9.8" y2="12"/>
-                    <line x1="14.2" y1="12" x2="21" y2="12"/>
-                    <line x1="5.6" y1="5.6" x2="10.4" y2="10.4"/>
-                    <line x1="13.6" y1="13.6" x2="18.4" y2="18.4"/>
+            <!-- 3. Колесо фортуны и Боксы (активная вкладка) -->
+            <button id="nav-btn-wheel" title="Колесо фортуны и Боксы" class="nav-dock-btn relative flex-1 h-11 rounded-full hover:bg-white/[0.06] text-purple-300 flex items-center justify-center transition">
+                <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+                    <polygon points="14,1.5 11.5,5.5 16.5,5.5" fill="#facc15"/>
+                    <circle cx="14" cy="15" r="10.2" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="14" cy="15" r="7.4" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2"/>
+                    <line x1="14" y1="4.8" x2="14" y2="25.2" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="3.8" y1="15" x2="24.2" y2="15" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="6.8" y1="7.8" x2="21.2" y2="22.2" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="21.2" y1="7.8" x2="6.8" y2="22.2" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="14" cy="15" r="3" fill="#171920" stroke="#facc15" stroke-width="1.6"/>
+                    <circle cx="14" cy="15" r="1.1" fill="#fef08a"/>
                 </svg>
-                <span class="absolute top-1.5 right-3.5 text-[10px]">🔒</span>
+                <span id="wheel-free-dot" class="absolute top-1.5 right-3.5 w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
             </button>
 
             <!-- 4. Зарезервированный слот -->
             <button id="nav-btn-soon-2" title="Скоро" class="nav-dock-btn flex-1 h-11 rounded-full hover:bg-white/[0.04] text-gray-500 flex items-center justify-center transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
                     <circle cx="9" cy="7" r="4"/>
                     <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
                 </svg>
             </button>
 
-            <!-- 5. Настройки -->
-            <button id="nav-btn-settings" title="Настройки" class="nav-dock-btn flex-1 h-11 rounded-full hover:bg-white/[0.06] text-gray-300 flex items-center justify-center transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <circle cx="6" cy="12" r="1.5" fill="currentColor"/>
-                    <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-                    <circle cx="18" cy="12" r="1.5" fill="currentColor"/>
+            <!-- 5. Настройки (шестерёнка) -->
+            <button id="nav-btn-settings" title="Настройки" class="nav-dock-btn flex-1 h-11 rounded-full hover:bg-white/[0.06] text-purple-300 flex items-center justify-center transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <circle cx="12" cy="12" r="3"/>
                 </svg>
             </button>
         </div>
     </nav>
 
+    <!-- МОДАЛЬНОЕ ОКНО «КОЛЕСО ФОРТУНЫ И КОНТЕЙНЕРЫ» -->
+    <div id="wheel-overlay" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-charcoal border border-purple-500/30 rounded-2xl max-w-lg w-full max-h-[86vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between border-b border-white/[0.08] px-4 py-3 shrink-0">
+                <div>
+                    <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                        <span>🎡 Колесо фортуны и Боксы</span>
+                    </h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">
+                        Бесплатный спин раз в 30 мин или за <span class="text-yellow-400 font-extrabold">10 ⭐</span>
+                    </p>
+                </div>
+                <button id="wheel-close" class="p-1.5 rounded-lg bg-obsidian hover:bg-slatebox border border-white/10 text-gray-400 hover:text-gray-200 text-xs transition">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-4">
+                <!-- Блок Колеса Фортуны -->
+                <div class="bg-obsidian border border-purple-500/30 rounded-2xl p-4 flex flex-col items-center">
+                    <div class="relative w-56 h-56 sm:w-60 sm:h-60 flex items-center justify-center mb-3">
+                        <!-- Верхний указатель -->
+                        <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                            <svg width="26" height="24" viewBox="0 0 26 24">
+                                <polygon points="13,23 2,3 24,3" fill="#facc15" stroke="#14111c" stroke-width="2"/>
+                            </svg>
+                        </div>
+
+                        <!-- Вращающийся диск колеса (8 секторов по 45°) -->
+                        <div id="fortune-wheel-disk" class="w-full h-full rounded-full border-4 border-purple-400/70 shadow-[0_0_32px_rgba(168,85,247,0.45)] overflow-hidden">
+                            <svg viewBox="0 0 240 240" class="w-full h-full">
+                                <!-- Сектор 0 (0..45°): $500 -->
+                                <path d="M120,120 L120,4 A116,116 0 0,1 202,38 Z" fill="#1e1b4b"/>
+                                <!-- Сектор 1 (45..90°): +120 EXP -->
+                                <path d="M120,120 L202,38 A116,116 0 0,1 236,120 Z" fill="#4c1d95"/>
+                                <!-- Сектор 2 (90..135°): ? (Случайная вещь) -->
+                                <path d="M120,120 L236,120 A116,116 0 0,1 202,202 Z" fill="#701a75"/>
+                                <!-- Сектор 3 (135..180°): $1,500 -->
+                                <path d="M120,120 L202,202 A116,116 0 0,1 120,236 Z" fill="#064e3b"/>
+                                <!-- Сектор 4 (180..225°): +250 EXP -->
+                                <path d="M120,120 L120,236 A116,116 0 0,1 38,202 Z" fill="#3b0764"/>
+                                <!-- Сектор 5 (225..270°): ? (Редкая вещь) -->
+                                <path d="M120,120 L38,202 A116,116 0 0,1 4,120 Z" fill="#581c87"/>
+                                <!-- Сектор 6 (270..315°): $3,500 -->
+                                <path d="M120,120 L4,120 A116,116 0 0,1 38,38 Z" fill="#14532d"/>
+                                <!-- Сектор 7 (315..360°): ⭐ +5 Звёзд -->
+                                <path d="M120,120 L38,38 A116,116 0 0,1 120,4 Z" fill="#713f12"/>
+
+                                <!-- Разделительные линии -->
+                                <g stroke="rgba(255,255,255,0.22)" stroke-width="1.5">
+                                    <line x1="120" y1="4" x2="120" y2="236"/>
+                                    <line x1="4" y1="120" x2="236" y2="120"/>
+                                    <line x1="38" y1="38" x2="202" y2="202"/>
+                                    <line x1="202" y1="38" x2="38" y2="202"/>
+                                </g>
+
+                                <!-- Подписи секторов -->
+                                <g font-family="Inter, sans-serif" font-weight="800" text-anchor="middle">
+                                    <text x="120" y="34" transform="rotate(22.5 120 120)" fill="#34d399" font-size="13">$500</text>
+                                    <text x="120" y="34" transform="rotate(67.5 120 120)" fill="#c4b5fd" font-size="11">+120 EXP</text>
+                                    <text x="120" y="38" transform="rotate(112.5 120 120)" fill="#f0abfc" font-size="22">?</text>
+                                    <text x="120" y="34" transform="rotate(157.5 120 120)" fill="#6ee7b7" font-size="12">$1,500</text>
+                                    <text x="120" y="34" transform="rotate(202.5 120 120)" fill="#ddd6fe" font-size="11">+250 EXP</text>
+                                    <text x="120" y="38" transform="rotate(247.5 120 120)" fill="#facc15" font-size="22">?</text>
+                                    <text x="120" y="34" transform="rotate(292.5 120 120)" fill="#34d399" font-size="12">$3,500</text>
+                                    <text x="120" y="34" transform="rotate(337.5 120 120)" fill="#facc15" font-size="12">⭐ +5</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Центральная кнопка-ось колеса -->
+                        <div class="absolute w-12 h-12 rounded-full bg-charcoal border-2 border-yellow-400 shadow-lg flex items-center justify-center text-yellow-400 font-extrabold text-xs z-10">
+                            SPIN
+                        </div>
+                    </div>
+
+                    <div id="wheel-last-prize" class="hidden w-full mb-2.5 px-3 py-2 rounded-xl bg-purple-600/20 border border-purple-400/40 text-center text-xs text-purple-100"></div>
+
+                    <div class="w-full grid grid-cols-2 gap-2">
+                        <button id="btn-spin-free" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-[#0b0c0e] font-extrabold text-xs transition shadow-lg">
+                            Бесплатно
+                        </button>
+                        <button id="btn-spin-stars" class="py-2.5 px-3 rounded-xl bg-yellow-400/20 hover:bg-yellow-400/30 active:scale-95 border border-yellow-400/50 text-yellow-300 font-extrabold text-xs transition">
+                            Крутить за 10 ⭐
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Контейнеры (4 бокса по нарастающей) -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-purple-300">📦 Контейнеры (Боксы)</span>
+                        <span class="text-[10px] text-gray-400">Награда сразу в «Мои Вещи»</span>
+                    </div>
+                    <div id="lootboxes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- МОДАЛЬНОЕ ОКНО «БАНК» (ВКЛАД ПОД ПРОЦЕНТ И КРЕДИТ) -->
     <div id="bank-overlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-charcoal border border-white/10 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+        <div class="bg-charcoal border border-purple-500/25 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
                 <div>
-                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <h3 class="text-base font-extrabold text-white flex items-center gap-2">
                         <span>🏦 Складской Банк</span>
                     </h3>
-                    <p class="text-[11px] text-gray-400 mt-0.5">Наличный баланс: <span id="bank-cash-val" class="font-mono font-bold text-emerald-400">$2,500</span></p>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Наличный баланс: <span id="bank-cash-val" class="font-mono font-extrabold text-emerald-400">$2,500</span></p>
                 </div>
                 <button id="bank-close" class="p-1.5 rounded-lg bg-obsidian hover:bg-slatebox border border-white/10 text-gray-400 hover:text-gray-200 text-xs transition">
                     ✕
@@ -637,50 +735,50 @@
             <div class="bg-obsidian border border-emerald-500/25 rounded-xl p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between">
                     <div>
-                        <span class="text-xs font-bold text-emerald-400">📈 Накопительный вклад</span>
+                        <span class="text-xs font-extrabold text-emerald-400">📈 Накопительный вклад</span>
                         <p class="text-[11px] text-gray-400">Начисляет <b class="text-emerald-300">+1.5%</b> в конце каждого дня</p>
                     </div>
                     <div class="text-right">
                         <div class="text-[10px] text-gray-500">На вкладе</div>
-                        <div id="bank-deposit-val" class="font-mono text-sm font-bold text-white">$0</div>
+                        <div id="bank-deposit-val" class="font-mono text-sm font-extrabold text-white">$0</div>
                     </div>
                 </div>
                 <div class="grid grid-cols-3 gap-1.5 pt-1">
-                    <button id="btn-deposit-250" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-bold transition">
+                    <button id="btn-deposit-250" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-extrabold transition">
                         +$250
                     </button>
-                    <button id="btn-deposit-1000" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-bold transition">
+                    <button id="btn-deposit-1000" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-extrabold transition">
                         +$1,000
                     </button>
-                    <button id="btn-withdraw-all" class="py-2 px-2 rounded-lg bg-charcoal hover:bg-slatebox border border-white/10 text-gray-200 text-[11px] font-semibold transition">
+                    <button id="btn-withdraw-all" class="py-2 px-2 rounded-lg bg-charcoal hover:bg-slatebox border border-white/10 text-gray-200 text-[11px] font-bold transition">
                         Снять всё
                     </button>
                 </div>
             </div>
 
             <!-- Секция 2: Экспресс-кредит -->
-            <div class="bg-obsidian border border-amber-500/25 rounded-xl p-3.5 space-y-2.5">
+            <div class="bg-obsidian border border-purple-500/30 rounded-xl p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between">
                     <div>
-                        <span class="text-xs font-bold text-amber-400">💳 Экспресс-кредит</span>
+                        <span class="text-xs font-extrabold text-purple-300">💳 Экспресс-кредит</span>
                         <p class="text-[11px] text-gray-400">Лимит: <b class="text-gray-200">$1,500</b> • Комиссия 12%</p>
                     </div>
                     <div class="text-right">
                         <div class="text-[10px] text-gray-500">Текущий долг</div>
-                        <div id="bank-debt-val" class="font-mono text-sm font-bold text-red-400">$0</div>
+                        <div id="bank-debt-val" class="font-mono text-sm font-extrabold text-red-400">$0</div>
                     </div>
                 </div>
                 <p class="text-[10px] text-gray-500 leading-snug">
                     В конце дня автоматически удерживается 25% от долга (или можно погасить досрочно в любой момент).
                 </p>
                 <div class="grid grid-cols-3 gap-1.5 pt-1">
-                    <button id="btn-loan-500" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-amber-500/35 text-amber-300 font-mono text-[11px] font-bold transition">
+                    <button id="btn-loan-500" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-purple-400/40 text-purple-200 font-mono text-[11px] font-extrabold transition">
                         Взять $500
                     </button>
-                    <button id="btn-loan-1000" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-amber-500/35 text-amber-300 font-mono text-[11px] font-bold transition">
+                    <button id="btn-loan-1000" class="py-2 px-2 rounded-lg bg-slatebox hover:bg-steel border border-purple-400/40 text-purple-200 font-mono text-[11px] font-extrabold transition">
                         Взять $1,000
                     </button>
-                    <button id="btn-repay-debt" class="py-2 px-2 rounded-lg bg-charcoal hover:bg-slatebox border border-white/10 text-gray-200 text-[11px] font-semibold transition">
+                    <button id="btn-repay-debt" class="py-2 px-2 rounded-lg bg-charcoal hover:bg-slatebox border border-white/10 text-gray-200 text-[11px] font-bold transition">
                         Погасить
                     </button>
                 </div>
@@ -690,12 +788,12 @@
 
     <!-- МОДАЛЬНОЕ ОКНО «МОИ ВЕЩИ» -->
     <div id="trophy-overlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-charcoal border border-white/10 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
+        <div class="bg-charcoal border border-purple-500/25 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
                 <div>
-                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <h3 class="text-base font-extrabold text-white flex items-center gap-2">
                         <span>📦 Мои Вещи</span>
-                        <span id="trophy-bonus-pill" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">+0% XP</span>
+                        <span id="trophy-bonus-pill" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200 border border-purple-400/35">+0% XP</span>
                     </h3>
                     <p class="text-[11px] text-gray-400 mt-0.5">Каждая вещь даёт +5% XP. Можно улучшать за деньги или продать</p>
                 </div>
@@ -710,9 +808,9 @@
 
     <!-- МОДАЛЬНОЕ ОКНО НАСТРОЕК -->
     <div id="settings-overlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-charcoal border border-white/10 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+        <div class="bg-charcoal border border-purple-500/25 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <h3 class="text-base font-bold text-white">Настройки</h3>
+                <h3 class="text-base font-extrabold text-white">Настройки</h3>
                 <button id="settings-close" class="p-1.5 rounded-lg bg-obsidian hover:bg-slatebox border border-white/10 text-gray-400 hover:text-gray-200 text-xs transition">
                     ✕
                 </button>
@@ -720,44 +818,32 @@
 
             <div class="bg-obsidian border border-white/[0.07] rounded-xl p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-gray-200">Звуковые эффекты</span>
-                    <button id="settings-sound-toggle" class="px-3 py-1 rounded-lg bg-slatebox hover:bg-steel border border-white/10 text-xs font-semibold text-amber-300 transition">
+                    <span class="text-xs font-bold text-gray-200">Звуковые эффекты</span>
+                    <button id="settings-sound-toggle" class="px-3 py-1 rounded-lg bg-slatebox hover:bg-steel border border-purple-400/30 text-xs font-bold text-purple-200 transition">
                         Звук: Вкл
                     </button>
                 </div>
                 <div id="volume-slider-row" class="flex items-center gap-3 pt-1">
                     <span class="text-[11px] text-gray-400">Громкость</span>
-                    <input id="settings-volume-range" type="range" min="0" max="100" value="70" class="flex-1 accent-amber-400 h-1.5 bg-slatebox rounded-lg cursor-pointer">
+                    <input id="settings-volume-range" type="range" min="0" max="100" value="70" class="flex-1 accent-purple-500 h-1.5 bg-slatebox rounded-lg cursor-pointer">
                     <span id="settings-volume-val" class="font-mono text-xs text-gray-300 w-9 text-right">70%</span>
                 </div>
             </div>
 
             <div class="bg-obsidian border border-white/[0.07] rounded-xl p-3.5 space-y-2">
-                <span class="text-xs font-semibold text-gray-200 block">Темы оформления</span>
+                <span class="text-xs font-bold text-gray-200 block">Темы оформления</span>
                 <div class="grid grid-cols-2 gap-2">
-                    <button id="theme-dark-btn" class="py-2 px-3 rounded-lg border text-xs font-semibold transition">
+                    <button id="theme-dark-btn" class="py-2 px-3 rounded-lg border text-xs font-bold transition">
                         Чёрный глянец
                     </button>
-                    <button id="theme-gta6-btn" class="py-2 px-3 rounded-lg border text-xs font-semibold transition">
-                        GTA 6 Neon
-                    </button>
-                </div>
-            </div>
-
-            <div class="bg-obsidian border border-white/[0.07] rounded-xl p-3.5 space-y-2">
-                <span class="text-xs font-semibold text-gray-200 block">Шрифты</span>
-                <div class="grid grid-cols-2 gap-2">
-                    <button id="font-normal-btn" class="py-2 px-3 rounded-lg border text-xs font-semibold transition">
-                        Стандартный
-                    </button>
-                    <button id="font-bold-btn" class="py-2 px-3 rounded-lg border text-xs font-semibold transition">
-                        Жирный шрифт
+                    <button id="theme-gta6-btn" class="py-2 px-3 rounded-lg border text-xs font-bold transition">
+                        GTA 6 🌴
                     </button>
                 </div>
             </div>
 
             <div class="pt-2 border-t border-white/[0.08]">
-                <button id="settings-reset-btn" class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-red-950/30 border border-red-500/30 text-red-500 font-bold text-xs uppercase tracking-wider transition">
+                <button id="settings-reset-btn" class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-red-950/30 border border-red-500/30 text-red-500 font-extrabold text-xs uppercase tracking-wider transition">
                     СБРОСИТЬ ПРОГРЕСС
                 </button>
             </div>
@@ -767,15 +853,15 @@
     <!-- КАСТОМНОЕ МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ СБРОСА -->
     <div id="confirm-overlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
         <div class="bg-charcoal border border-white/10 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
-            <h3 class="text-base font-bold text-white">Сбросить прогресс?</h3>
+            <h3 class="text-base font-extrabold text-white">Сбросить прогресс?</h3>
             <p class="text-xs text-gray-400 leading-relaxed">
                 Весь ваш капитал, вклад, уровень, вещи и улучшения будут сброшены к начальным значениям.
             </p>
             <div class="grid grid-cols-2 gap-2 pt-1">
-                <button id="confirm-cancel" class="py-2 px-3 rounded-xl bg-slatebox hover:bg-steel text-gray-200 text-xs font-semibold transition">
+                <button id="confirm-cancel" class="py-2 px-3 rounded-xl bg-slatebox hover:bg-steel text-gray-200 text-xs font-bold transition">
                     Отмена
                 </button>
-                <button id="confirm-ok" class="py-2 px-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">
+                <button id="confirm-ok" class="py-2 px-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition">
                     Сбросить
                 </button>
             </div>
@@ -907,7 +993,7 @@
             trash: { label: 'Хлам', color: 'text-gray-400', border: 'border-white/10', xp: 15 },
             common: { label: 'Обычное', color: 'text-sky-400', border: 'border-sky-500/30', xp: 25 },
             rare: { label: 'Редкое', color: 'text-purple-400', border: 'border-purple-500/35', xp: 45 },
-            antique: { label: 'Коллекционное', color: 'text-amber-400', border: 'border-amber-500/40', xp: 75 },
+            antique: { label: 'Коллекционное', color: 'text-fuchsia-300', border: 'border-fuchsia-500/40', xp: 75 },
             legendary: { label: 'Легендарное', color: 'text-emerald-400', border: 'border-emerald-500/45', xp: 130 }
         };
 
@@ -938,7 +1024,7 @@
             { id: 'frn_fridge_broken', tier: 'starter', category: 'furniture', shape: 'retro_fridge', colorVariant: 'mint', name: 'Нерабочий мятный ретро-холодильник 60-х', rarity: 'trash', baseValue: 85, appraisable: false, repairable: { cost: 110, newName: 'Отреставрированный мятный холодильник Smeg', newRarity: 'rare', newValue: 510 } },
             { id: 'frn_fridge_red', tier: 'pro', category: 'furniture', shape: 'retro_fridge', colorVariant: 'red', name: 'Красный винтажный холодильник Smeg FAB28', rarity: 'antique', baseValue: 820, appraisable: false },
             { id: 'frn_mini_fridge', tier: 'starter', category: 'furniture', shape: 'mini_fridge', colorVariant: 'black', name: 'Чёрный мини-холодильник для напитков', rarity: 'common', baseValue: 165, appraisable: false },
-            { id: 'frn_lamp', tier: 'starter', category: 'furniture', shape: 'floor_lamp', colorVariant: 'amber', name: 'Латунный торшер с янтарным абажуром', rarity: 'rare', baseValue: 310, appraisable: false },
+            { id: 'frn_lamp', tier: 'starter', category: 'furniture', shape: 'floor_lamp', colorVariant: 'purple', name: 'Латунный торшер с фиолетовым абажуром', rarity: 'rare', baseValue: 310, appraisable: false },
             { id: 'frn_chair_torn', tier: 'starter', category: 'furniture', shape: 'armchair', colorVariant: 'brown', name: 'Ободранное коричневое кожаное кресло', rarity: 'trash', baseValue: 75, appraisable: false, repairable: { cost: 95, newName: 'Коричневое кресло Eames после перетяжки', newRarity: 'rare', newValue: 450 } },
             { id: 'frn_shelf', tier: 'starter', category: 'furniture', shape: 'bookshelf', colorVariant: 'wood', name: 'Деревянный стеллаж с подборкой винила', rarity: 'rare', baseValue: 350, appraisable: true },
             { id: 'frn_dresser', tier: 'pro', category: 'furniture', shape: 'dresser', colorVariant: 'oak', name: 'Антикварный дубовый комод с латунными ручками', rarity: 'antique', baseValue: 940, appraisable: true },
@@ -959,6 +1045,90 @@
             { id: 'str_guitar', tier: 'starter', category: 'storage', shape: 'guitar_case', colorVariant: 'brown', name: 'Электрогитара Fender Stratocaster в кофре', rarity: 'antique', baseValue: 540, appraisable: true },
             { id: 'str_vase', tier: 'starter', category: 'storage', shape: 'fragile_box', colorVariant: 'red_tag', name: 'Фарфоровый сервиз в ящике со стикером FRAGILE', rarity: 'rare', baseValue: 320, appraisable: true },
             { id: 'str_safe_pro', tier: 'pro', category: 'storage', shape: 'safe_box', colorVariant: 'steel', name: 'Тяжёлый стальной сейф с кодовым замком', rarity: 'legendary', baseValue: 1950, appraisable: true }
+        ];
+
+        // 4 КОНТЕЙНЕРА (БОКСА) ВО ВКЛАДКЕ КОЛЕСА ФОРТУНЫ
+        const LOOT_BOXES_CATALOG = [
+            {
+                id: 'box_poor',
+                name: 'Стартовый бокс',
+                badge: 'Бюджетный',
+                currency: 'cash',
+                cost: 5000,
+                minVal: 2200,
+                maxVal: 6400,
+                rarity: 'common',
+                borderClass: 'border-white/15',
+                badgeClass: 'text-gray-300 bg-slatebox',
+                btnClass: 'bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-400/45 text-emerald-300',
+                pool: [
+                    'Отреставрированный холодильник Smeg [Экспорт]',
+                    'Студийные наушники Sennheiser HD 600',
+                    'Кожаная косуха Schott NYC',
+                    'Игровой ПК с подсветкой RGB',
+                    'Видеокарта GTX 1080 Ti OC'
+                ]
+            },
+            {
+                id: 'box_rare',
+                name: 'Редкий бокс',
+                badge: 'Редкое',
+                currency: 'stars',
+                cost: 3,
+                minVal: 3000,
+                maxVal: 8000,
+                rarity: 'rare',
+                borderClass: 'border-purple-400/45',
+                badgeClass: 'text-purple-200 bg-purple-500/20',
+                btnClass: 'bg-yellow-400/20 hover:bg-yellow-400/30 border-yellow-400/50 text-yellow-300',
+                pool: [
+                    'Nike SB Dunk Low Classic [Лимитка]',
+                    'Мотошлем Shoei X-Fourteen',
+                    'Графический дисплей Wacom Cintiq',
+                    'Электрогитара Fender Stratocaster USA',
+                    'Титановый выхлоп Akrapovic'
+                ]
+            },
+            {
+                id: 'box_antique',
+                name: 'Коллекционный бокс',
+                badge: 'Элитный',
+                currency: 'stars',
+                cost: 5,
+                minVal: 8500,
+                maxVal: 18500,
+                rarity: 'antique',
+                borderClass: 'border-fuchsia-400/50',
+                badgeClass: 'text-fuchsia-200 bg-fuchsia-500/20',
+                btnClass: 'bg-yellow-400/20 hover:bg-yellow-400/30 border-yellow-400/50 text-yellow-300',
+                pool: [
+                    'Золотые очки Cartier Santos',
+                    'Кованый комплект дисков BBS RS',
+                    'Антикварный комод XIX века',
+                    'Adidas Yeezy Boost 350 Pirate Black [Deadstock]',
+                    'Винтажный Smeg FAB28 Gold Edition'
+                ]
+            },
+            {
+                id: 'box_legendary',
+                name: 'Легендарный бокс',
+                badge: 'VIP Джекпот',
+                currency: 'stars',
+                cost: 10,
+                minVal: 19000,
+                maxVal: 45000,
+                rarity: 'legendary',
+                borderClass: 'border-yellow-400/60',
+                badgeClass: 'text-yellow-300 bg-yellow-400/20',
+                btnClass: 'bg-yellow-400/25 hover:bg-yellow-400/35 border-yellow-400/65 text-yellow-300',
+                pool: [
+                    'Air Jordan 1 High Chicago 1985 [Оригинал]',
+                    'Дальномерная камера Leica M3 Collector',
+                    'Хронограф Omega Seamaster 007 Edition',
+                    'Твин-турбо двигатель V8 Crate',
+                    'Бронированный сейф с золотыми слитками'
+                ]
+            }
         ];
 
         const LOT_SCENARIOS = [
@@ -1081,6 +1251,9 @@
         function defaultState() {
             return {
                 balance: 2500,
+                stars: 5,
+                lastFreeSpinAt: 0,
+                winStreak: 0,
                 bankDeposit: 0,
                 bankDebt: 0,
                 day: 1,
@@ -1099,8 +1272,7 @@
                 settings: {
                     soundEnabled: true,
                     volume: 70,
-                    theme: 'dark',
-                    boldFont: false
+                    theme: 'dark'
                 }
             };
         }
@@ -1114,6 +1286,9 @@
                 return {
                     ...base,
                     ...parsed,
+                    stars: parsed.stars !== undefined ? Number(parsed.stars) : 5,
+                    lastFreeSpinAt: Number(parsed.lastFreeSpinAt) || 0,
+                    winStreak: Number(parsed.winStreak) || 0,
                     bankDeposit: Number(parsed.bankDeposit) || 0,
                     bankDebt: Number(parsed.bankDebt) || 0,
                     trophies: Array.isArray(parsed.trophies) ? parsed.trophies : [],
@@ -1135,7 +1310,9 @@
         let dayLots = [];
         let hotCategoryKey = 'sneakers';
         let currentPhase = 'auction';
-        let firstEntryAwaitingJoin = true;
+        let awaitingJoinAuction = true;
+        let wheelSpinning = false;
+        let currentWheelRotation = 0;
 
         let auctionState = {
             currentBid: 100,
@@ -1155,13 +1332,6 @@
             return '$' + Math.round(val).toLocaleString('en-US');
         }
 
-        /**
-         * Ступенчатая оценка уровня торгов и лута:
-         * 0 = базовый старт новичков
-         * 1 = LVL 5+ при балансе < $5,000 (мягкий подъём с лимитом до ~$2,500)
-         * 2 = баланс >= $5,000 (включая LVL 3 с $5k+) или LVL 5+ с $5k+
-         * 3+ = дальнейший рост по мере прокачки уровня и капитала
-         */
         function getMarketTier() {
             const lvl = gameState.level;
             const bal = gameState.balance;
@@ -1189,12 +1359,10 @@
             }
 
             if (tier === 1) {
-                // 5+ уровень, но баланс до $5,000: подъём ставок с потолком до ~$2,500
                 const baseCap = 1550 + agg * 680 + Math.random() * 270;
                 return Math.min(2500, Math.round(baseCap / 50) * 50);
             }
 
-            // Баланс >= $5,000 (даже на 3 уровне) или высокий прогресс: высокие ставки и дальнейший рост
             const highBase = 2600 + (tier - 2) * 1450 + agg * 950 + Math.random() * 550;
             return Math.round(highBase / 50) * 50;
         }
@@ -1216,7 +1384,10 @@
         }
 
         function getSaleBonusMultiplier() {
-            return 1 + gameState.upgrades.guide * 0.10;
+            const guideBonus = gameState.upgrades.guide * 0.12;
+            const streakBonus = Math.min(0.25, (gameState.winStreak || 0) * 0.05);
+            const tierBonus = getMarketTier() >= 2 ? (getMarketTier() - 1) * 0.15 : 0;
+            return 1 + guideBonus + streakBonus + tierBonus;
         }
 
         function addPlayerXP(baseAmount) {
@@ -1229,8 +1400,9 @@
             while (gameState.xp >= needed) {
                 gameState.xp -= needed;
                 gameState.level += 1;
+                gameState.stars += 2;
                 needed = getXpForNextLevel(gameState.level);
-                showToast(`🎉 Новый уровень: LVL ${gameState.level}!`, 'success');
+                showToast(`🎉 Новый уровень LVL ${gameState.level}! Награда: +2 ⭐`, 'success');
             }
             updateHUD();
             saveGame();
@@ -1247,7 +1419,6 @@
             document.body.classList.remove('theme-light');
             document.body.classList.toggle('theme-dark', s.theme === 'dark');
             document.body.classList.toggle('theme-gta6', s.theme === 'gta6');
-            document.body.classList.toggle('font-bold-mode', !!s.boldFont);
 
             const sndToggle = document.getElementById('settings-sound-toggle');
             const volRange = document.getElementById('settings-volume-range');
@@ -1260,22 +1431,11 @@
             const gtaBtn = document.getElementById('theme-gta6-btn');
             if (darkBtn && gtaBtn) {
                 darkBtn.className = s.theme === 'dark'
-                    ? 'py-2 px-3 rounded-lg border border-amber-500/50 bg-amber-500/15 text-amber-300 text-xs font-bold transition'
-                    : 'py-2 px-3 rounded-lg border border-white/10 bg-slatebox text-gray-400 text-xs font-semibold transition';
+                    ? 'py-2 px-3 rounded-lg border border-purple-400/60 bg-purple-600/25 text-purple-100 text-xs font-extrabold transition'
+                    : 'py-2 px-3 rounded-lg border border-white/10 bg-slatebox text-gray-400 text-xs font-bold transition';
                 gtaBtn.className = s.theme === 'gta6'
-                    ? 'py-2 px-3 rounded-lg border border-fuchsia-400/60 bg-fuchsia-500/20 text-fuchsia-200 text-xs font-bold transition'
-                    : 'py-2 px-3 rounded-lg border border-white/10 bg-slatebox text-gray-400 text-xs font-semibold transition';
-            }
-
-            const normFontBtn = document.getElementById('font-normal-btn');
-            const boldFontBtn = document.getElementById('font-bold-btn');
-            if (normFontBtn && boldFontBtn) {
-                normFontBtn.className = !s.boldFont
-                    ? 'py-2 px-3 rounded-lg border border-amber-500/50 bg-amber-500/15 text-amber-300 text-xs font-bold transition'
-                    : 'py-2 px-3 rounded-lg border border-white/10 bg-slatebox text-gray-400 text-xs font-semibold transition';
-                boldFontBtn.className = s.boldFont
-                    ? 'py-2 px-3 rounded-lg border border-amber-500/50 bg-amber-500/15 text-amber-300 text-xs font-bold transition'
-                    : 'py-2 px-3 rounded-lg border border-white/10 bg-slatebox text-gray-400 text-xs font-semibold transition';
+                    ? 'py-2 px-3 rounded-lg border border-fuchsia-400/70 bg-fuchsia-600/25 text-fuchsia-100 text-xs font-extrabold transition'
+                    : 'py-2 px-3 rounded-lg border border-white/10 bg-slatebox text-gray-400 text-xs font-bold transition';
             }
         }
 
@@ -1283,11 +1443,18 @@
             document.getElementById('hud-day').textContent = gameState.day;
             document.getElementById('hud-lot-progress').textContent = `${Math.min(gameState.lotIndex + 1, getLotsPerDay())}/${getLotsPerDay()}`;
             document.getElementById('hud-balance').textContent = formatMoney(gameState.balance);
+            const starsEl = document.getElementById('hud-stars');
+            if (starsEl) starsEl.textContent = gameState.stars;
             document.getElementById('hud-level').textContent = `LVL ${gameState.level}`;
 
             const bankDot = document.getElementById('hud-bank-dot');
             if (bankDot) {
                 bankDot.classList.toggle('hidden', gameState.bankDeposit <= 0 && gameState.bankDebt <= 0);
+            }
+
+            const freeDot = document.getElementById('wheel-free-dot');
+            if (freeDot) {
+                freeDot.classList.toggle('hidden', getFreeSpinRemainingMs() > 0);
             }
 
             const needed = getXpForNextLevel(gameState.level);
@@ -1298,13 +1465,13 @@
             const leagueBadge = document.getElementById('hud-league-badge');
             if (tier >= 2) {
                 leagueBadge.textContent = `★ Профи-лига (Т.${tier})`;
-                leagueBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 border border-amber-500/40 text-amber-300 shrink-0';
+                leagueBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-600/25 border border-purple-400/50 text-purple-200 shrink-0';
             } else if (tier === 1) {
                 leagueBadge.textContent = 'Лига LVL 5 (лимит $2.5k)';
-                leagueBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-500/15 border border-purple-400/35 text-purple-300 shrink-0';
+                leagueBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 border border-purple-400/35 text-purple-300 shrink-0';
             } else {
                 leagueBadge.textContent = 'Лига новичков';
-                leagueBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/10 border border-sky-500/30 text-sky-300 shrink-0';
+                leagueBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 border border-purple-400/35 text-purple-200 shrink-0';
             }
 
             const vipBadge = document.getElementById('vip-day-badge');
@@ -1358,11 +1525,11 @@
             const container = document.getElementById('toast-container');
             const el = document.createElement('div');
             const colors = {
-                info: 'bg-charcoal border-white/15 text-gray-100',
+                info: 'bg-charcoal border-purple-400/35 text-purple-100',
                 success: 'bg-charcoal border-emerald-500/50 text-emerald-300',
                 error: 'bg-charcoal border-red-500/50 text-red-300'
             };
-            el.className = `px-3.5 py-2.5 rounded-xl border ${colors[type] || colors.info} shadow-xl text-xs font-semibold max-w-xs transition-all duration-300`;
+            el.className = `px-3.5 py-2.5 rounded-xl border ${colors[type] || colors.info} shadow-xl text-xs font-bold max-w-xs transition-all duration-300`;
             el.textContent = message;
             container.appendChild(el);
             setTimeout(() => {
@@ -1421,9 +1588,9 @@
                     const isWallEligible = (tpl.shape === 'duffel_bag' || tpl.shape === 'garment_bag') && wallIdx < wallSlots.length;
                     const isWallMounted = isWallEligible;
                     const assignedSlot = isWallMounted ? wallSlots[wallIdx++] : layout[floorIdx++ % layout.length];
-
-                    const variance = 0.92 + Math.random() * 0.24;
-                    const finalVal = Math.max(15, Math.round((tpl.baseValue * variance) / 5) * 5);
+                    const variance = 0.95 + Math.random() * 0.28;
+                    const tierScale = getMarketTier() >= 2 ? (1 + (getMarketTier() - 1) * 0.22) : 1;
+                    const finalVal = Math.max(20, Math.round((tpl.baseValue * variance * tierScale) / 5) * 5);
 
                     items.push({
                         uid: `lot_${i}_item_${idx}`,
@@ -1474,7 +1641,7 @@
 
             const itemsSVG = lot ? lot.items.map(item => `
                 <g class="loot-hotspot" data-lot-idx="${lot.index}" data-item-uid="${item.uid}" transform="translate(${item.slot.x}, ${item.slot.y}) scale(${item.slot.scale})">
-                    <circle class="hover-ring" cx="0" cy="0" r="32" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <circle class="hover-ring" cx="0" cy="0" r="32" fill="none" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="3 3"/>
                     ${getCompactShapeSVG(item.shape, item.revealed, item.rarity, item.isWallMounted, item.colorVariant)}
                 </g>
             `).join('') : '';
@@ -1483,8 +1650,8 @@
                 <div id="garage-unit-${idx}" class="garage-unit ${isDummy ? 'inactive' : ''}">
                     <div class="w-full h-full bg-[#13161d] border border-white/[0.08] rounded-xl p-2 sm:p-2.5 flex flex-col justify-between shadow-inner">
                         <div class="flex items-center justify-between px-1 mb-1">
-                            <span class="font-mono text-[11px] sm:text-xs font-bold text-gray-200">${boxTitle}</span>
-                            <span id="unit-badge-${idx}" class="font-mono text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/25">${statusText}</span>
+                            <span class="font-mono text-[11px] sm:text-xs font-extrabold text-gray-200">${boxTitle}</span>
+                            <span id="unit-badge-${idx}" class="font-mono text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-200 border border-purple-400/30">${statusText}</span>
                         </div>
                         <div class="relative flex-1 w-full rounded-lg overflow-hidden bg-[#0a0c10] border border-white/[0.06]">
                             <svg viewBox="0 0 260 190" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
@@ -1493,8 +1660,8 @@
                                 <line x1="18" y1="122" x2="242" y2="122" stroke="#2c3240" stroke-width="1.2"/>
                                 <circle cx="66" cy="58" r="2.2" fill="#64748b"/>
                                 <circle cx="194" cy="58" r="2.2" fill="#64748b"/>
-                                <rect x="108" y="13" width="44" height="4" rx="2" fill="#fbbf24" opacity="0.7"/>
-                                <polygon points="108,17 152,17 195,122 65,122" fill="#fbbf24" opacity="0.04"/>
+                                <rect x="108" y="13" width="44" height="4" rx="2" fill="#c084fc" opacity="0.78"/>
+                                <polygon points="108,17 152,17 195,122 65,122" fill="#a855f7" opacity="0.06"/>
 
                                 <g id="unit-items-${idx}">
                                     ${itemsSVG}
@@ -1515,7 +1682,7 @@
                                     </g>
                                     <g id="unit-handle-${idx}">
                                         <rect class="shutter-handle-box" x="112" y="156" width="36" height="10" rx="3" fill="#151820" stroke="#475569" stroke-width="1.2"/>
-                                        <circle cx="130" cy="161" r="2.5" fill="#f59e0b"/>
+                                        <circle cx="130" cy="161" r="2.5" fill="#a855f7"/>
                                     </g>
                                 </g>
                             </svg>
@@ -1598,7 +1765,7 @@
         // =========================================================================
         function getCompactShapeSVG(shape, revealed, rarity, isWallMounted = false, variant = 'default') {
             const strokeColor = revealed
-                ? (rarity === 'legendary' ? '#10b981' : rarity === 'antique' ? '#f59e0b' : rarity === 'rare' ? '#a855f7' : '#6b7280')
+                ? (rarity === 'legendary' ? '#10b981' : rarity === 'antique' ? '#d946ef' : rarity === 'rare' ? '#a855f7' : '#6b7280')
                 : '#525b6b';
 
             const checkMark = revealed
@@ -1650,12 +1817,12 @@
                         <rect x="-25" y="-21" width="50" height="4" rx="1.5" fill="#6b482c"/>
                         <line x1="-22" y1="-5" x2="22" y2="-5" stroke="#2d1d11" stroke-width="1.3"/>
                         <line x1="-22" y1="7" x2="22" y2="7" stroke="#2d1d11" stroke-width="1.3"/>
-                        <circle cx="-9" cy="-11" r="1.8" fill="#fbbf24"/>
-                        <circle cx="9" cy="-11" r="1.8" fill="#fbbf24"/>
-                        <circle cx="-9" cy="1" r="1.8" fill="#fbbf24"/>
-                        <circle cx="9" cy="1" r="1.8" fill="#fbbf24"/>
-                        <circle cx="-9" cy="13" r="1.8" fill="#fbbf24"/>
-                        <circle cx="9" cy="13" r="1.8" fill="#fbbf24"/>
+                        <circle cx="-9" cy="-11" r="1.8" fill="#c084fc"/>
+                        <circle cx="9" cy="-11" r="1.8" fill="#c084fc"/>
+                        <circle cx="-9" cy="1" r="1.8" fill="#c084fc"/>
+                        <circle cx="9" cy="1" r="1.8" fill="#c084fc"/>
+                        <circle cx="-9" cy="13" r="1.8" fill="#c084fc"/>
+                        <circle cx="9" cy="13" r="1.8" fill="#c084fc"/>
                         ${checkMark}
                     `;
                 case 'bookshelf':
@@ -1666,9 +1833,9 @@
                         <line x1="-17" y1="4" x2="17" y2="4" stroke="#52463c" stroke-width="2"/>
                         <rect x="-13" y="-28" width="4" height="13" fill="#dc2626"/>
                         <rect x="-8" y="-26" width="3" height="11" fill="#2563eb"/>
-                        <rect x="-4" y="-29" width="4" height="14" fill="#d97706"/>
+                        <rect x="-4" y="-29" width="4" height="14" fill="#9333ea"/>
                         <circle cx="8" cy="-21" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
-                        <circle cx="8" cy="-21" r="1.8" fill="#f59e0b"/>
+                        <circle cx="8" cy="-21" r="1.8" fill="#c084fc"/>
                         <rect x="-12" y="-9" width="24" height="11" rx="1" fill="#3f362e"/>
                         ${checkMark}
                     `;
@@ -1676,8 +1843,8 @@
                     return `
                         <ellipse cx="0" cy="24" rx="14" ry="4" fill="rgba(0,0,0,0.5)"/>
                         <line x1="0" y1="-14" x2="0" y2="23" stroke="#d4af37" stroke-width="2.6"/>
-                        <ellipse cx="0" cy="23" rx="9" ry="2.5" fill="#b45309"/>
-                        <polygon class="item-outline" points="-11,-32 11,-32 16,-13 -16,-13" fill="#f59e0b" fill-opacity="0.88" stroke="${strokeColor}" stroke-width="1.6"/>
+                        <ellipse cx="0" cy="23" rx="9" ry="2.5" fill="#7e22ce"/>
+                        <polygon class="item-outline" points="-11,-32 11,-32 16,-13 -16,-13" fill="#9333ea" fill-opacity="0.9" stroke="${strokeColor}" stroke-width="1.6"/>
                         ${checkMark}
                     `;
                 case 'shoebox': {
@@ -1687,7 +1854,7 @@
                         green: { body: '#14532d', lid: '#166534', accent: '#4ade80' },
                         black: { body: '#18181b', lid: '#27272a', accent: '#a855f7' },
                         worn: { body: '#3f3f46', lid: '#52525b', accent: '#9ca3af' }
-                    }[variant] || { body: '#334155', lid: '#475569', accent: '#f59e0b' };
+                    }[variant] || { body: '#334155', lid: '#475569', accent: '#c084fc' };
                     return `
                         <ellipse cx="0" cy="18" rx="26" ry="6" fill="rgba(0,0,0,0.48)"/>
                         <rect class="item-outline" x="-22" y="-10" width="44" height="26" rx="2.5" fill="${boxPalette.body}" stroke="${strokeColor}" stroke-width="1.8"/>
@@ -1701,7 +1868,7 @@
                 }
                 case 'garment_bag': {
                     const bagFill = variant === 'olive' ? '#364532' : '#232730';
-                    const stripeColor = variant === 'olive' ? '#a3e635' : '#f59e0b';
+                    const stripeColor = variant === 'olive' ? '#a3e635' : '#c084fc';
                     return `
                         ${isWallMounted
                             ? `<path d="M-3,-25 Q0,-31 3,-25" fill="none" stroke="#cbd5e1" stroke-width="2"/>`
@@ -1716,7 +1883,7 @@
                 }
                 case 'small_case': {
                     const caseFill = variant === 'gold' ? '#452c16' : variant === 'silver' ? '#27303f' : '#262220';
-                    const latchFill = variant === 'silver' ? '#e2e8f0' : '#fbbf24';
+                    const latchFill = variant === 'silver' ? '#e2e8f0' : '#c084fc';
                     return `
                         <ellipse cx="0" cy="16" rx="21" ry="5" fill="rgba(0,0,0,0.48)"/>
                         <path d="M-6,-9 L-6,-13 L6,-13 L6,-9" fill="none" stroke="#9ca3af" stroke-width="1.8"/>
@@ -1762,8 +1929,8 @@
                     return `
                         <ellipse cx="0" cy="18" rx="30" ry="5" fill="rgba(0,0,0,0.48)"/>
                         <path class="item-outline" d="M-28,0 C-28,-11 -14,-11 -7,-7 L24,-6 C29,-6 31,-2 31,2 C31,6 29,10 24,10 L-7,11 C-14,15 -28,15 -28,0 Z" fill="#3a281d" stroke="${strokeColor}" stroke-width="1.8"/>
-                        <rect x="-5" y="-5" width="3" height="14" fill="#d97706"/>
-                        <rect x="12" y="-4" width="3" height="12" fill="#d97706"/>
+                        <rect x="-5" y="-5" width="3" height="14" fill="#c084fc"/>
+                        <rect x="12" y="-4" width="3" height="12" fill="#c084fc"/>
                         ${checkMark}
                     `;
                 case 'safe_box':
@@ -1771,7 +1938,7 @@
                         <ellipse cx="0" cy="22" rx="24" ry="5" fill="rgba(0,0,0,0.58)"/>
                         <rect class="item-outline" x="-20" y="-21" width="40" height="40" rx="4" fill="#262c38" stroke="${strokeColor}" stroke-width="2"/>
                         <rect x="-15" y="-16" width="30" height="30" rx="2" fill="none" stroke="#475569" stroke-width="1.1"/>
-                        <circle cx="2" cy="-1" r="6" fill="#111827" stroke="#fbbf24" stroke-width="1.5"/>
+                        <circle cx="2" cy="-1" r="6" fill="#111827" stroke="#c084fc" stroke-width="1.5"/>
                         <line x1="-11" y1="-6" x2="-11" y2="4" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
                         ${checkMark}
                     `;
@@ -1790,7 +1957,7 @@
                         <ellipse cx="0" cy="21" rx="20" ry="5" fill="rgba(0,0,0,0.52)"/>
                         <circle class="item-outline" cx="0" cy="-2" r="21" fill="#181b20" stroke="${strokeColor}" stroke-width="2"/>
                         <circle cx="0" cy="-2" r="14" fill="${discBg}" stroke="${rimColor}" stroke-width="1.5"/>
-                        <circle cx="0" cy="-2" r="4.5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+                        <circle cx="0" cy="-2" r="4.5" fill="#0f172a" stroke="#c084fc" stroke-width="1.2"/>
                         <g stroke="${rimColor}" stroke-width="1.7">
                             <line x1="0" y1="-15" x2="0" y2="11"/>
                             <line x1="-13" y1="-2" x2="13" y2="-2"/>
@@ -1862,7 +2029,7 @@
                         <ellipse cx="0" cy="19" rx="24" ry="5" fill="rgba(0,0,0,0.45)"/>
                         <rect class="item-outline" x="-20" y="-16" width="40" height="33" rx="2.5" fill="#3b3228" stroke="${strokeColor}" stroke-width="1.8"/>
                         <line x1="-20" y1="-4" x2="20" y2="-4" stroke="#57493a" stroke-width="1.5"/>
-                        <rect x="-3" y="-16" width="6" height="33" fill="#b45309" opacity="0.45"/>
+                        <rect x="-3" y="-16" width="6" height="33" fill="#7e22ce" opacity="0.45"/>
                         ${checkMark}
                     `;
             }
@@ -1874,6 +2041,7 @@
         function startLotAuction() {
             clearInterval(auctionState.loopId);
             currentPhase = 'auction';
+            awaitingJoinAuction = true;
 
             const lot = dayLots[gameState.lotIndex];
             const cat = CATEGORIES[lot.scenario.categoryKey];
@@ -1900,7 +2068,6 @@
                 document.getElementById('auctioneer-detail').textContent = lot.scenario.detailNormal;
             }
 
-            // Показываем срочный заказ дня всем игрокам (дополнительный способ заработка!)
             const trendBadge = document.getElementById('market-trend-badge');
             const orderBonusPct = 35 + gameState.upgrades.guide * 15;
             trendBadge.classList.remove('hidden');
@@ -1937,26 +2104,22 @@
             renderRivals();
             updateAuctionUI();
 
+            // Кнопка «Вступить в торги» появляется перед началом каждых торгов
             const joinOverlay = document.getElementById('join-auction-overlay');
-            if (firstEntryAwaitingJoin) {
-                joinOverlay.classList.remove('hidden');
-                document.getElementById('auction-call-status').textContent = 'Ожидание входа...';
-                document.querySelectorAll('.bid-btn, #btn-all-in, #btn-pass').forEach(b => {
-                    b.disabled = true;
-                    b.classList.add('opacity-40');
-                });
-            } else {
-                joinOverlay.classList.add('hidden');
-                auctionState.loopId = setInterval(runAuctionTick, 460);
+            const joinPrompt = document.getElementById('join-auction-prompt');
+            if (joinPrompt) {
+                joinPrompt.textContent = `Аукционист готов открыть ${lot.boxNumber} (${gameState.lotIndex + 1}/${dayLots.length})`;
             }
+            joinOverlay.classList.remove('hidden');
+            document.getElementById('auction-call-status').textContent = 'Ожидание входа...';
         }
 
         function appendFeedMessage(sender, text, style = 'normal') {
             const feed = document.getElementById('auction-feed');
             const row = document.createElement('div');
             const colorMap = {
-                system: 'text-amber-300',
-                player: 'text-emerald-400 font-semibold',
+                system: 'text-purple-300',
+                player: 'text-emerald-400 font-extrabold',
                 rival: 'text-gray-200',
                 pass: 'text-gray-500 italic'
             };
@@ -1966,6 +2129,228 @@
             feed.scrollTop = feed.scrollHeight;
         }
 
+        // =========================================================================
+        // 7.5. КОЛЕСО ФОРТУНЫ (РАЗ В 30 МИНУТ ИЛИ ЗА 10 ⭐) И 4 КОНТЕЙНЕРА
+        // =========================================================================
+        const FREE_SPIN_COOLDOWN_MS = 30 * 60 * 1000;
+
+        function getFreeSpinRemainingMs() {
+            const elapsed = Date.now() - (gameState.lastFreeSpinAt || 0);
+            return Math.max(0, FREE_SPIN_COOLDOWN_MS - elapsed);
+        }
+
+        function formatCooldownTimer(ms) {
+            const totalSec = Math.ceil(ms / 1000);
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateWheelUI() {
+            const freeBtn = document.getElementById('btn-spin-free');
+            const starsBtn = document.getElementById('btn-spin-stars');
+            if (!freeBtn || !starsBtn) return;
+
+            const rem = getFreeSpinRemainingMs();
+            if (wheelSpinning) {
+                freeBtn.disabled = true;
+                starsBtn.disabled = true;
+                freeBtn.classList.add('opacity-50');
+                starsBtn.classList.add('opacity-50');
+                return;
+            }
+
+            if (rem <= 0) {
+                freeBtn.disabled = false;
+                freeBtn.textContent = 'Бесплатный спин';
+                freeBtn.classList.remove('opacity-50');
+            } else {
+                freeBtn.disabled = true;
+                freeBtn.textContent = `Через ${formatCooldownTimer(rem)}`;
+                freeBtn.classList.add('opacity-50');
+            }
+
+            const canPayStars = gameState.stars >= 10;
+            starsBtn.disabled = !canPayStars;
+            starsBtn.classList.toggle('opacity-45', !canPayStars);
+        }
+
+        function spinFortuneWheel(useStars = false) {
+            if (wheelSpinning) return;
+
+            if (useStars) {
+                if (gameState.stars < 10) {
+                    sound.playError();
+                    showToast('Нужно 10 ⭐ для вращения колеса!', 'error');
+                    return;
+                }
+                gameState.stars -= 10;
+            } else {
+                if (getFreeSpinRemainingMs() > 0) {
+                    sound.playError();
+                    return;
+                }
+                gameState.lastFreeSpinAt = Date.now();
+            }
+
+            wheelSpinning = true;
+            updateHUD();
+            updateWheelUI();
+            saveGame();
+            sound.playDoorOpen();
+
+            // 8 секторов: 0=$500, 1=+120 EXP, 2=? (вещь), 3=$1500, 4=+250 EXP, 5=? (редкая вещь), 6=$3500, 7=⭐ +5
+            const prizes = [
+                { type: 'cash', amount: 500, label: '💵 Выигрыш: $500!' },
+                { type: 'xp', amount: 120, label: '⚡ Выигрыш: +120 EXP!' },
+                { type: 'item', rarity: 'rare', minV: 450, maxV: 1200, label: '🎁 Выпала случайная вещь в «Мои Вещи»!' },
+                { type: 'cash', amount: 1500, label: '💵 Крупный выигрыш: $1,500!' },
+                { type: 'xp', amount: 250, label: '⚡ Отлично: +250 EXP!' },
+                { type: 'item', rarity: 'antique', minV: 1400, maxV: 3200, label: '🎁 Джекпот-вещь в «Мои Вещи»!' },
+                { type: 'cash', amount: 3500, label: '💰 Супер-приз: $3,500!' },
+                { type: 'stars', amount: 5, label: '⭐ Бонус: +5 Звёзд!' }
+            ];
+
+            const sectorIdx = Math.floor(Math.random() * prizes.length);
+            const sectorCenterAngle = sectorIdx * 45 + 22.5;
+            const targetAngle = (360 - sectorCenterAngle) % 360;
+            const currentMod = ((currentWheelRotation % 360) + 360) % 360;
+            const delta = (targetAngle - currentMod + 360) % 360;
+            currentWheelRotation += 5 * 360 + delta;
+
+            const disk = document.getElementById('fortune-wheel-disk');
+            if (disk) {
+                disk.style.transform = `rotate(${currentWheelRotation}deg)`;
+            }
+
+            setTimeout(() => {
+                wheelSpinning = false;
+                const won = prizes[sectorIdx];
+                const banner = document.getElementById('wheel-last-prize');
+
+                if (won.type === 'cash') {
+                    gameState.balance += won.amount;
+                    sound.playCash();
+                } else if (won.type === 'xp') {
+                    addPlayerXP(won.amount);
+                    sound.playReveal('rare');
+                } else if (won.type === 'stars') {
+                    gameState.stars += won.amount;
+                    sound.playTrophyPlace();
+                } else if (won.type === 'item') {
+                    const candidates = ITEMS_CATALOG.filter(it => it.rarity === won.rarity || it.rarity === 'rare');
+                    const pick = candidates[Math.floor(Math.random() * candidates.length)] || ITEMS_CATALOG[2];
+                    const itemVal = Math.round((won.minV + Math.random() * (won.maxV - won.minV)) / 50) * 50;
+                    gameState.trophies.push({
+                        id: 'wheel_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                        name: `${pick.name} [Колесо Фортуны]`,
+                        rarity: won.rarity,
+                        category: pick.category,
+                        value: itemVal,
+                        upgradeLevel: 0,
+                        dayFound: gameState.day
+                    });
+                    sound.playReveal('legendary');
+                }
+
+                if (banner) {
+                    banner.classList.remove('hidden');
+                    banner.textContent = won.label;
+                }
+                showToast(won.label, 'success');
+                updateHUD();
+                updateWheelUI();
+                renderLootBoxesGrid();
+                saveGame();
+            }, 4300);
+        }
+
+        function renderLootBoxesGrid() {
+            const grid = document.getElementById('lootboxes-grid');
+            if (!grid) return;
+
+            grid.innerHTML = LOOT_BOXES_CATALOG.map(box => {
+                const canAfford = box.currency === 'cash'
+                    ? gameState.balance >= box.cost
+                    : gameState.stars >= box.cost;
+                const priceText = box.currency === 'cash'
+                    ? formatMoney(box.cost)
+                    : `${box.cost} ⭐`;
+                const rangeText = box.id === 'box_poor'
+                    ? `До ${formatMoney(box.maxVal)}`
+                    : `${formatMoney(box.minVal)} – ${formatMoney(box.maxVal)}`;
+
+                return `
+                    <div class="bg-obsidian border ${box.borderClass} rounded-xl p-3 flex flex-col justify-between gap-2.5">
+                        <div>
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-[10px] px-2 py-0.5 rounded font-extrabold ${box.badgeClass}">${box.badge}</span>
+                                <span class="font-mono text-[10px] text-emerald-400 font-bold">${rangeText}</span>
+                            </div>
+                            <div class="text-xs sm:text-sm font-extrabold text-white">${box.name}</div>
+                        </div>
+                        <button data-box-id="${box.id}" ${!canAfford ? 'disabled' : ''} class="open-lootbox-btn w-full py-2 px-3 rounded-lg border text-xs font-extrabold transition ${
+                            canAfford ? box.btnClass : 'bg-charcoal border-white/5 text-gray-500 opacity-50 cursor-not-allowed'
+                        }">
+                            Открыть • ${priceText}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.open-lootbox-btn').forEach(btn => {
+                btn.addEventListener('click', () => openLootBox(btn.dataset.boxId));
+            });
+        }
+
+        function openLootBox(boxId) {
+            const box = LOOT_BOXES_CATALOG.find(b => b.id === boxId);
+            if (!box) return;
+
+            if (box.currency === 'cash') {
+                if (gameState.balance < box.cost) {
+                    sound.playError();
+                    return;
+                }
+                gameState.balance -= box.cost;
+            } else {
+                if (gameState.stars < box.cost) {
+                    sound.playError();
+                    return;
+                }
+                gameState.stars -= box.cost;
+            }
+
+            const itemName = box.pool[Math.floor(Math.random() * box.pool.length)];
+            const itemVal = Math.round((box.minVal + Math.random() * (box.maxVal - box.minVal)) / 50) * 50;
+            const cats = Object.keys(CATEGORIES);
+            const randomCat = cats[Math.floor(Math.random() * cats.length)];
+
+            gameState.trophies.push({
+                id: 'box_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                name: itemName,
+                rarity: box.rarity,
+                category: randomCat,
+                value: itemVal,
+                upgradeLevel: 0,
+                dayFound: gameState.day
+            });
+
+            sound.playReveal(box.rarity === 'common' ? 'rare' : box.rarity);
+            addPlayerXP(45);
+            updateHUD();
+            updateWheelUI();
+            renderLootBoxesGrid();
+            saveGame();
+
+            const banner = document.getElementById('wheel-last-prize');
+            if (banner) {
+                banner.classList.remove('hidden');
+                banner.textContent = `📦 Из «${box.name}» выпало: ${itemName} (${formatMoney(itemVal)})!`;
+            }
+            showToast(`📦 Выпало: ${itemName} (${formatMoney(itemVal)}) — добавлено в «Мои Вещи»!`, 'success');
+        }
+
         function renderRivals() {
             const container = document.getElementById('rivals-container');
             container.innerHTML = auctionState.rivals.map(r => {
@@ -1973,14 +2358,14 @@
                 const borderClass = r.passed
                     ? 'border-white/[0.04] opacity-45'
                     : isLeading
-                        ? 'border-amber-500/60 bg-amber-500/10'
+                        ? 'border-purple-400/70 bg-purple-500/15'
                         : 'border-white/[0.08]';
 
                 return `
                     <div class="bg-obsidian border ${borderClass} rounded-xl p-2 flex flex-col justify-between transition">
                         <div class="flex items-center justify-between gap-1">
-                            <span class="text-[11px] sm:text-xs font-bold text-gray-200 truncate">${r.name}</span>
-                            <span class="text-[9px] px-1 rounded ${r.passed ? 'bg-red-950/60 text-red-400' : isLeading ? 'bg-amber-500/20 text-amber-300' : 'bg-slatebox text-gray-400'}">
+                            <span class="text-[11px] sm:text-xs font-extrabold text-gray-200 truncate">${r.name}</span>
+                            <span class="text-[9px] px-1 rounded ${r.passed ? 'bg-red-950/60 text-red-400' : isLeading ? 'bg-purple-500/25 text-purple-200' : 'bg-slatebox text-gray-400'}">
                                 ${r.passed ? 'Пас' : isLeading ? 'Лидер' : 'В игре'}
                             </span>
                         </div>
@@ -1995,26 +2380,30 @@
             const bidderEl = document.getElementById('current-bidder-name');
             bidderEl.textContent = auctionState.highestBidderName;
             bidderEl.className = auctionState.highestBidderId === 'player'
-                ? 'text-xs sm:text-sm font-bold text-emerald-400'
-                : 'text-xs sm:text-sm font-medium text-gray-300';
+                ? 'text-xs sm:text-sm font-extrabold text-emerald-400'
+                : 'text-xs sm:text-sm font-bold text-gray-300';
 
             const callEl = document.getElementById('auction-call-status');
             const cardEl = document.getElementById('bid-display-card');
-            if (auctionState.callStage === 0) {
+            if (awaitingJoinAuction) {
+                callEl.textContent = 'Ожидание входа...';
+                callEl.className = 'font-bold text-purple-300';
+                cardEl.classList.remove('hammer-warning');
+            } else if (auctionState.callStage === 0) {
                 callEl.textContent = 'Приём ставок...';
-                callEl.className = 'font-semibold text-gray-400';
+                callEl.className = 'font-bold text-gray-400';
                 cardEl.classList.remove('hammer-warning');
             } else if (auctionState.callStage === 1) {
                 callEl.textContent = `${formatMoney(auctionState.currentBid)} — РАЗ!`;
-                callEl.className = 'font-bold text-amber-400';
+                callEl.className = 'font-extrabold text-purple-300';
                 cardEl.classList.add('hammer-warning');
             } else {
                 callEl.textContent = `${formatMoney(auctionState.currentBid)} — ДВА!`;
-                callEl.className = 'font-bold text-red-400';
+                callEl.className = 'font-extrabold text-fuchsia-300';
                 cardEl.classList.add('hammer-warning');
             }
 
-            const canAct = !auctionState.playerPassed && auctionState.highestBidderId !== 'player' && currentPhase === 'auction' && !firstEntryAwaitingJoin;
+            const canAct = !auctionState.playerPassed && auctionState.highestBidderId !== 'player' && currentPhase === 'auction' && !awaitingJoinAuction;
             document.querySelectorAll('.bid-btn').forEach(btn => {
                 const inc = Number(btn.dataset.inc);
                 const nextBid = auctionState.currentBid + inc;
@@ -2028,12 +2417,12 @@
             allInBtn.classList.toggle('opacity-40', allInBtn.disabled);
 
             const passBtn = document.getElementById('btn-pass');
-            passBtn.disabled = auctionState.playerPassed || currentPhase !== 'auction' || firstEntryAwaitingJoin;
+            passBtn.disabled = auctionState.playerPassed || currentPhase !== 'auction' || awaitingJoinAuction;
             passBtn.classList.toggle('opacity-40', passBtn.disabled);
         }
 
         function placePlayerBid(increment, isAllIn = false) {
-            if (currentPhase !== 'auction' || auctionState.playerPassed || firstEntryAwaitingJoin) return;
+            if (currentPhase !== 'auction' || auctionState.playerPassed || awaitingJoinAuction) return;
             const newBid = isAllIn ? gameState.balance : auctionState.currentBid + increment;
             if (newBid <= auctionState.currentBid || newBid > gameState.balance) return;
 
@@ -2050,7 +2439,7 @@
         }
 
         function playerPass() {
-            if (currentPhase !== 'auction' || auctionState.playerPassed || firstEntryAwaitingJoin) return;
+            if (currentPhase !== 'auction' || auctionState.playerPassed || awaitingJoinAuction) return;
             auctionState.playerPassed = true;
             sound.playPass();
             appendFeedMessage('Вы', 'Пас, выхожу из торгов за этот бокс.', 'pass');
@@ -2058,19 +2447,23 @@
         }
 
         function runAuctionTick() {
-            if (currentPhase !== 'auction') return;
+            if (currentPhase !== 'auction' || awaitingJoinAuction) return;
             auctionState.tickCounter += 1;
 
             const activeRivals = auctionState.rivals.filter(r => !r.passed && r.id !== auctionState.highestBidderId);
 
-            if (activeRivals.length > 0 && auctionState.tickCounter % 2 === 0) {
+            // Ускоренные боты: реагируют каждый тик с высоким шансом перебить ставку
+            if (activeRivals.length > 0) {
                 const candidate = activeRivals[Math.floor(Math.random() * activeRivals.length)];
-                const step = isProLeague()
-                    ? [25, 50, 100][Math.floor(Math.random() * 3)]
-                    : 25;
+                const tier = getMarketTier();
+                const step = tier >= 2
+                    ? [50, 100, 150][Math.floor(Math.random() * 3)]
+                    : tier === 1
+                        ? [25, 50, 100][Math.floor(Math.random() * 3)]
+                        : [25, 50][Math.floor(Math.random() * 2)];
                 const nextBid = auctionState.currentBid + step;
 
-                if (nextBid <= candidate.maxWilling && Math.random() < (0.42 + candidate.aggressiveness * 0.30)) {
+                if (nextBid <= candidate.maxWilling && Math.random() < (0.68 + candidate.aggressiveness * 0.24)) {
                     auctionState.currentBid = nextBid;
                     auctionState.highestBidderId = candidate.id;
                     auctionState.highestBidderName = candidate.name;
@@ -2090,7 +2483,7 @@
                 }
             }
 
-            if (auctionState.tickCounter >= 4) {
+            if (auctionState.tickCounter >= 3) {
                 auctionState.tickCounter = 0;
                 auctionState.callStage += 1;
 
@@ -2121,14 +2514,17 @@
             if (wonByPlayer) {
                 gameState.balance -= auctionState.currentBid;
                 gameState.dayWonCount += 1;
+                gameState.winStreak = (gameState.winStreak || 0) + 1;
                 lot.paidAmount = auctionState.currentBid;
                 addPlayerXP(45);
                 updateHUD();
                 saveGame();
 
-                appendFeedMessage('Аукционист', `ПРОДАНО! ${lot.boxNumber} достаётся вам за ${formatMoney(auctionState.currentBid)}!`, 'player');
+                const streakText = gameState.winStreak > 1 ? ` (Серия побед x${gameState.winStreak}: +${Math.min(25, gameState.winStreak * 5)}% к продаже!)` : '';
+                appendFeedMessage('Аукционист', `ПРОДАНО! ${lot.boxNumber} достаётся вам за ${formatMoney(auctionState.currentBid)}!${streakText}`, 'player');
                 enterUnpackPhase();
             } else {
+                gameState.winStreak = 0;
                 addPlayerXP(12);
                 appendFeedMessage('Аукционист', `ПРОДАНО! Бокс забирает ${auctionState.highestBidderName} за ${formatMoney(auctionState.currentBid)}.`, 'system');
                 enterLostPhase();
@@ -2191,7 +2587,7 @@
             if (itemsGroup) {
                 itemsGroup.innerHTML = lot.items.map(it => `
                     <g class="loot-hotspot" data-lot-idx="${lot.index}" data-item-uid="${it.uid}" transform="translate(${it.slot.x}, ${it.slot.y}) scale(${it.slot.scale})">
-                        <circle class="hover-ring" cx="0" cy="0" r="30" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>
+                        <circle class="hover-ring" cx="0" cy="0" r="30" fill="none" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="3 3"/>
                         ${getCompactShapeSVG(it.shape, it.revealed, it.rarity, it.isWallMounted, it.colorVariant)}
                     </g>
                 `).join('');
@@ -2203,7 +2599,6 @@
 
         function getEffectiveItemValue(item) {
             let val = item.value;
-            // Срочный заказ скупщика дня (+35% базово + 15% за каждый уровень справочника)
             if (item.category === hotCategoryKey) {
                 const orderMult = 1.35 + gameState.upgrades.guide * 0.15;
                 val = Math.round(val * orderMult);
@@ -2244,16 +2639,16 @@
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-[10px] font-bold uppercase tracking-wider ${meta.color}">${meta.label}</span>
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider ${meta.color}">${meta.label}</span>
                                 <span class="text-[10px] text-gray-500">• ${cat.icon} ${cat.name}</span>
-                                ${isHotOrder ? '<span class="text-[10px] text-emerald-400 font-semibold">📋 Заказ дня!</span>' : ''}
-                                ${item.appraised ? '<span class="text-[10px] text-emerald-400 font-semibold">✓ Подтверждено</span>' : ''}
-                                ${item.repaired ? '<span class="text-[10px] text-sky-400 font-semibold">🔧 Отреставрировано</span>' : ''}
-                                ${item.keptAsTrophy ? '<span class="text-[10px] text-amber-300 font-semibold">📦 В Моих Вещах</span>' : ''}
+                                ${isHotOrder ? '<span class="text-[10px] text-emerald-400 font-bold">📋 Заказ дня!</span>' : ''}
+                                ${item.appraised ? '<span class="text-[10px] text-emerald-400 font-bold">✓ Подтверждено</span>' : ''}
+                                ${item.repaired ? '<span class="text-[10px] text-sky-400 font-bold">🔧 Отреставрировано</span>' : ''}
+                                ${item.keptAsTrophy ? '<span class="text-[10px] text-purple-300 font-bold">📦 В Моих Вещах</span>' : ''}
                             </div>
-                            <div class="text-xs sm:text-sm font-bold text-gray-100 mt-0.5">${item.name}</div>
+                            <div class="text-xs sm:text-sm font-extrabold text-gray-100 mt-0.5">${item.name}</div>
                         </div>
-                        <div class="font-mono text-sm font-bold ${item.keptAsTrophy ? 'text-amber-300' : 'text-emerald-400'} shrink-0">
+                        <div class="font-mono text-sm font-extrabold ${item.keptAsTrophy ? 'text-purple-300' : 'text-emerald-400'} shrink-0">
                             ${item.keptAsTrophy ? 'Себе' : formatMoney(effVal)}
                         </div>
                     </div>
@@ -2261,7 +2656,7 @@
                     ${item.repairable && !item.repaired && !item.keptAsTrophy ? `
                         <div class="mt-2 pt-2 border-t border-white/[0.08] flex items-center justify-between gap-2">
                             <span class="text-[10px] text-gray-400">Починить в мастерской (цена вырастет до ~${formatMoney(item.repairable.newValue)})</span>
-                            <button data-repair-uid="${item.uid}" class="repair-btn px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-semibold text-[11px] transition shrink-0">
+                            <button data-repair-uid="${item.uid}" class="repair-btn px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-bold text-[11px] transition shrink-0">
                                 🔧 Починить (${formatMoney(item.repairable.cost)})
                             </button>
                         </div>
@@ -2270,7 +2665,7 @@
                     ${item.appraisable && !item.appraised && !item.keptAsTrophy ? `
                         <div class="mt-2 pt-2 border-t border-white/[0.08] flex items-center justify-between gap-2">
                             <span class="text-[10px] text-gray-400">Проверить у эксперта (шанс x1.75)</span>
-                            <button data-appraise-uid="${item.uid}" class="appraise-btn px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-semibold text-[11px] transition shrink-0">
+                            <button data-appraise-uid="${item.uid}" class="appraise-btn px-2.5 py-1 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 border border-purple-400/45 text-purple-200 font-bold text-[11px] transition shrink-0">
                                 🔎 Экспертиза (${formatMoney(appraisalCost)})
                             </button>
                         </div>
@@ -2279,7 +2674,7 @@
                     ${canBeTrophy ? `
                         <div class="mt-2 pt-2 border-t border-white/[0.08] flex items-center justify-between gap-2">
                             <span class="text-[10px] text-gray-400">${alreadyInCollection ? 'Уже есть в Моих Вещах' : 'В коллекцию (+5% XP, можно улучшить)'}</span>
-                            <button data-trophy-uid="${item.uid}" class="trophy-keep-btn px-2.5 py-1 rounded-lg bg-obsidian hover:bg-slatebox border border-amber-500/35 text-amber-300 font-semibold text-[11px] transition shrink-0">
+                            <button data-trophy-uid="${item.uid}" class="trophy-keep-btn px-2.5 py-1 rounded-lg bg-purple-600/25 hover:bg-purple-600/40 border border-purple-400/50 text-purple-100 font-bold text-[11px] transition shrink-0">
                                 📦 Забрать себе
                             </button>
                         </div>
@@ -2335,7 +2730,7 @@
             if (itemsGroup) {
                 itemsGroup.innerHTML = lot.items.map(it => `
                     <g class="loot-hotspot" data-lot-idx="${lot.index}" data-item-uid="${it.uid}" transform="translate(${it.slot.x}, ${it.slot.y}) scale(${it.slot.scale})">
-                        <circle class="hover-ring" cx="0" cy="0" r="30" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>
+                        <circle class="hover-ring" cx="0" cy="0" r="30" fill="none" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="3 3"/>
                         ${getCompactShapeSVG(it.shape, it.revealed, it.rarity, it.isWallMounted, it.colorVariant)}
                     </g>
                 `).join('');
@@ -2434,12 +2829,17 @@
 
             const sellPrice = Math.round(item.value * getSaleBonusMultiplier());
             gameState.balance += sellPrice;
+            if (item.rarity === 'legendary') {
+                gameState.stars += 1;
+                showToast(`💵 Продано за ${formatMoney(sellPrice)} +1 ⭐ за легенду!`, 'success');
+            } else {
+                showToast(`💵 Продано за ${formatMoney(sellPrice)}!`, 'success');
+            }
             gameState.trophies.splice(idx, 1);
 
             sound.playCash();
             updateHUD();
             saveGame();
-            showToast(`💵 Продано за ${formatMoney(sellPrice)}!`, 'success');
             renderTrophyModal();
         }
 
@@ -2451,7 +2851,7 @@
             if (gameState.trophies.length === 0) {
                 listEl.innerHTML = `
                     <div class="bg-obsidian border border-dashed border-white/10 rounded-xl p-6 text-center text-xs text-gray-400">
-                        В разделе «Мои Вещи» пока пусто. При распаковке ценных находок нажимайте <b class="text-amber-300">«📦 Забрать себе»</b> — их можно будет прокачивать за деньги или продать в нужный момент.
+                        В разделе «Мои Вещи» пока пусто. При распаковке ценных находок нажимайте <b class="text-purple-200">«📦 Забрать себе»</b> — их можно будет прокачивать за деньги или продать в нужный момент.
                     </div>
                 `;
                 return;
@@ -2470,26 +2870,26 @@
                         <div class="flex items-start justify-between gap-3">
                             <div>
                                 <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="text-[10px] font-bold uppercase ${meta.color}">${meta.label}</span>
+                                    <span class="text-[10px] font-extrabold uppercase ${meta.color}">${meta.label}</span>
                                     <span class="text-[10px] text-gray-500">• ${cat.icon} День ${t.dayFound}</span>
-                                    ${curLvl > 0 ? `<span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">Улучшено +${curLvl}/3</span>` : ''}
+                                    ${curLvl > 0 ? `<span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-200 border border-purple-400/35">Улучшено +${curLvl}/3</span>` : ''}
                                 </div>
-                                <div class="text-xs font-bold text-gray-100 mt-0.5">${t.name}</div>
+                                <div class="text-xs font-extrabold text-gray-100 mt-0.5">${t.name}</div>
                             </div>
-                            <span class="font-mono text-sm font-bold text-emerald-400 shrink-0">${formatMoney(sellPrice)}</span>
+                            <span class="font-mono text-sm font-extrabold text-emerald-400 shrink-0">${formatMoney(sellPrice)}</span>
                         </div>
 
                         <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/[0.08]">
-                            <button data-upg-idx="${idx}" ${isMax || gameState.balance < upgradeCost ? 'disabled' : ''} class="my-item-upg-btn py-1.5 px-2.5 rounded-lg border text-[11px] font-semibold transition ${
+                            <button data-upg-idx="${idx}" ${isMax || gameState.balance < upgradeCost ? 'disabled' : ''} class="my-item-upg-btn py-1.5 px-2.5 rounded-lg border text-[11px] font-bold transition ${
                                 isMax
                                     ? 'bg-charcoal border-white/5 text-gray-500 cursor-not-allowed'
                                     : gameState.balance >= upgradeCost
-                                        ? 'bg-slatebox hover:bg-steel border-sky-500/40 text-sky-300'
+                                        ? 'bg-slatebox hover:bg-steel border-purple-400/45 text-purple-200'
                                         : 'bg-charcoal border-white/5 text-gray-600 cursor-not-allowed'
                             }">
                                 ${isMax ? '✨ Макс. уровень' : `✨ Улучшить (${formatMoney(upgradeCost)})`}
                             </button>
-                            <button data-sell-idx="${idx}" class="my-item-sell-btn py-1.5 px-2.5 rounded-lg bg-slatebox hover:bg-steel border border-emerald-500/40 text-emerald-400 text-[11px] font-bold transition">
+                            <button data-sell-idx="${idx}" class="my-item-sell-btn py-1.5 px-2.5 rounded-lg bg-slatebox hover:bg-steel border border-emerald-500/40 text-emerald-400 text-[11px] font-extrabold transition">
                                 💵 Продать (${formatMoney(sellPrice)})
                             </button>
                         </div>
@@ -2515,7 +2915,7 @@
             document.getElementById('unpack-total-value').textContent = formatMoney(totalSaleValue);
             const netEl = document.getElementById('unpack-net-profit');
             netEl.textContent = (net >= 0 ? '+' : '-') + formatMoney(Math.abs(net));
-            netEl.className = `font-mono text-base sm:text-lg font-bold ${net >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
+            netEl.className = `font-mono text-base sm:text-lg font-extrabold ${net >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
         }
 
         function sellAllLoot() {
@@ -2577,7 +2977,7 @@
             }).join('');
 
             const sumEl = document.getElementById('peek-summary-line');
-            sumEl.innerHTML = `Общая цена: <span class="text-white font-bold">${formatMoney(total)}</span> • Итог соперника: <span class="${rivalNet >= 0 ? 'text-emerald-400' : 'text-red-400'} font-bold">${rivalNet >= 0 ? '+' : ''}${formatMoney(rivalNet)}</span>`;
+            sumEl.innerHTML = `Общая цена: <span class="text-white font-extrabold">${formatMoney(total)}</span> • Итог соперника: <span class="${rivalNet >= 0 ? 'text-emerald-400' : 'text-red-400'} font-extrabold">${rivalNet >= 0 ? '+' : ''}${formatMoney(rivalNet)}</span>`;
 
             document.getElementById('peek-result-box').classList.remove('hidden');
             document.getElementById('btn-peek-lot').disabled = true;
@@ -2598,8 +2998,9 @@
             currentPhase = 'summary';
             switchRightPanel('panel-day-summary');
 
-            // Начисляем проценты по вкладу в Банке (+1.5%) и списываем 25% долга по кредиту
-            const bankNotice = [];
+            const dayStarsReward = isVipWeekendDay() ? 3 : 1;
+            gameState.stars += dayStarsReward;
+            const bankNotice = [`⭐ Награда за день: +${dayStarsReward} зв.`];
             if (gameState.bankDeposit > 0) {
                 const interest = Math.max(1, Math.round(gameState.bankDeposit * 0.015));
                 gameState.bankDeposit += interest;
@@ -2614,9 +3015,7 @@
                     bankNotice.push(`💳 Погашено по кредиту: ${formatMoney(actualPay)}`);
                 }
             }
-            if (bankNotice.length > 0) {
-                showToast(bankNotice.join(' • '), 'info');
-            }
+            showToast(bankNotice.join(' • '), 'info');
 
             updateHUD();
             document.getElementById('phase-status-pill').textContent = 'Аукционный день завершён';
@@ -2625,7 +3024,7 @@
 
             const profEl = document.getElementById('summary-day-profit');
             profEl.textContent = `${gameState.dayNetProfit >= 0 ? '+' : '-'}${formatMoney(Math.abs(gameState.dayNetProfit))}`;
-            profEl.className = `font-mono text-base font-bold mt-0.5 ${gameState.dayNetProfit >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
+            profEl.className = `font-mono text-base font-extrabold mt-0.5 ${gameState.dayNetProfit >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
 
             renderUpgradesList();
             saveGame();
@@ -2645,17 +3044,17 @@
                             <span class="text-lg mt-0.5">${upg.icon}</span>
                             <div>
                                 <div class="flex items-center gap-2">
-                                    <span class="text-xs font-bold text-gray-100">${upg.name}</span>
-                                    <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-slatebox text-gray-300">Ур. ${curLvl}/${upg.maxLevel}</span>
+                                    <span class="text-xs font-extrabold text-gray-100">${upg.name}</span>
+                                    <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-slatebox text-purple-200">Ур. ${curLvl}/${upg.maxLevel}</span>
                                 </div>
                                 <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">${upg.desc}</p>
                             </div>
                         </div>
-                        <button data-upg-id="${upg.id}" ${!canAfford ? 'disabled' : ''} class="upg-buy-btn px-3 py-2 rounded-xl font-mono text-xs font-bold shrink-0 transition ${
+                        <button data-upg-id="${upg.id}" ${!canAfford ? 'disabled' : ''} class="upg-buy-btn px-3 py-2 rounded-xl font-mono text-xs font-extrabold shrink-0 transition ${
                             isMax
                                 ? 'bg-slatebox text-gray-500 border border-white/5 cursor-not-allowed'
                                 : canAfford
-                                    ? 'bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40'
+                                    ? 'bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/50'
                                     : 'bg-slatebox text-gray-500 border border-white/5 opacity-50 cursor-not-allowed'
                         }">
                             ${isMax ? 'МАКС' : formatMoney(nextCost)}
@@ -2713,12 +3112,12 @@
             document.getElementById('btn-sell-all').addEventListener('click', () => sellAllLoot());
 
             document.getElementById('btn-join-auction').addEventListener('click', () => {
-                if (!firstEntryAwaitingJoin) return;
-                firstEntryAwaitingJoin = false;
+                if (!awaitingJoinAuction) return;
+                awaitingJoinAuction = false;
                 sound.playBid(true);
                 document.getElementById('join-auction-overlay').classList.add('hidden');
                 updateAuctionUI();
-                auctionState.loopId = setInterval(runAuctionTick, 460);
+                auctionState.loopId = setInterval(runAuctionTick, 290);
             });
 
             document.getElementById('btn-peek-lot').addEventListener('click', () => peekIntoLostLot());
@@ -2731,7 +3130,7 @@
                 startNewDay();
             });
 
-            // Банк по нажатию на баланс
+            // Отдельная кнопка БАНК рядом с балансом
             const bankOverlay = document.getElementById('bank-overlay');
             document.getElementById('btn-open-bank').addEventListener('click', () => {
                 sound.playClick();
@@ -2810,18 +3209,21 @@
             // Нижняя панель навигации
             const trophyOverlay = document.getElementById('trophy-overlay');
             const settingsOverlay = document.getElementById('settings-overlay');
+            const wheelOverlay = document.getElementById('wheel-overlay');
 
             document.getElementById('nav-btn-auction').addEventListener('click', () => {
                 sound.playClick();
                 trophyOverlay.classList.add('hidden');
                 settingsOverlay.classList.add('hidden');
                 bankOverlay.classList.add('hidden');
+                wheelOverlay.classList.add('hidden');
             });
 
             document.getElementById('nav-btn-items').addEventListener('click', () => {
                 sound.playClick();
                 settingsOverlay.classList.add('hidden');
                 bankOverlay.classList.add('hidden');
+                wheelOverlay.classList.add('hidden');
                 renderTrophyModal();
                 trophyOverlay.classList.remove('hidden');
             });
@@ -2830,10 +3232,35 @@
                 trophyOverlay.classList.add('hidden');
             });
 
+            document.getElementById('nav-btn-wheel').addEventListener('click', () => {
+                sound.playClick();
+                trophyOverlay.classList.add('hidden');
+                settingsOverlay.classList.add('hidden');
+                bankOverlay.classList.add('hidden');
+                updateWheelUI();
+                renderLootBoxesGrid();
+                wheelOverlay.classList.remove('hidden');
+            });
+            document.getElementById('wheel-close').addEventListener('click', () => {
+                sound.playClick();
+                wheelOverlay.classList.add('hidden');
+            });
+            document.getElementById('btn-spin-free').addEventListener('click', () => spinFortuneWheel(false));
+            document.getElementById('btn-spin-stars').addEventListener('click', () => spinFortuneWheel(true));
+
+            setInterval(() => {
+                updateWheelUI();
+                const freeDot = document.getElementById('wheel-free-dot');
+                if (freeDot) {
+                    freeDot.classList.toggle('hidden', getFreeSpinRemainingMs() > 0);
+                }
+            }, 1000);
+
             document.getElementById('nav-btn-settings').addEventListener('click', () => {
                 sound.playClick();
                 trophyOverlay.classList.add('hidden');
                 bankOverlay.classList.add('hidden');
+                wheelOverlay.classList.add('hidden');
                 applyUserSettings();
                 settingsOverlay.classList.remove('hidden');
             });
@@ -2842,10 +3269,6 @@
                 settingsOverlay.classList.add('hidden');
             });
 
-            document.getElementById('nav-btn-soon-1').addEventListener('click', () => {
-                sound.playError();
-                showToast('🎡 Колесо фортуны пока заблокировано — откроется в следующем обновлении!', 'info');
-            });
             document.getElementById('nav-btn-soon-2').addEventListener('click', () => {
                 sound.playClick();
                 showToast('Этот раздел появится в следующем обновлении!', 'info');
@@ -2868,7 +3291,7 @@
                 saveGame();
             });
 
-            // Темы оформления (Чёрный глянец и GTA 6 Neon)
+            // Темы оформления (Чёрный глянец и GTA 6 🌴)
             document.getElementById('theme-dark-btn').addEventListener('click', () => {
                 gameState.settings.theme = 'dark';
                 sound.playClick();
@@ -2877,20 +3300,6 @@
             });
             document.getElementById('theme-gta6-btn').addEventListener('click', () => {
                 gameState.settings.theme = 'gta6';
-                sound.playClick();
-                applyUserSettings();
-                saveGame();
-            });
-
-            // Шрифты
-            document.getElementById('font-normal-btn').addEventListener('click', () => {
-                gameState.settings.boldFont = false;
-                sound.playClick();
-                applyUserSettings();
-                saveGame();
-            });
-            document.getElementById('font-bold-btn').addEventListener('click', () => {
-                gameState.settings.boldFont = true;
                 sound.playClick();
                 applyUserSettings();
                 saveGame();
@@ -2912,7 +3321,6 @@
                 const savedSettings = { ...gameState.settings };
                 gameState = defaultState();
                 gameState.settings = savedSettings;
-                firstEntryAwaitingJoin = true;
                 saveGame();
                 generateDayLots();
                 renderGarageComplex();
