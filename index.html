@@ -541,7 +541,22 @@
 
     <!-- НИЖНЯЯ ПЛАВАЮЩАЯ ПАНЕЛЬ НАВИГАЦИИ -->
     <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
-        <div class="bottom-dock border border-purple-500/25 rounded-full px-2.5 py-1.5 shadow-[0_8px_32px_rgba(147,51,234,0.35)] flex items-center justify-between gap-1">
+        <div class="bottom-dock relative border border-purple-500/25 rounded-full px-2.5 py-1.5 shadow-[0_8px_32px_rgba(147,51,234,0.35)] flex items-center justify-between gap-1">
+            <!-- ❄️ Сугробик снега на панели -->
+            <svg aria-hidden="true" viewBox="0 0 400 26" preserveAspectRatio="none"
+                 style="position:absolute;left:16px;right:16px;top:-18px;height:19px;width:calc(100% - 32px);pointer-events:none;z-index:2;overflow:visible;filter:drop-shadow(0 -1px 5px rgba(190,215,255,0.35));">
+                <defs>
+                    <linearGradient id="snowDriftGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#ffffff"/>
+                        <stop offset="0.65" stop-color="#eaf2ff"/>
+                        <stop offset="1" stop-color="#bcd0f2"/>
+                    </linearGradient>
+                </defs>
+                <path d="M0 26 C14 26 24 23 40 20 C56 17 66 11 88 10 C108 9 118 14 140 12 C162 10 172 4 198 3.5 C224 3 236 8 258 9 C280 10 292 6 314 8 C336 10 346 17 364 20 C380 23 390 26 400 26 Z"
+                      fill="url(#snowDriftGrad)"/>
+                <path d="M46 19 C60 14 72 11 90 10.5 M150 11 C168 7 182 5 200 4.5 M262 9.5 C280 9 292 7.5 308 8.5"
+                      fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+            </svg>
             <!-- 1. Выбор уровня гаражей (Play) -->
             <button id="nav-btn-auction" title="Выбор уровня гаражей" class="nav-dock-btn active flex-1 h-11 rounded-full bg-purple-500/20 text-purple-300 flex items-center justify-center transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -921,7 +936,36 @@
         </div>
     </div>
 
+    <!-- МОДАЛЬНОЕ ОКНО ПОКУПКИ ТЕМЫ «GTA 6» -->
+    <div id="theme-buy-overlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
+        <div class="bg-charcoal border border-purple-400/30 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+            <h3 class="text-base font-extrabold text-white">Купить тему «GTA 6 🌴»?</h3>
+            <div class="h-16 rounded-xl border border-purple-400/30 flex items-center justify-center text-yellow-200 font-extrabold text-sm tracking-wide"
+                 style="background-color:#06030b;background-image:radial-gradient(circle at 0% 0%, rgba(250,204,21,0.5) 0%, transparent 55%),radial-gradient(circle at 100% 100%, rgba(250,204,21,0.45) 0%, transparent 55%),radial-gradient(circle at 50% 30%, rgba(168,85,247,0.55), transparent 65%);">
+                GTA 6
+            </div>
+            <p class="text-xs text-gray-400 leading-relaxed">
+                Фиолетовый неон с жёлтым свечением по углам. Покупка разовая — тема останется у вас навсегда.
+            </p>
+            <div class="bg-obsidian border border-white/[0.07] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+                <span class="text-gray-400">Ваши звёзды</span>
+                <span id="theme-buy-balance" class="font-mono font-extrabold text-yellow-300">0 ⭐</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button id="theme-buy-cancel" class="py-2 px-3 rounded-xl bg-slatebox hover:bg-steel text-gray-200 text-xs font-bold transition">
+                    Отмена
+                </button>
+                <button id="theme-buy-ok" class="py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold transition">
+                    Купить за 30 ⭐
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ -->
+    <!-- ❄️ Новогодний снегопад (не блокирует клики) -->
+    <canvas id="snow-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;"></canvas>
+
     <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
@@ -1329,6 +1373,7 @@
         // 3. СОСТОЯНИЕ ИГРЫ И СОХРАНЕНИЕ
         // =========================================================================
         const STORAGE_KEY = 'garage_auction_v10';
+        const THEME_GTA6_PRICE = 30; // цена темы «GTA 6» в звёздах
 
         function defaultState() {
             return {
@@ -1345,6 +1390,7 @@
                 dayNetProfit: 0,
                 winStreak: 0,
                 lastFreeWheelSpin: 0,
+                ownedThemes: ['dark'],
                 trophies: [],
                 cars: [],
                 upgrades: {
@@ -1376,6 +1422,7 @@
                     selectedGarageTier: [1, 2, 3].includes(Number(parsed.selectedGarageTier)) ? Number(parsed.selectedGarageTier) : 1,
                     winStreak: Number(parsed.winStreak) || 0,
                     lastFreeWheelSpin: Number(parsed.lastFreeWheelSpin) || 0,
+                    ownedThemes: Array.from(new Set(['dark', ...(Array.isArray(parsed.ownedThemes) ? parsed.ownedThemes.filter(t => t === 'dark' || t === 'gta6') : [])])),
                     trophies: Array.isArray(parsed.trophies) ? parsed.trophies : [],
                     cars: Array.isArray(parsed.cars) ? parsed.cars : [],
                     upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
@@ -1519,7 +1566,12 @@
 
         function applyUserSettings() {
             const s = gameState.settings;
+            if (!Array.isArray(gameState.ownedThemes)) gameState.ownedThemes = ['dark'];
             if (s.theme !== 'dark' && s.theme !== 'gta6') {
+                s.theme = 'dark';
+            }
+            // Платная тема доступна только после покупки
+            if (s.theme === 'gta6' && !gameState.ownedThemes.includes('gta6')) {
                 s.theme = 'dark';
             }
             sound.enabled = s.soundEnabled;
@@ -1541,9 +1593,16 @@
                 darkBtn.className = s.theme === 'dark'
                     ? 'py-2 px-3 rounded-lg border border-purple-400/60 bg-purple-600/25 text-purple-200 text-xs font-extrabold transition'
                     : 'py-2 px-3 rounded-lg border border-white/10 bg-slatebox text-gray-400 text-xs font-bold transition';
-                gtaBtn.className = s.theme === 'gta6'
-                    ? 'py-2 px-3 rounded-lg border border-yellow-400/60 bg-gradient-to-r from-purple-600/30 to-yellow-500/20 text-yellow-200 text-xs font-extrabold transition'
-                    : 'py-2 px-3 rounded-lg border border-white/10 bg-slatebox text-gray-400 text-xs font-bold transition';
+                const gtaOwned = gameState.ownedThemes.includes('gta6');
+                if (gtaOwned) {
+                    gtaBtn.className = s.theme === 'gta6'
+                        ? 'py-2 px-3 rounded-lg border border-yellow-400/60 bg-gradient-to-r from-purple-600/30 to-yellow-500/20 text-yellow-200 text-xs font-extrabold transition'
+                        : 'py-2 px-3 rounded-lg border border-white/10 bg-slatebox text-gray-400 text-xs font-bold transition';
+                    gtaBtn.textContent = 'GTA 6 🌴';
+                } else {
+                    gtaBtn.className = 'py-2 px-3 rounded-lg border border-yellow-400/35 bg-slatebox hover:bg-steel text-gray-300 text-xs font-bold transition flex flex-col items-center justify-center gap-1';
+                    gtaBtn.innerHTML = 'GTA 6 🌴<span class="px-1.5 py-0.5 rounded-md bg-yellow-400/15 border border-yellow-400/40 text-yellow-300 font-mono text-[10px] font-extrabold leading-none">🔒 ' + THEME_GTA6_PRICE + ' ⭐</span>';
+                }
             }
         }
 
@@ -4173,11 +4232,47 @@
                 saveGame();
                 sound.playClick();
             });
+            // Платная тема «GTA 6»: покупка за звёзды
+            const themeBuyOverlay = document.getElementById('theme-buy-overlay');
+            const themeBuyOk = document.getElementById('theme-buy-ok');
+            const refreshThemeBuyModal = () => {
+                const stars = gameState.stars || 0;
+                const missing = THEME_GTA6_PRICE - stars;
+                document.getElementById('theme-buy-balance').textContent = `${stars} ⭐`;
+                themeBuyOk.disabled = missing > 0;
+                themeBuyOk.textContent = missing > 0 ? `Не хватает ${missing} ⭐` : `Купить за ${THEME_GTA6_PRICE} ⭐`;
+                themeBuyOk.classList.toggle('opacity-45', missing > 0);
+                themeBuyOk.classList.toggle('cursor-not-allowed', missing > 0);
+            };
             document.getElementById('theme-gta6-btn').addEventListener('click', () => {
+                sound.playClick();
+                if (gameState.ownedThemes.includes('gta6')) {
+                    gameState.settings.theme = 'gta6';
+                    applyUserSettings();
+                    saveGame();
+                } else {
+                    refreshThemeBuyModal();
+                    themeBuyOverlay.classList.remove('hidden');
+                }
+            });
+            document.getElementById('theme-buy-cancel').addEventListener('click', () => {
+                sound.playClick();
+                themeBuyOverlay.classList.add('hidden');
+            });
+            themeBuyOk.addEventListener('click', () => {
+                if ((gameState.stars || 0) < THEME_GTA6_PRICE) {
+                    sound.playError();
+                    return;
+                }
+                gameState.stars -= THEME_GTA6_PRICE;
+                gameState.ownedThemes.push('gta6');
                 gameState.settings.theme = 'gta6';
+                sound.playCash();
+                updateHUD();
                 applyUserSettings();
                 saveGame();
-                sound.playClick();
+                themeBuyOverlay.classList.add('hidden');
+                showToast('Тема «GTA 6» куплена и применена! 🌴', 'success');
             });
 
             // Сброс прогресса
@@ -4214,6 +4309,75 @@
         }
 
         window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+    <script>
+        // ❄️ Бесконечный снегопад
+        (function () {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let w = 0, h = 0, dpr = 1, flakes = [], last = 0, running = true;
+
+            function makeFlake(initial) {
+                const r = 1 + Math.random() * 3.2;               // размер снежинки
+                return {
+                    x: Math.random() * w,
+                    y: initial ? Math.random() * h : -10 - Math.random() * 40,
+                    r: r,
+                    speed: 25 + r * 14 + Math.random() * 20,      // px/сек, крупные падают быстрее
+                    drift: 8 + Math.random() * 18,                // амплитуда раскачивания
+                    phase: Math.random() * Math.PI * 2,
+                    sway: 0.6 + Math.random() * 1.1,
+                    alpha: 0.45 + Math.random() * 0.5
+                };
+            }
+
+            function resize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = window.innerWidth;
+                h = window.innerHeight;
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const count = Math.min(140, Math.max(40, Math.round(w * h / 9000)));
+                while (flakes.length < count) flakes.push(makeFlake(true));
+                flakes.length = count;
+            }
+
+            function frame(t) {
+                if (!running) return;
+                const dt = Math.min((t - last) / 1000 || 0, 0.05);
+                last = t;
+                ctx.clearRect(0, 0, w, h);
+                for (const f of flakes) {
+                    f.y += f.speed * dt;
+                    f.phase += f.sway * dt;
+                    const x = f.x + Math.sin(f.phase) * f.drift;
+                    if (f.y - f.r > h) {                          // упала вниз — появляется сверху
+                        Object.assign(f, makeFlake(false));
+                        continue;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255,255,255,' + f.alpha + ')';
+                    ctx.shadowColor = 'rgba(200,225,255,0.8)';
+                    ctx.shadowBlur = f.r * 2;
+                    ctx.fill();
+                }
+                requestAnimationFrame(frame);
+            }
+
+            if (reduceMotion) { canvas.style.display = 'none'; return; }
+
+            resize();
+            window.addEventListener('resize', resize);
+            document.addEventListener('visibilitychange', function () {
+                running = !document.hidden;
+                if (running) { last = performance.now(); requestAnimationFrame(frame); }
+            });
+            requestAnimationFrame(frame);
+        })();
     </script>
 </body>
 </html>
